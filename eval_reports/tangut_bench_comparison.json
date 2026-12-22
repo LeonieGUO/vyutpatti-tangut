@@ -1,0 +1,42 @@
+{
+  "base_model": "Qwen/Qwen3-4B",
+  "model_slug": "vyutpatti-tangut-4b",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "evaluated_at": "2026-12-22T18:37:09Z",
+  "stock_base": {
+    "evaluated_items": 150,
+    "per_task_mean_score": {
+      "cloze_restore": 0.06,
+      "leipzig_gloss": 0.0,
+      "phonology_wenhai": 0.0,
+      "translation": 0.0392,
+      "ud_parse": 0.0
+    },
+    "macro_average": 0.0198,
+    "eval_seconds": 3062.7
+  },
+  "stage3_sft": {
+    "evaluated_items": 150,
+    "per_task_mean_score": {
+      "cloze_restore": 0.1233,
+      "leipzig_gloss": 0.4305,
+      "phonology_wenhai": 0.8467,
+      "translation": 0.5538,
+      "ud_parse": 0.2409
+    },
+    "macro_average": 0.439,
+    "eval_seconds": 1663.6
+  },
+  "stage4_rlvr": {
+    "evaluated_items": 150,
+    "per_task_mean_score": {
+      "cloze_restore": 0.1233,
+      "leipzig_gloss": 0.4305,
+      "phonology_wenhai": 0.8233,
+      "translation": 0.5568,
+      "ud_parse": 0.2443
+    },
+    "macro_average": 0.4357,
+    "eval_seconds": 1665.8
+  }
+}

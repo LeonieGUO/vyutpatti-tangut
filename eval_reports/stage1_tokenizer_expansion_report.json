@@ -1,0 +1,20 @@
+{
+  "base_model": "Qwen/Qwen3-4B",
+  "orig_vocab_size": 151669,
+  "new_tokens_added": 6176,
+  "final_vocab_size": 157845,
+  "before_expansion": {
+    "tangut_chars_measured": 600,
+    "encoded_tokens": 2385,
+    "tokens_per_tangut_char": 3.975
+  },
+  "after_expansion": {
+    "tangut_chars_measured": 600,
+    "encoded_tokens": 600,
+    "tokens_per_tangut_char": 1.0
+  },
+  "compression_gain_pct": 74.84,
+  "semantic_initialized_tokens": 6073,
+  "padded_vocab_size": 157888,
+  "tied_embeddings": true
+}

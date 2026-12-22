@@ -1,0 +1,130 @@
+"""
+Standardized Evaluator for `Tangut-Bench` (675 held-out items across 5 philological tasks).
+Runs on Colab GPU (PyTorch/Transformers) or any Hugging Face checkpoint directory.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+from typing import Dict, List
+
+from .build_open_corpus import SYSTEM_PROMPT
+from .rewards import compute_philological_reward, strip_think
+
+
+def evaluate_translation(pred: str, meta: Dict) -> float:
+    ans, _ = strip_think(pred)
+    ref_zh = set(re.findall(r"[\u4e00-\u9fff]", meta.get("text_lzh", "")))
+    pred_zh = set(re.findall(r"[\u4e00-\u9fff]", ans))
+    zh_f1 = 0.0
+    if ref_zh and pred_zh:
+        tp = len(ref_zh & pred_zh)
+        p, r = tp / len(pred_zh), tp / len(ref_zh)
+        zh_f1 = (2 * p * r / (p + r)) if (p + r) else 0.0
+    ref_en = set(re.findall(r"[a-z]{3,}", meta.get("text_en", "").lower()))
+    pred_en = set(re.findall(r"[a-z]{3,}", ans.lower()))
+    en_rec = len(ref_en & pred_en) / len(ref_en) if ref_en else 0.0
+    return round(0.6 * zh_f1 + 0.4 * en_rec, 4)
+
+
+def run_eval(
+    model_path: str,
+    bench_path: Path,
+    gx_lookup_path: Path,
+    out_path: Path,
+    *,
+    max_per_task: int = 50,
+    max_new_tokens: int = 384,
+    enable_thinking: bool = False,
+) -> Dict:
+    import inspect
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    gx_map = json.loads(gx_lookup_path.read_text(encoding="utf-8"))
+    items = [json.loads(ln) for ln in bench_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+
+    by_task: Dict[str, List[Dict]] = defaultdict(list)
+    for it in items:
+        if len(by_task[it["task"]]) < max_per_task:
+            by_task[it["task"]].append(it)
+    eval_items = [it for task_list in by_task.values() for it in task_list]
+
+    tok = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+    dt = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+    sig = inspect.signature(AutoModelForCausalLM.from_pretrained)
+    mkw = {"device_map": "auto", "trust_remote_code": True}
+    if "dtype" in sig.parameters:
+        mkw["dtype"] = dt
+    else:
+        mkw["torch_dtype"] = dt
+    model = AutoModelForCausalLM.from_pretrained(model_path, **mkw)
+    model.eval()
+
+    scores_by_task: Dict[str, List[float]] = defaultdict(list)
+    samples_out = []
+
+    for idx, it in enumerate(eval_items, start=1):
+        msgs = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": it["prompt"]},
+        ]
+        try:
+            prompt = tok.apply_chat_template(
+                msgs, tokenize=False, add_generation_prompt=True, enable_thinking=enable_thinking
+            )
+        except TypeError:
+            prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+        inputs = tok(prompt, return_tensors="pt").to(model.device)
+        with torch.no_grad():
+            gen = model.generate(
+                **inputs,
+                max_new_tokens=max_new_tokens,
+                do_sample=False,
+                pad_token_id=tok.eos_token_id,
+            )
+        comp = tok.decode(gen[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True)
+        if it["task"] == "translation":
+            sc = evaluate_translation(comp, it["verifier_meta"])
+        else:
+            sc = compute_philological_reward(it["task"], comp, it["verifier_meta"], gx_map=gx_map)
+        scores_by_task[it["task"]].append(sc)
+        if len(samples_out) < 25:
+            samples_out.append({"id": it["id"], "task": it["task"], "score": sc, "pred": comp[:400]})
+        if idx % 25 == 0 or idx == len(eval_items):
+            print(f"  Evaluated {idx}/{len(eval_items)}", flush=True)
+
+    summary = {
+        "model": model_path,
+        "evaluated_items": len(eval_items),
+        "per_task_mean_score": {
+            t: round(sum(v) / max(1, len(v)), 4) for t, v in sorted(scores_by_task.items())
+        },
+        "macro_average": round(
+            sum(sum(v) / max(1, len(v)) for v in scores_by_task.values()) / max(1, len(scores_by_task)),
+            4,
+        ),
+        "sample_outputs": samples_out,
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    return summary
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Evaluate a Tangut LLM on Tangut-Bench.")
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--bench", type=Path, required=True)
+    ap.add_argument("--gx-lookup", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--max-per-task", type=int, default=50)
+    args = ap.parse_args()
+    rep = run_eval(args.model, args.bench, args.gx_lookup, args.out, max_per_task=args.max_per_task)
+    print(json.dumps({k: v for k, v in rep.items() if k != "sample_outputs"}, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

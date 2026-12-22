@@ -1,0 +1,53 @@
+{
+  "version": "vyutpatti-tangut-open-corpus-v1",
+  "license_tier": "open_safe_apache2_cc_pd",
+  "excluded_copyrighted_modern_monographs": true,
+  "vocab_tangut_tokens": 6176,
+  "cpt": {
+    "documents": 10051,
+    "total_chars": 3417334,
+    "total_tangut_chars": 124865,
+    "by_source": {
+      "ud_tangut_mica": 428,
+      "open_lexicon_chars": 6176,
+      "open_lexicon_words": 3049,
+      "tinbreaker_classical": 227,
+      "ezang15_woodblock": 7,
+      "juyongguan_parallel": 44,
+      "wenhai_rhymes": 108,
+      "suijin_woodblock": 12
+    }
+  },
+  "sft": {
+    "train_examples": 13756,
+    "valid_examples": 723,
+    "by_task": {
+      "leipzig_gloss": 2108,
+      "phonology_wenhai": 5605,
+      "compound_analysis": 3795,
+      "cloze_restore": 1415,
+      "multilingual_collation": 19,
+      "ud_parse": 408,
+      "translation": 406
+    }
+  },
+  "rlvr": {
+    "prompts": 3199,
+    "by_task": {
+      "cloze_restore": 600,
+      "leipzig_gloss": 1028,
+      "ud_parse": 428,
+      "phonology_wenhai": 1143
+    }
+  },
+  "tangut_bench": {
+    "total_items": 675,
+    "by_task": {
+      "phonology_wenhai": 250,
+      "leipzig_gloss": 155,
+      "ud_parse": 75,
+      "translation": 75,
+      "cloze_restore": 120
+    }
+  }
+}

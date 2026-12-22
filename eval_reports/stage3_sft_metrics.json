@@ -1,0 +1,6 @@
+{
+  "status": "done",
+  "sft_train_loss": 0.2114,
+  "sft_eval_loss": 0.1989,
+  "sft_seconds": 9240.7
+}

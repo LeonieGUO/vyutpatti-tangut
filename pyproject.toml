@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tangut-llm"
+version = "0.1.0"
+description = "Open-source Tangut-Native LLM training pipeline: 6,175-glyph tokenizer expansion, Open-Safe Continual Pretraining (CPT), Multi-Task Philological SFT, and Verifiable Philological RLVR/GRPO."
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

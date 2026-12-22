@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Vyutpatti-Tangut: Open-Source Tangut-Native Base & Philological Reasoning LLM"
+message: "If you use Vyutpatti-Tangut, its Tangut-native tokenizer expansion pipeline, Tangut-Bench, or its Open-Safe datasets, please cite this repository."
+type: software
+authors:
+  - family-names: Guo
+    given-names: Xiajie
+    affiliation: Universität Hamburg
+    email: xiajie.guo@studium.uni-hamburg.de
+repository-code: "https://github.com/LeonieGUO/vyutpatti-tangut"
+url: "https://leonieguo.github.io/vyutpatti/"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-22"
+keywords:
+  - tangut
+  - xixia
+  - historical-linguistics
+  - philology
+  - llm
+  - continual-pretraining
+  - rlvr
+  - grpo
+  - leipzig-glossing
+  - universal-dependencies

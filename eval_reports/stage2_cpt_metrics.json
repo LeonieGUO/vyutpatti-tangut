@@ -1,0 +1,7 @@
+{
+  "status": "done",
+  "cpt_train_loss": 0.9464,
+  "cpt_blocks": 2315,
+  "cpt_tokens_per_epoch": 2370560,
+  "cpt_seconds": 2169.2
+}
