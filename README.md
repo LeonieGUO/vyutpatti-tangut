@@ -26,11 +26,9 @@
 <a id="english"></a>
 ## English
 
-### Why `Vyutpatti-Tangut`?
+### Overview
 
-Stock open-source LLMs (`Qwen2.5`, `Qwen3`, `Llama`, `Gemma`) do not include Unicode Tangut ideographs (`U+17000–U+187FF`, `U+18D00–U+18D7F`) in their vocabularies. Every single Tangut character shatters into **3–4 UTF-8 byte-fallback tokens**, causing ~4× sequence inflation and near-zero comprehension (**1.98%** macro score for stock `Qwen/Qwen3-4B` on `Tangut-Bench`).
-
-**`Vyutpatti-Tangut-4B`** solves this from the tokenizer up using a **100% Open-Safe (Apache-2.0 / CC-BY-SA / Public Domain)** 4-stage pipeline trained on a single **NVIDIA A100-SXM4-40GB** GPU—strictly excluding all copyrighted modern monographs so the full pipeline, datasets, benchmarks, and resulting weights can be openly shared and reproduced.
+**`Vyutpatti-Tangut-4B`** is built from the tokenizer up using a **100% Open-Safe (Apache-2.0 / CC-BY-SA / Public Domain)** 4-stage pipeline trained on a single **NVIDIA A100-SXM4-40GB** GPU—strictly excluding all copyrighted modern monographs so the full pipeline, datasets, benchmarks, and resulting weights can be openly shared and reproduced.
 
 ---
 
@@ -98,11 +96,9 @@ python3 -m mlx_lm convert \
 <a id="繁體中文"></a>
 ## 繁體中文
 
-### 為什麼打造 `Vyutpatti-Tangut`？
+### 概述
 
-現有主流開源大模型（`Qwen2.5`、`Qwen3`、`Llama`、`Gemma`）的詞表中幾乎沒有收錄 Unicode 西夏字（`U+17000–U+187FF`、`U+18D00–U+18D7F`），導致每一個西夏字都被切碎成 **3～4 個 UTF-8 位元組（byte fallback）**——不僅使序列膨脹近 4 倍，也使原版 `Qwen/Qwen3-4B` 在 `Tangut-Bench` 上宏平均僅得 **1.98%**。
-
-**`Vyutpatti-Tangut-4B`** 從 Tokenizer 底層重構，採用 **100% Open-Safe（Apache-2.0 / CC-BY-SA / 公版古籍）** 四階段訓練管線於單張 **NVIDIA A100-SXM4-40GB** 上完成訓練；全程嚴格排除受版權保護之現代學者專著與辭書正文，確保程式碼、資料集、評測基準與訓練後權重皆可合法開源與完全復現。
+**`Vyutpatti-Tangut-4B`** 從 Tokenizer 底層建構，採用 **100% Open-Safe（Apache-2.0 / CC-BY-SA / 公版古籍）** 四階段訓練管線於單張 **NVIDIA A100-SXM4-40GB** 上完成訓練；全程嚴格排除受版權保護之現代學者專著與辭書正文，確保程式碼、資料集、評測基準與訓練後權重皆可合法開源與完全復現。
 
 ---
 
