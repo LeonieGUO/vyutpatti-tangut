@@ -2,9 +2,9 @@
 
 ## Model Summary
 `Vyutpatti-Tangut-4B` is a **100% Open-Safe (Apache-2.0)** Tangut-native language model family built by expanding `Qwen/Qwen3-4B` with **+6,176 atomic Unicode Tangut characters** (`U+17000–U+187FF`, `U+18D00–U+18D7F`, `U+16FE0`) and training across four stages on a single **NVIDIA A100-SXM4-40GB** GPU:
-- **`vyutpatti-tangut-4b-base`**: Tangut-native continually pretrained base model (Stage 1 + Stage 2 CPT).
-- **`vyutpatti-tangut-4b-sft`**: 7-task multi-task philological instruction-tuned model (Stage 3 SFT, highest 5-task macro score `43.90%`).
-- **`vyutpatti-tangut-4b-rlvr`**: Verifiable philological reinforcement learning variant trained with GRPO over 4 deterministic verifiers (Stage 4 RLVR, highest UD syntax `24.43%` and parallel translation `55.68%`).
+- **`vyutpatti-tangut-4b-base`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base)): Tangut-native continually pretrained base model (Stage 1 + Stage 2 CPT).
+- **`vyutpatti-tangut-4b-sft`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft)): 7-task multi-task philological instruction-tuned model (Stage 3 SFT, highest 5-task macro score `43.90%`).
+- **`vyutpatti-tangut-4b-rlvr`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr)): Verifiable philological reinforcement learning variant trained with GRPO over 4 deterministic verifiers (Stage 4 RLVR, highest UD syntax `24.43%` and parallel translation `55.68%`).
 
 ## Architecture & Training Specifications
 | Field | Value |
