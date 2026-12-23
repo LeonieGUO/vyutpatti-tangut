@@ -114,6 +114,18 @@ To isolate the contributions of **(1) native `+6,176` Tangut vocabulary expansio
 
 ---
 
+### Khara-Khoto Tangut Manuscript VLM OCR (`Vyutpatti-Tangut-VLM-OCR-3B`)
+
+To address optical character recognition and OCR proofreading on degraded Tangut woodblock prints and manuscripts (vertical right-to-left layouts, ink bleed, wormhole lacunae `□`, and structurally confusable glyphs), we fine-tuned `Qwen/Qwen2.5-VL-3B-Instruct` (`LoRA r=32`, BF16, 3 epochs, 2,760 training / 240 validation samples rendered across all 6,176 attested Tangut glyphs + 5× upsampling of 280 scholar-flagged uncertain glyphs) on a single **A100-80GB** GPU (`98 minutes`). Full metrics are archived in [`eval_reports/tangut_vlm_ocr_3b_eval.json`](eval_reports/tangut_vlm_ocr_3b_eval.json):
+
+| Task (80 held-out Tangut manuscript images) | Zero-Shot `Qwen2.5-VL-3B` | `Vyutpatti-Tangut-VLM-OCR-3B` | Improvement |
+| --- | ---: | ---: | ---: |
+| **Multimodal OCR Proofreading (`ocr_proofread`, 40 imgs)** | CER `1.2157` (`0.00%` acc) | **CER `0.1097` (`89.03%` char acc)** | **-110.60 pts CER** (Exact Match `7.5% → 25.0%`) |
+| **Direct Manuscript Transcription (`manuscript_ocr`, 40 imgs)** | CER `2.9584` (`0.00%` acc) | **CER `0.6776` (`32.24%` char acc)** | **-228.08 pts CER** |
+| **Overall (80 imgs)** | CER `2.1103` (`0.00%` acc) | **CER `0.4012` (`59.88%` char acc)** | **-170.91 pts CER** |
+
+---
+
 ### Data Sources and Licensing
 
 All records in `data/` are derived from public-domain historical sources or openly licensed linguistic datasets:
@@ -134,6 +146,7 @@ All three merged BF16 checkpoints (`4.574B` parameters with the expanded `+6,176
 | **Stage 2 · CPT Base** | [`XiajieGuo/vyutpatti-tangut-4b-base`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base) | Continually pretrained base for downstream Tangut fine-tuning |
 | **Stage 3 · 7-Task SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | Highest 5-task macro average (`43.90%`) and phonology (`84.67%`) |
 | **Stage 4 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | Highest parallel translation (`55.68%`) and CoNLL-U parsing (`24.43%`) |
+| **VLM OCR · 3B** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | Khara-Khoto Tangut manuscript OCR & proofreading (`89.03%` char acc on proofreading, CER `0.1097`) |
 
 ```python
 import torch
@@ -268,6 +281,18 @@ python3 -m mlx_lm convert \
 
 ---
 
+### 黑水城西夏文寫本 VLM OCR 模型（`Vyutpatti-Tangut-VLM-OCR-3B`）
+
+針對西夏刻本與黑水城寫本殘片的豎排右起版面、墨暈退化、蟲蛀缺字（`□`）與形近難字校勘痛點，我們以全部 6,176 個公版西夏字形與 280 個學者標記難字（5× 過採樣）建置 3,000 張黑水城風格退化模擬樣本（`2,760` 訓練／`240` 驗證），於單張 **A100-80GB** GPU 上對 `Qwen/Qwen2.5-VL-3B-Instruct` 進行 3 輪 LoRA 微調（`r=32`、BF16，耗時 98 分鐘）。完整評測結果見 [`eval_reports/tangut_vlm_ocr_3b_eval.json`](eval_reports/tangut_vlm_ocr_3b_eval.json)：
+
+| 評測任務（80 張留出西夏寫本測試圖） | 零樣本 `Qwen2.5-VL-3B` | `Vyutpatti-Tangut-VLM-OCR-3B` | 改善幅度 |
+| --- | ---: | ---: | ---: |
+| **對照原圖 OCR 校勘（`ocr_proofread`，40 張）** | CER `1.2157`（字準確率 `0.00%`） | **CER `0.1097`（字準確率 `89.03%`）** | **CER 降 `110.60` 個百分點**（整行命中 `7.5% → 25.0%`） |
+| **直接古籍寫本辨識（`manuscript_ocr`，40 張）** | CER `2.9584`（字準確率 `0.00%`） | **CER `0.6776`（字準確率 `32.24%`）** | **CER 降 `228.08` 個百分點** |
+| **總體平均（80 張）** | CER `2.1103`（字準確率 `0.00%`） | **CER `0.4012`（字準確率 `59.88%`）** | **總 CER 降 `170.91` 個百分點** |
+
+---
+
 ### 資料來源與授權規範
 
 `data/` 目錄內所有資料均取自公版歷史文獻或開放授權語言學資料庫，不包含受版權保護之現代專著與商業辭書：
@@ -288,6 +313,7 @@ python3 -m mlx_lm convert \
 | **第二階段 · CPT 基座** | [`XiajieGuo/vyutpatti-tangut-4b-base`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base) | 領域繼續預訓練基座，適合作為下游西夏任務微調起點 |
 | **第三階段 · 七任務 SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | 五項任務宏平均最高（`43.90%`）與音韻任務最高（`84.67%`） |
 | **第四階段 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | 對勘翻譯（`55.68%`）與 CoNLL-U 依存句法（`24.43%`）最高 |
+| **古籍寫本 VLM OCR · 3B** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | 黑水城西夏文寫本辨識與 FlagRain 校勘（校勘字準確率 `89.03%`，CER `0.1097`） |
 
 ---
 

@@ -1,0 +1,157 @@
+{
+  "base_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "output_dir": "/content/drive/MyDrive/Tangut-LLM-Lab/checkpoints/vyutpatti-tangut-vlm-ocr-3b",
+  "epochs": 3,
+  "lora_r": 32,
+  "train_examples": 2760,
+  "train_loss": 0.525,
+  "elapsed_seconds": 5883.8,
+  "zero_shot_baseline": {
+    "samples": 80,
+    "overall_cer": 2.1103,
+    "overall_char_accuracy": 0.0,
+    "exact_match_rate": 0.0375,
+    "by_task": {
+      "ocr_proofread": {
+        "samples": 40,
+        "cer": 1.2157,
+        "char_accuracy": 0.0,
+        "exact_match_rate": 0.075
+      },
+      "manuscript_ocr": {
+        "samples": 40,
+        "cer": 2.9584,
+        "char_accuracy": 0.0,
+        "exact_match_rate": 0.0
+      }
+    }
+  },
+  "fine_tuned": {
+    "samples": 80,
+    "overall_cer": 0.4012,
+    "overall_char_accuracy": 0.5988,
+    "exact_match_rate": 0.1375,
+    "by_task": {
+      "ocr_proofread": {
+        "samples": 40,
+        "cer": 0.1097,
+        "char_accuracy": 0.8903,
+        "exact_match_rate": 0.25
+      },
+      "manuscript_ocr": {
+        "samples": 40,
+        "cer": 0.6776,
+        "char_accuracy": 0.3224,
+        "exact_match_rate": 0.025
+      }
+    }
+  },
+  "cer_reduction_abs": 1.7091,
+  "sample_predictions": [
+    {
+      "id": "syn_proof_00752",
+      "task": "ocr_proofread",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_00752.png",
+      "gold_text": "𗰭□𗱕𗅆𗼃□𘀆𗄑",
+      "pred_text": "校勘正文：𗰭□𗱕𗅆𗼃□𘀆𗄑\n修正紀錄：第6字：`𘗇` → `□`（殘損誤認）"
+    },
+    {
+      "id": "syn_ocr_00443",
+      "task": "manuscript_ocr",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_00443.png",
+      "gold_text": "𗝓𗨝𗗄𘞤𗍹𗪐𗪊𗖡𗔭𗻿\n𗝓𗨝𗗄𘞤𗍹𗪐𗪊𗖡𗔭𗻿",
+      "pred_text": "𗝠𗥩𗖰𘞌𗍷𗪺𗪻𗖊𗔇𗾤\n𗝠𗥩𗖰𘞌𗍷𗪺𗪻𗖊𗔇𗾤"
+    },
+    {
+      "id": "syn_ocr_01762",
+      "task": "manuscript_ocr",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_01762.png",
+      "gold_text": "𗓚𘄽𗠰𗣧\n𗴺𗍊𗤶𗄈𗦇𗱕𗸐𘍔𗨙𘓇𘍐𗅋",
+      "pred_text": "𗔇𘄽𗓽𗣈\n𘚶𗍫𗤶𗕔𗦇𘆑𗟻𘋺𗫡𗳒𘌰𗅉"
+    },
+    {
+      "id": "syn_ocr_00448",
+      "task": "manuscript_ocr",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_00448.png",
+      "gold_text": "𗕿𘜝𘟡𗐈𘌫𗿪𘓩𗚐𘜭𗄂",
+      "pred_text": "𗕏𘚻𘝵𗏹𘌫𗿷𗰂𗚉𗚩𗄈"
+    },
+    {
+      "id": "syn_ocr_00600",
+      "task": "manuscript_ocr",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_00600.png",
+      "gold_text": "𗷾𗜂𗺾𘂝𘌄𗄑𗏸𘄵𗬉𗋼",
+      "pred_text": "𘈧𗜴𗺩𘂖𘌍𗄑𗏹𗳮𗬐𗋼"
+    },
+    {
+      "id": "syn_proof_01277",
+      "task": "ocr_proofread",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_01277.png",
+      "gold_text": "𗫌𘋩𗹓𘃡𗥩□𗀔𗄼𗟻□𗄊",
+      "pred_text": "校勘正文：𗫌𘋯𗹓𘃡𗥩□𗀔𗄼𗟻□𗄊\n修正紀錄：第2字：`𘋮` → `𘋯`（形近誤認）；第10字：`𗤫` → `□`（殘損誤認）"
+    },
+    {
+      "id": "syn_ocr_02103",
+      "task": "manuscript_ocr",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_02103.png",
+      "gold_text": "𗳩𗂎𘟄𗯿𘏐",
+      "pred_text": "𗳝𗂎𘟌𗯿𘏐"
+    },
+    {
+      "id": "syn_ocr_00310",
+      "task": "manuscript_ocr",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_00310.png",
+      "gold_text": "𘊄𗞟𘐤𘕲𗰣𘒬𗲄𗨞𘁠𗎺",
+      "pred_text": "𘊄𗞅𘐉𘕤𗰣𘒮𗲸𗨞𘁭𗎍"
+    },
+    {
+      "id": "syn_ocr_00053",
+      "task": "manuscript_ocr",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_00053.png",
+      "gold_text": "𘅟𘅡𗉚𗯃𗜅𗙳𗳀𗖑𗣍𘌘",
+      "pred_text": "𘅰𘅲𗉣𗮔𗜈𗰞𗇝𗖵𗣼𘕤"
+    },
+    {
+      "id": "syn_ocr_00676",
+      "task": "manuscript_ocr",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_00676.png",
+      "gold_text": "𗰭𗈱𘊣𘃣𘎟𘔴𘐀𗳷",
+      "pred_text": "𗰭𗈱𘊲𘃣𘛦𘔴𘐀𗳷"
+    },
+    {
+      "id": "syn_proof_02645",
+      "task": "ocr_proofread",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_02645.png",
+      "gold_text": "𗗯𘘣𗁀𘟑𗘺𘄀\n𗓱𘞌𘟂𗌭𘘍𗯴𘀍𘈷𗗙𗼄𘕤",
+      "pred_text": "校勘正文：𗗯𘘣𗁀𘟑𗘺𘄀\n𗓱𘞆𘟂𗌭𘘍𗯴𘀍𘈷𗗙𗼄𘕥\n修正紀錄：無修正"
+    },
+    {
+      "id": "syn_ocr_00298",
+      "task": "manuscript_ocr",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_00298.png",
+      "gold_text": "𗑷𘔭𗗁𗖣𖿠𗑝𗯵𗬽𘀦𘛉\n𗑷𘔭𗗁𗖣𖿠𗑝𗯵𗬽𘀦𘛉",
+      "pred_text": "𗑷𘔮𗗁𗖰𗢳𗑻𗯴𗭍𗹢𘛫\n𗑷𘔮𗗁𗖰𗢳𗑻𗯴𗭍𗹢𘛫"
+    },
+    {
+      "id": "syn_proof_02915",
+      "task": "ocr_proofread",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_02915.png",
+      "gold_text": "𗍳𗏡𘄡𗪺𘂎\n𗾈𘟩𘖑𘆥",
+      "pred_text": "校勘正文：𗏡𗏡𘄡𗪺𘂎\n𗾈𘟩𘖑𘆩\n修正紀錄：第2字：漏字補入 `𗏡`"
+    },
+    {
+      "id": "syn_proof_01437",
+      "task": "ocr_proofread",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_01437.png",
+      "gold_text": "𗤋𗕸𘒣□𗫂𗧙𘃞𘘣𗊛𗯒",
+      "pred_text": "校勘正文：𗤋𗕸𘒣□𗫂𗧙𘃡𘘣𗊛𗯒\n修正紀錄：第4字：`𗐾` → `□`（殘損誤認）；第8字：`𘘛` → `𘘣`（形近誤認）"
+    },
+    {
+      "id": "syn_ocr_01924",
+      "task": "manuscript_ocr",
+      "image": "/content/tangut_vlm_ocr_data/images/syn_01924.png",
+      "gold_text": "𘛡𗀔𗐽𗸦𘗒𗴨𘐩𗼡𗦹𘒇\n𘒣𘌽𗏇𗫂𘓐𗏇𘈩𗏇𗢸𗏇\n𗑷𗄊𘝯𗸸𗘺□𗷖",
+      "pred_text": "𘕂𗀐𗐽𗸦𘌅𗳩𘏉𗼠𗤫𘒇\n𘓖𘕂𗏁𗥞𘓐𗏁𘉄𗏁𗣆𗏁\n𗑃𗄊𘋨𘔜𗗙□𗷖"
+    }
+  ]
+}

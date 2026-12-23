@@ -1,0 +1,48 @@
+{
+  "status": "done",
+  "base_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "train_loss": 0.525,
+  "zero_shot_baseline": {
+    "samples": 80,
+    "overall_cer": 2.1103,
+    "overall_char_accuracy": 0.0,
+    "exact_match_rate": 0.0375,
+    "by_task": {
+      "ocr_proofread": {
+        "samples": 40,
+        "cer": 1.2157,
+        "char_accuracy": 0.0,
+        "exact_match_rate": 0.075
+      },
+      "manuscript_ocr": {
+        "samples": 40,
+        "cer": 2.9584,
+        "char_accuracy": 0.0,
+        "exact_match_rate": 0.0
+      }
+    }
+  },
+  "fine_tuned": {
+    "samples": 80,
+    "overall_cer": 0.4012,
+    "overall_char_accuracy": 0.5988,
+    "exact_match_rate": 0.1375,
+    "by_task": {
+      "ocr_proofread": {
+        "samples": 40,
+        "cer": 0.1097,
+        "char_accuracy": 0.8903,
+        "exact_match_rate": 0.25
+      },
+      "manuscript_ocr": {
+        "samples": 40,
+        "cer": 0.6776,
+        "char_accuracy": 0.3224,
+        "exact_match_rate": 0.025
+      }
+    }
+  },
+  "cer_reduction_abs": 1.7091,
+  "elapsed_seconds": 5883.8,
+  "updated_at": "2026-12-23T17:13:18Z"
+}
