@@ -1,0 +1,122 @@
+[
+  {
+    "name": "qwen25_3b_r16_gold",
+    "base_model": "Qwen/Qwen2.5-3B-Instruct",
+    "lora_r": 16,
+    "use_distilled": false,
+    "epochs": 2,
+    "lr": 0.00015,
+    "train_examples": 13756,
+    "train_loss": 0.4118,
+    "macro_average": 0.187,
+    "per_task_mean_score": {
+      "cloze_restore": 0.0213,
+      "leipzig_gloss": 0.3378,
+      "phonology_wenhai": 0.1237,
+      "translation": 0.2051,
+      "ud_parse": 0.247
+    },
+    "elapsed_seconds": 10464.8,
+    "checkpoint": "/content/drive/MyDrive/Tangut-LLM-Lab/checkpoints/ablations/ablation_qwen25_3b_r16_gold"
+  },
+  {
+    "name": "qwen25_3b_r32_gold",
+    "base_model": "Qwen/Qwen2.5-3B-Instruct",
+    "lora_r": 32,
+    "use_distilled": false,
+    "epochs": 2,
+    "lr": 0.00015,
+    "train_examples": 13756,
+    "train_loss": 0.3717,
+    "macro_average": 0.2292,
+    "per_task_mean_score": {
+      "cloze_restore": 0.0213,
+      "leipzig_gloss": 0.358,
+      "phonology_wenhai": 0.1662,
+      "translation": 0.3511,
+      "ud_parse": 0.2493
+    },
+    "elapsed_seconds": 10373.8,
+    "checkpoint": "/content/drive/MyDrive/Tangut-LLM-Lab/checkpoints/ablations/ablation_qwen25_3b_r32_gold"
+  },
+  {
+    "name": "qwen25_3b_r32_distill",
+    "base_model": "Qwen/Qwen2.5-3B-Instruct",
+    "lora_r": 32,
+    "use_distilled": true,
+    "epochs": 2,
+    "lr": 0.00012,
+    "train_examples": 14095,
+    "train_loss": 0.3907,
+    "macro_average": 0.2378,
+    "per_task_mean_score": {
+      "cloze_restore": 0.0213,
+      "leipzig_gloss": 0.3667,
+      "phonology_wenhai": 0.195,
+      "translation": 0.3464,
+      "ud_parse": 0.2596
+    },
+    "elapsed_seconds": 10525.0,
+    "checkpoint": "/content/drive/MyDrive/Tangut-LLM-Lab/checkpoints/ablations/ablation_qwen25_3b_r32_distill"
+  },
+  {
+    "name": "qwen3_4b_r32_distill",
+    "base_model": "Qwen/Qwen3-4B",
+    "lora_r": 32,
+    "use_distilled": true,
+    "epochs": 2,
+    "lr": 0.00012,
+    "train_examples": 14095,
+    "train_loss": 0.3752,
+    "macro_average": 0.255,
+    "per_task_mean_score": {
+      "cloze_restore": 0.0213,
+      "leipzig_gloss": 0.4521,
+      "phonology_wenhai": 0.22,
+      "translation": 0.3371,
+      "ud_parse": 0.2444
+    },
+    "elapsed_seconds": 12242.7,
+    "checkpoint": "/content/drive/MyDrive/Tangut-LLM-Lab/checkpoints/ablations/ablation_qwen3_4b_r32_distill"
+  },
+  {
+    "name": "qwen25_7b_r32_distill",
+    "base_model": "Qwen/Qwen2.5-7B-Instruct",
+    "lora_r": 32,
+    "use_distilled": true,
+    "epochs": 2,
+    "lr": 0.0001,
+    "train_examples": 14095,
+    "train_loss": 0.3457,
+    "macro_average": 0.265,
+    "per_task_mean_score": {
+      "cloze_restore": 0.0213,
+      "leipzig_gloss": 0.43,
+      "phonology_wenhai": 0.22,
+      "translation": 0.3705,
+      "ud_parse": 0.2831
+    },
+    "elapsed_seconds": 8687.5,
+    "checkpoint": "/content/drive/MyDrive/Tangut-LLM-Lab/checkpoints/ablations/ablation_qwen25_7b_r32_distill"
+  },
+  {
+    "name": "qwen25_7b_r64_distill",
+    "base_model": "Qwen/Qwen2.5-7B-Instruct",
+    "lora_r": 64,
+    "use_distilled": true,
+    "epochs": 2,
+    "lr": 0.0001,
+    "train_examples": 14095,
+    "train_loss": 0.3117,
+    "macro_average": 0.2744,
+    "per_task_mean_score": {
+      "cloze_restore": 0.0213,
+      "leipzig_gloss": 0.4077,
+      "phonology_wenhai": 0.285,
+      "translation": 0.3938,
+      "ud_parse": 0.264
+    },
+    "elapsed_seconds": 8676.7,
+    "checkpoint": "/content/drive/MyDrive/Tangut-LLM-Lab/checkpoints/ablations/ablation_qwen25_7b_r64_distill"
+  }
+]

@@ -194,13 +194,27 @@ def train_tangut_vlm_ocr(
     valid_rows = [json.loads(l) for l in valid_jsonl.read_text(encoding="utf-8").splitlines() if l.strip()]
 
     t0 = time.time()
-    print(f"==> Loading VLM base model: {base_model} ({len(train_rows)} train, {len(valid_rows)} valid)")
+    status_path = eval_report_path.parent / "vlm_ocr_status.json"
+    eval_report_path.parent.mkdir(parents=True, exist_ok=True)
+    status_path.write_text(
+        json.dumps({"status": "loading", "base_model": base_model, "train_examples": len(train_rows), "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=2),
+        encoding="utf-8",
+    )
+    print(f"==> Loading VLM base model: {base_model} ({len(train_rows)} train, {len(valid_rows)} valid)", flush=True)
     model, processor = load_vlm_model_and_processor(base_model, torch.bfloat16)
 
     # Zero-shot baseline CER before fine-tuning
-    print(f"==> Running zero-shot baseline evaluation on {min(max_eval, len(valid_rows))} Tangut manuscript samples...")
+    print(f"==> Running zero-shot baseline evaluation on {min(max_eval, len(valid_rows))} Tangut manuscript samples...", flush=True)
     base_metrics, _ = evaluate_vlm(model, processor, valid_rows, max_eval=max_eval)
-    print("    Zero-shot baseline:", json.dumps(base_metrics, ensure_ascii=False))
+    print("    Zero-shot baseline:", json.dumps(base_metrics, ensure_ascii=False), flush=True)
+    status_path.write_text(
+        json.dumps({"status": "training", "base_model": base_model, "zero_shot_baseline": base_metrics, "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    # Force right-padding during supervised training so prompt-length masking aligns cleanly from index 0
+    if hasattr(processor, "tokenizer") and processor.tokenizer is not None:
+        processor.tokenizer.padding_side = "right"
 
     model.config.use_cache = False
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -316,6 +330,23 @@ def train_tangut_vlm_ocr(
     }
     eval_report_path.parent.mkdir(parents=True, exist_ok=True)
     eval_report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    status_path.write_text(
+        json.dumps(
+            {
+                "status": "done",
+                "base_model": base_model,
+                "train_loss": report["train_loss"],
+                "zero_shot_baseline": base_metrics,
+                "fine_tuned": ft_metrics,
+                "cer_reduction_abs": report["cer_reduction_abs"],
+                "elapsed_seconds": report["elapsed_seconds"],
+                "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
     return report
 
 

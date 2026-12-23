@@ -1,0 +1,13 @@
+{
+  "status": "done",
+  "teacher_model": "Qwen/Qwen2.5-14B-Instruct",
+  "attempted_sentences": 800,
+  "verified_kept": 339,
+  "acceptance_rate": 0.4238,
+  "avg_verifier_score": 0.9788,
+  "min_score_threshold": 0.9,
+  "best_of_n": 4,
+  "batch_size": 4,
+  "elapsed_seconds": 4605.1,
+  "tangut_llm_distill_sft": "data/tangut_llm_distill_sft.jsonl"
+}

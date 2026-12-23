@@ -32,6 +32,12 @@ See [`eval_reports/tangut_bench_comparison.json`](eval_reports/tangut_bench_comp
 | **5-Task Macro Average** | **1.98%** | **43.90% (22.2×)** | **43.57% (22.0×)** |
 | **Eval Wall-Clock Time (150 items)** | 3,062.7 s | **1,663.6 s (1.84×)** | **1,665.8 s (1.84×)** |
 
+## Ablation Matrix & 14B Teacher Distillation
+Full 6-run ablation results without vocabulary expansion (`3B r16` → `7B r64`) and verified 14B teacher distillation summaries (`339 / 800` public-domain sentences accepted at `0.9788` mean verifier score) are archived in [`eval_reports/ablation_matrix.md`](eval_reports/ablation_matrix.md) and [`eval_reports/distill_summary.json`](eval_reports/distill_summary.json):
+- **Same-base control (`Qwen/Qwen3-4B`, `r=32`)**: Native `+6,176` vocabulary + CPT (`43.90%`) outperforms non-expanded SFT+distill (`25.50%`) by **`+18.40 pts`**.
+- **Cross-scale comparison**: `Vyutpatti-Tangut-4B-SFT` (`43.90%`) outperforms non-expanded `Qwen2.5-7B-Instruct` (`r=64`, `27.44%`) by **`+16.46 pts`**.
+- **Distillation gain**: Adding 339 verified 14B-distilled examples improves matched 3B `r=32` `Tangut-Bench` macro average (`22.92% → 23.78%`, `+0.86 pts`) and improves compact 4-bit MLX 3B glosser grammatical tag F1 (`+5.03 pts` in-domain, `+13.28 pts` out-of-domain, `val_loss = 0.654`).
+
 ## Ethical & Copyright Hygiene
 - **Strictly Open-Safe**: Excludes all copyrighted modern Tangut monographs, textbooks, and commercial dictionaries.
 - **Philological Limitations**: Outputs remain scholarly assistance drafts. Rare Buddhist technical terminology, damaged lacunae (`□`), and disputed functional morphemes require expert philological verification.

@@ -1,0 +1,166 @@
+{
+  "model": "/content/drive/MyDrive/Tangut-LLM-Lab/checkpoints/ablations/ablation_qwen25_7b_r32_distill",
+  "evaluated_items": 200,
+  "per_task_mean_score": {
+    "cloze_restore": 0.0213,
+    "leipzig_gloss": 0.43,
+    "phonology_wenhai": 0.22,
+    "translation": 0.3705,
+    "ud_parse": 0.2831
+  },
+  "macro_average": 0.265,
+  "sample_outputs": [
+    {
+      "id": "phon_U+18785",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𘞅**（U+18785，李範文號 L1639，四角號碼 `182420`）\n- GX2024.11 擬音：`tśwaṃ¹`\n- 龔煌城擬音（GHC）：`tśjwã¹`\n- 《文海》韻類：`1.26`（《同音》第 7 類）\n- 《文海》索引：L32.211（Ping_26）\n- 漢語釋義：【川】【钏】【椽】【篆】【传】\n- English gloss: a.transliteration"
+    },
+    {
+      "id": "phon_U+178E8",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗣨**（U+178E8，李範文號 L3569，四角號碼 `284122`）\n- GX2024.11 擬音：`lhi̱w¹`\n- 龔煌城擬音（GHC）：`lhew¹`\n- 《文海》韻類：`杂平9`（《同音》第 9 類）\n- 《文海》索引：M10.111（Za_Ping_IX）\n- 漢語釋義：【留】【琉】\n- English gloss: surname liu; a transliteration"
+    },
+    {
+      "id": "phon_U+17779",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗝹**（U+17779，李範文號 L4365，四角號碼 `504420`）\n- GX2024.11 擬音：`dźoṃ¹`\n- 龔煌城擬音（GHC）：`dźjow¹`\n- 《文海》韻類：`杂平7`（《同音》第 7 類）\n- 《文海》索引：M07.171（Za_Ping_VII）\n- 漢語釋義：【奘】【藏】\n- English gloss: a.surname"
+    },
+    {
+      "id": "phon_U+17CF9",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗳹**（U+17CD9，李範文號 L5863，四角號碼 `917440`）\n- GX2024.11 擬音：`tṣwae̱ṃ²`\n- 龔煌城擬音（GHC）：`tśiwəj²`\n- 《文海》韻類：`2.36`（《同音》第 7 類）\n- 漢語釋義：【青】\n- English gloss: a.transliteration"
+    },
+    {
+      "id": "phon_U+171FF",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗇿**（U+171FF，李範文號 L3869，四角號碼 `314122`）\n- GX2024.11 擬音：`lheṃ¹`\n- 龔煌城擬音（GHC）：`lhjɨj¹`\n- 《文海》韻類：`杂平9`（《同音》第 9 類）\n- 《文海》索引：M10.151（Za_Ping_IX）\n- 漢語釋義：【令】【林】\n- English gloss: a.transliteration"
+    },
+    {
+      "id": "phon_U+18505",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𘔅**（U+18505，李範文號 L0967，四角號碼 `172122`）\n- GX2024.11 擬音：`rŋi̱wr¹`\n- 龔煌城擬音（GHC）：`ŋewr¹`\n- 《文海》韻類：`1.87`（《同音》第 5 類）\n- 《文海》索引：L90.131（Ping_87）\n- 漢語釋義：【宁】\n- English gloss: a.surname"
+    },
+    {
+      "id": "phon_U+1819B",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𘆛**（U+1819B，李範文號 L0637，四角號碼 `127450`）\n- GX2024.11 擬音：`dźəh²`\n- 龔煌城擬音（GHC）：`dźjɨ̣²`\n- 《文海》韻類：`杂上7`（《同音》第 7 類）\n- 《文海》索引：M18.111（Za_Shang_VII）\n- 漢語釋義：【翟】鸟名\n- English gloss: bird name; a kind of bird"
+    },
+    {
+      "id": "phon_U+182F6",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𘋶**（U+182F6，李範文號 L5379，四角號碼 `834140`）\n- GX2024.11 擬音：`dzeṃ²`\n- 龔煌城擬音（GHC）：`dzjɨj²`\n- 《文海》韻類：`杂上6`（《同音》第 6 類）\n- 《文海》索引：M14.151（Za_Shang_VI）\n- 漢語釋義：【针】草名\n- English gloss: grass name; a kind of grass"
+    },
+    {
+      "id": "phon_U+18577",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𘕷**（U+18577，李範文號 L5639，四角號碼 `874400`）\n- GX2024.11 擬音：`tśoṃ¹`\n- 龔煌城擬音（GHC）：`tśjow¹`\n- 《文海》韻類：`1.56`（《同音》第 7 類）\n- 《文海》索引：L61.111（Ping_56）\n- 漢語釋義：【章】【张】【璋】【账】【獐】\n- English gloss: a.surname"
+    },
+    {
+      "id": "phon_U+178C4",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗣄**（U+178C4，李範文號 L3569，四角號碼 `284122`）\n- GX2024.11 擬音：`rmer²`\n- 龔煌城擬音（GHC）：`mjijr²`\n- 《文海》韻類：`2.68`（《同音》第 1 類）\n- 漢語釋義：【没】\n- English gloss: a.transliteration"
+    },
+    {
+      "id": "phon_U+17D39",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗴹**（U+17D39，李範文號 L0056，四角號碼 `102422`）\n- GX2024.11 擬音：`tśhiw¹`\n- 龔煌城擬音（GHC）：`tśhjiw¹`\n- 《文海》韻類：`1.45`（《同音》第 7 類）\n- 《文海》索引：L54.131（Ping_45）\n- 漢語釋義：【赵】【兆】\n- English gloss: a.surname"
+    },
+    {
+      "id": "phon_U+185F6",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𘗶**（U+185F6，李範文號 L0739，四角號碼 `137142`）\n- GX2024.11 擬音：`dźoṃ¹`\n- 龔煌城擬音（GHC）：`dźjow¹`\n- 《文海》韻類：`杂平7`（《同音》第 7 類）\n- 《文海》索引：M07.111（Za_Ping_VII）\n- 漢語釋義：1.匝、遍、返、度\n- English gloss: round/revolution/cycle"
+    },
+    {
+      "id": "phon_U+184D7",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𘓗**（U+184D7，李範文號 L1356，四角號碼 `174420`）\n- GX2024.11 擬音：`llah²`\n- 龔煌城擬音（GHC）：`ljạ²`\n- 《文海》韻類：`2.57`（《同音》第 9 類）\n- 漢語釋義：重\n- English gloss: heavy"
+    },
+    {
+      "id": "phon_U+17538",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗔸**（U+17538，李範文號 L4962，四角號碼 `804400`）\n- GX2024.11 擬音：`llwih²`\n- 龔煌城擬音（GHC）：`ljwị²`\n- 《文海》韻類：`2.60`（《同音》第 9 類）\n- 漢語釋義：1.入堕入陷入、置、系贯\n- English gloss: enter, fall into; enter/involve"
+    },
+    {
+      "id": "phon_U+17EB8",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗺸**（U+17EBA，李範文號 L3695，四角號碼 `284420`）\n- GX2024.11 擬音：`tśhə¹`\n- 龔煌城擬音（GHC）：`tśhjɨ¹`\n- 《文海》韻類：`1.29`（《同音》第 7 類）\n- 《文海》索引：L36.111（Ping_29）\n- 漢語釋義：【尺】【齿】【滞】\n- English gloss: a.transliteration"
+    },
+    {
+      "id": "phon_U+17C8F",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗲏**（U+17C8F，李範文號 L1539，四角號碼 `177440`）\n- GX2024.11 擬音：`tśhiw²`\n- 龔煌城擬音（GHC）：`tśhjiw²`\n- 《文海》韻類：`2.40`（《同音》第 7 類）\n- 漢語釋義：【赵】【兆】\n- English gloss: a.surname"
+    },
+    {
+      "id": "phon_U+18250",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𘉐**（U+18250，李範文號 L3967，四角號碼 `372420`）\n- GX2024.11 擬音：`yuo¹`\n- 龔煌城擬音（GHC）：`ˑio̱w¹`\n- 《文海》韻類：`1.57`（《同音》第 8 類）\n- 《文海》索引：L63.271（Ping_57）\n- 漢語釋義：功绩\n- English gloss: merit/achievement"
+    },
+    {
+      "id": "phon_U+18134",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𘄴**（U+18134，李範文號 L1567，四角號碼 `179400`）\n- GX2024.11 擬音：`tshi¹`\n- 龔煌城擬音（GHC）：`tshji¹`\n- 《文海》韻類：`1.11`（《同音》第 6 類）\n- 《文海》索引：L18.131（Ping_11）\n- 漢語釋義：1.要需求【齐】【寂】【戚】【籍】【缉】\n- English gloss: need/want"
+    },
+    {
+      "id": "phon_U+17724",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗜤**（U+17724，李範文號 L4356，四角號碼 `504400`）\n- GX2024.11 擬音：`rur¹`\n- 龔煌城擬音（GHC）：`rjur¹`\n- 《文海》韻類：`1.76`（《同音》第 9 類）\n- 《文海》索引：L81.231（Ping_76）\n- 漢語釋義：【儒】【儒】【孺】\n- English gloss: a.surname"
+    },
+    {
+      "id": "phon_U+18195",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𘆕**（U+18195，李範文號 L0637，四角號碼 `127440`）\n- GX2024.11 擬音：`tśhi¹`\n- 龔煌城擬音（GHC）：`tśhji¹`\n- 《文海》韻類：`1.10`（《同音》第 7 類）\n- 《文海》索引：L15.111（Ping_10）\n- 漢語釋義：【至】【止】【纸】【枝】【旨】【指】【知】【智】【脂】【蜘】【鸱】【轵】【志】【之】\n- English gloss: surname - zhi; a transliteration"
+    },
+    {
+      "id": "phon_U+173D8",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗏘**（U+173D8，李範文號 L2596，四角號碼 `232420`）\n- GX2024.11 擬音：`rġha̱r²`\n- 龔煌城擬音（GHC）：`ɣar²`\n- 《文海》韻類：`2.73`（《同音》第 8 類）\n- 漢語釋義：【哈】\n- English gloss: a.surname"
+    },
+    {
+      "id": "phon_U+183F1",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𘏱**（U+183F1，李範文號 L5679，四角號碼 `874520`）\n- GX2024.11 擬音：`si̱w²`\n- 龔煌城擬音（GHC）：`sew²`\n- 《文海》韻類：`2.38`（《同音》第 6 類）\n- 漢語釋義：【修】【秀】\n- English gloss: a.transliteration"
+    },
+    {
+      "id": "phon_U+173F9",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗏹**（U+173F9，李範文號 L3586，四角號碼 `284122`）\n- GX2024.11 擬音：`yu²`\n- 龔煌城擬音（GHC）：`ˑju²`\n- 《文海》韻類：`2.02`（《同音》第 8 類）\n- 漢語釋義：常\n- English gloss: often/always"
+    },
+    {
+      "id": "phon_U+1750E",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗔎**（U+1750E，李範文號 L4839，四角號碼 `802420`）\n- GX2024.11 擬音：`bae̱h¹`\n- 龔煌城擬音（GHC）：`biẹj¹`\n- 《文海》韻類：`1.60`（《同音》第 1 類）\n- 《文海》索引：L65.131（Ping_60）\n- 漢語釋義：【卑】\n- English gloss: a.surname"
+    },
+    {
+      "id": "phon_U+17DCE",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗷎**（U+17DEE，李範文號 L5368，四角號碼 `832140`）\n- GX2024.11 擬音：`rqaə̱r²`\n- 龔煌城擬音（GHC）：`kiər²`\n- 《文海》韻類：`2.85`（《同音》第 5 類）\n- 漢語釋義：分离\n- English gloss: separate/sever"
+    }
+  ],
+  "train_loss": 0.3457,
+  "elapsed_seconds": 8687.5
+}

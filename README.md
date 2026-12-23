@@ -84,6 +84,36 @@ The held-out benchmark file [`data/tangut_bench.jsonl`](data/tangut_bench.jsonl)
 
 ---
 
+### Ablation Study & 14B Teacher Distillation
+
+To isolate the contributions of **(1) native `+6,176` Tangut vocabulary expansion + CPT**, **(2) model scale & LoRA rank**, and **(3) verified teacher distillation**, we ran a 6-model ablation matrix on A100 without vocabulary expansion ([`eval_reports/ablation_matrix.md`](eval_reports/ablation_matrix.md), [`eval_reports/ablation_matrix.json`](eval_reports/ablation_matrix.json)) alongside an open-safe 14B teacher distillation pipeline ([`eval_reports/distill_summary.json`](eval_reports/distill_summary.json)).
+
+#### 1. Verified 14B Cloud Teacher Distillation ([`data/tangut_llm_distill_sft.jsonl`](data/tangut_llm_distill_sft.jsonl))
+- **Pipeline:** `Qwen/Qwen2.5-14B-Instruct` (Best-of-4 sampling) generated candidate Leipzig glosses for **800 public-domain Tangut sentences** drawn from `data/open_cpt.jsonl` (strictly deduplicated against `Tangut-Bench`), filtered by our deterministic philological verifier (`score ≥ 0.90`, enforcing 100% character conservation, `GX2024.11` reading accuracy, and strict 1-to-1 alignment).
+- **Yield:** **339 / 800 verified sentences** (`42.38%` acceptance rate, average verifier score **`0.9788 / 1.0000`**).
+- **Downstream Impact:** Incorporating these 339 verified distilled examples improves matched 3B `r=32` `Tangut-Bench` macro average by **`+0.86 pts`** (`22.92% → 23.78%`), and on compact 4-bit Apple Silicon MLX 3B glosser fine-tuning reduces validation loss to **`0.654`** while lifting grammatical tag F1 by **`+5.03 pts`** in-domain (`0.7033 → 0.7536`) and **`+13.28 pts`** out-of-domain (`0.6098 → 0.7426`) at `100%` 1-to-1 alignment.
+
+#### 2. Cross-Scale × LoRA Rank × Native Vocabulary Matrix (`Tangut-Bench`)
+
+| Experiment / Model | Base Model | LoRA Rank | Regime | Macro Avg | Leipzig Gloss | Phonology | Cloze (`□`) | UD Parse | Translation |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`Vyutpatti-Tangut-4B-SFT`** | **`Qwen3-4B` (+6,176 Vocab + CPT)** | **32** | **Native CPT + SFT** | **43.90%** | 43.05% | **84.67%** | **12.33%** | 24.09% | 55.38% |
+| **`Vyutpatti-Tangut-4B-RLVR`** | **`Qwen3-4B` (+6,176 Vocab + CPT)** | **32** | **Native + SFT + RLVR** | **43.57%** | 43.05% | 82.33% | **12.33%** | 24.43% | **55.68%** |
+| `qwen25_7b_r64_distill` | `Qwen2.5-7B-Instruct` (no expansion) | 64 | Gold + 14B Distill | 27.44% | 40.77% | 28.50% | 2.13% | 26.40% | 39.38% |
+| `qwen25_7b_r32_distill` | `Qwen2.5-7B-Instruct` (no expansion) | 32 | Gold + 14B Distill | 26.50% | 43.00% | 22.00% | 2.13% | **28.31%** | 37.05% |
+| `qwen3_4b_r32_distill` | `Qwen3-4B` (no expansion) | 32 | Gold + 14B Distill | 25.50% | **45.21%** | 22.00% | 2.13% | 24.44% | 33.71% |
+| `qwen25_3b_r32_distill` | `Qwen2.5-3B-Instruct` (no expansion) | 32 | Gold + 14B Distill | 23.78% | 36.67% | 19.50% | 2.13% | 25.96% | 34.64% |
+| `qwen25_3b_r32_gold` | `Qwen2.5-3B-Instruct` (no expansion) | 32 | Gold Only | 22.92% | 35.80% | 16.62% | 2.13% | 24.93% | 35.11% |
+| `qwen25_3b_r16_gold` | `Qwen2.5-3B-Instruct` (no expansion) | 16 | Gold Only | 18.70% | 33.78% | 12.37% | 2.13% | 24.70% | 20.51% |
+| `stock_base` (Zero-Shot) | `Qwen3-4B` (no expansion) | — | Zero-Shot | 1.98% | 0.00% | 0.00% | 6.00% | 0.00% | 3.92% |
+
+**Key ablation takeaways:**
+1. **Native vocabulary expansion + CPT is the dominant factor:** Holding the base architecture (`Qwen/Qwen3-4B`) and LoRA rank (`r=32`) constant, `+6,176` atomic Tangut tokens + semantic initialization + CPT delivers **`+18.40 pts`** higher macro average (`43.90%` vs. `25.50%`), including **`+62.67 pts`** on *Wenhai*/`GX2024.11` phonology and **`+21.67 pts`** on parallel translation.
+2. **A Tangut-native 4B model outperforms a non-expanded 7B `r=64` model by `+16.46 pts`** (`43.90%` vs. `27.44%`), demonstrating that fixing script fragmentation yields far larger gains than simply scaling parameters.
+3. **Monotonic scaling & distillation benefits:** Across non-expanded baselines, performance scales monotonically with LoRA rank, 14B teacher distillation, and parameter count (`18.70% → 22.92% → 23.78% → 25.50% → 26.50% → 27.44%`).
+
+---
+
 ### Data Sources and Licensing
 
 All records in `data/` are derived from public-domain historical sources or openly licensed linguistic datasets:
@@ -208,6 +238,36 @@ python3 -m mlx_lm convert \
 
 ---
 
+### 消融實驗與 14B 雲端教師蒸餾
+
+為嚴格拆解 **(1) `+6,176` 原生詞表擴充與 CPT**、**(2) 模型規模與 LoRA Rank** 及 **(3) 可驗證教師蒸餾** 各自的貢獻，我們於單張 A100 完成了 6 組無詞表擴充對照實驗（[`eval_reports/ablation_matrix.md`](eval_reports/ablation_matrix.md)、[`eval_reports/ablation_matrix.json`](eval_reports/ablation_matrix.json)）與公版語料 14B 教師蒸餾管線（[`eval_reports/distill_summary.json`](eval_reports/distill_summary.json)）。
+
+#### 1. 14B 雲端教師合成蒸餾（[`data/tangut_llm_distill_sft.jsonl`](data/tangut_llm_distill_sft.jsonl)）
+- **流程**：以 `Qwen/Qwen2.5-14B-Instruct`（Best-of-4）對取自 `data/open_cpt.jsonl` 的 **800 句公版西夏古籍**（嚴格去重、零洩漏）生成候選萊比錫標註，並透過確定性文獻學驗證器（門檻 `≥ 0.90`，檢查 100% 西夏字無幻覺守恆、`GX2024.11` 擬音核對與嚴格一對一對齊）進行篩選。
+- **產出**：精篩保留 **339 / 800 句**高品質合成標註（通過率 **`42.38%`**，驗證均分 **`0.9788 / 1.0000`**）。
+- **下游增益**：納入此 339 句蒸餾語料後，同參數 3B `r=32` 模型於 `Tangut-Bench` 宏平均提升 **`+0.86` 個百分點**（`22.92% → 23.78%`）；回灌至 Apple Silicon 本機 4-bit MLX 3B 標註模型微調時，驗證集 `val_loss` 降至 **`0.654`**，於留出評測集上語法標籤 F1 在域內提升 **`+5.03` 個百分點**（`0.7033 → 0.7536`）、跨域（OOD）暴漲 **`+13.28` 個百分點**（`0.6098 → 0.7426`），並維持 `100%` 嚴格一對一對齊。
+
+#### 2. 跨尺寸 × LoRA Rank × 原生詞表消融總表（`Tangut-Bench`）
+
+| 實驗 / 模型 | 底模 | LoRA Rank | 訓練方案 | 五任務宏平均 | 萊比錫標註 | 音韻＋《文海》 | 殘卷補字 (`□`) | UD 句法 | 古籍翻譯 |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`Vyutpatti-Tangut-4B-SFT`** | **`Qwen3-4B`（+6,176 原生詞表＋CPT）** | **32** | **Native CPT + SFT** | **43.90%** | 43.05% | **84.67%** | **12.33%** | 24.09% | 55.38% |
+| **`Vyutpatti-Tangut-4B-RLVR`** | **`Qwen3-4B`（+6,176 原生詞表＋CPT）** | **32** | **Native + SFT + RLVR** | **43.57%** | 43.05% | 82.33% | **12.33%** | 24.43% | **55.68%** |
+| `qwen25_7b_r64_distill` | `Qwen2.5-7B-Instruct`（無詞表擴充） | 64 | Gold + 14B 蒸餾 | 27.44% | 40.77% | 28.50% | 2.13% | 26.40% | 39.38% |
+| `qwen25_7b_r32_distill` | `Qwen2.5-7B-Instruct`（無詞表擴充） | 32 | Gold + 14B 蒸餾 | 26.50% | 43.00% | 22.00% | 2.13% | **28.31%** | 37.05% |
+| `qwen3_4b_r32_distill` | `Qwen3-4B`（無詞表擴充） | 32 | Gold + 14B 蒸餾 | 25.50% | **45.21%** | 22.00% | 2.13% | 24.44% | 33.71% |
+| `qwen25_3b_r32_distill` | `Qwen2.5-3B-Instruct`（無詞表擴充） | 32 | Gold + 14B 蒸餾 | 23.78% | 36.67% | 19.50% | 2.13% | 25.96% | 34.64% |
+| `qwen25_3b_r32_gold` | `Qwen2.5-3B-Instruct`（無詞表擴充） | 32 | 僅黃金語料 | 22.92% | 35.80% | 16.62% | 2.13% | 24.93% | 35.11% |
+| `qwen25_3b_r16_gold` | `Qwen2.5-3B-Instruct`（無詞表擴充） | 16 | 僅黃金語料 | 18.70% | 33.78% | 12.37% | 2.13% | 24.70% | 20.51% |
+| `stock_base`（零樣本基準） | `Qwen3-4B`（無詞表擴充） | — | Zero-Shot | 1.98% | 0.00% | 0.00% | 6.00% | 0.00% | 3.92% |
+
+**核心消融結論：**
+1. **原生詞表擴充＋語義初始化＋CPT 具決定性優勢**：在相同 `Qwen/Qwen3-4B` 底模與 `r=32` 設定下，原生詞表與 CPT 使五任務宏平均淨勝 **`+18.40` 個百分點**（`43.90%` vs. `25.50%`），其中音韻與《文海》領先 **`+62.67` 個百分點**、古籍翻譯領先 **`+21.67` 個百分點**。
+2. **4B 原生模型大幅超越 7B `r=64` 非擴充模型**：即便將底模擴大至 7B 並將 LoRA Rank 拉高至 64（`27.44%`），仍落後我們的 4B 原生模型 **`16.46` 個百分點**，印證解決西夏文字編碼碎片化遠比單純堆疊參數量更關鍵。
+3. **規模、Rank 與教師蒸餾呈單調正向增益**：在無詞表擴充組別內，總均分隨 Rank、14B 蒸餾與模型規模穩定遞增（`18.70% → 22.92% → 23.78% → 25.50% → 26.50% → 27.44%`）。
+
+---
+
 ### 資料來源與授權規範
 
 `data/` 目錄內所有資料均取自公版歷史文獻或開放授權語言學資料庫，不包含受版權保護之現代專著與商業辭書：
@@ -285,8 +345,8 @@ vyutpatti-tangut/
 │   ├── run_ablation_matrix.py                  # Optional ablation benchmark runner / 消融對照腳本（選用）
 │   ├── vlm_ocr_dataset.py                      # Optional VLM OCR dataset builder / 寫本 OCR 資料集腳本（選用）
 │   └── train_vlm_ocr.py                        # Optional VLM OCR LoRA trainer / 寫本 OCR 訓練腳本（選用）
-├── data/                                       # Open-licensed corpora, manifests & Tangut-Bench / 開放語料與評測集
-└── eval_reports/                               # A100 training metrics & benchmark reports / A100 訓練紀錄與評測報告
+├── data/                                       # Open-licensed corpora, 14B distilled SFT & Tangut-Bench / 開放語料、14B 蒸餾語料與評測集
+└── eval_reports/                               # A100 training metrics, 6-run ablation matrix & distill reports / A100 訓練紀錄、消融矩陣與蒸餾報告
 ```
 
 ---
