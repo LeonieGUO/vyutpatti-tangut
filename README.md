@@ -126,20 +126,6 @@ To address optical character recognition and OCR proofreading on degraded Tangut
 
 ---
 
-### Cursive Tangut Manuscript OCR Adapter (`Vyutpatti-Tangut-Cursive-OCR`)
-
-For fast, CPU-friendly recognition of **cursive Tangut (西夏草書)** manuscripts without sacrificing printed/woodblock accuracy, we release a **2.3 MB zero-forgetting hybrid residual adapter** ([`src/tangut_llm/train_tangut_cursive_ocr.py`](src/tangut_llm/train_tangut_cursive_ocr.py), [`src/tangut_llm/flagrain_cursive_ocr.py`](src/tangut_llm/flagrain_cursive_ocr.py)) built on top of MIT-licensed FlagRain `tangut-mixocr` (`mixocr-v4.9`). It losslessly exposes dual 512-dim L2-normalized visual embeddings from `glyph.onnx`, trains an L2-regularized residual adapter + calligraphic prototype bank on real cursive Tangut examples (108 characters / 210 historical glyph forms, 2,100 brush augmentations) plus 774 printed negative controls, and applies a cursive-vs-printed domain gate. Full metrics are recorded in [`eval_reports/cursive_ocr_model_meta.json`](eval_reports/cursive_ocr_model_meta.json):
-
-| Evaluation Split | Samples | Baseline `mixocr-v4.9` | `mixocr-v4.9-cursive-v1` | Gain |
-| --- | ---: | ---: | ---: | ---: |
-| **Unseen Real Cursive Manuscripts (LOOCV · Top-1)** | 173 | 30.64% | **61.27%** | **+30.63 pts (2.00×)** |
-| **Unseen Real Cursive Manuscripts (LOOCV · Top-5)** | 173 | 47.40% | **82.66%** | **+35.26 pts** |
-| **Unseen Real Cursive Manuscripts (LOOCV · Top-10)** | 173 | 54.91% | **85.55%** | **+30.64 pts** |
-| **Unseen Real Cursive Manuscripts (LOOCV · Top-24)** | 173 | 65.90% | **89.02%** | **+23.12 pts** |
-| **Unseen Printed / Woodblock Holdout (Top-1)** | 387 | 100.00% | **100.00%** | **0.00% regression** |
-
----
-
 ### Data Sources and Licensing
 
 All records in `data/` are derived from public-domain historical sources or openly licensed linguistic datasets:
@@ -161,7 +147,6 @@ All three merged BF16 checkpoints (`4.574B` parameters with the expanded `+6,176
 | **Stage 3 · 7-Task SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | Highest 5-task macro average (`43.90%`) and phonology (`84.67%`) |
 | **Stage 4 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | Highest parallel translation (`55.68%`) and CoNLL-U parsing (`24.43%`) |
 | **VLM OCR · 3B** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | Khara-Khoto Tangut manuscript OCR & proofreading (`89.03%` char acc on proofreading, CER `0.1097`) |
-| **Cursive OCR · ONNX** | [`XiajieGuo/vyutpatti-tangut-cursive-ocr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-cursive-ocr) | 2.3 MB zero-forgetting cursive Tangut adapter on `mixocr-v4.9` (LOOCV Top-1 `30.64% → 61.27%`, Top-5 `82.66%`, `0.00%` printed regression; MIT) |
 
 ```python
 import torch
@@ -308,20 +293,6 @@ python3 -m mlx_lm convert \
 
 ---
 
-### 西夏草書寫本零遺忘 OCR 適配器（`Vyutpatti-Tangut-Cursive-OCR`）
-
-針對**西夏草書（Cursive Tangut）**寫本的本地 CPU 高速辨識需求，我們基於 MIT 授權的 FlagRain `tangut-mixocr`（`mixocr-v4.9`）開發並開源了一套僅 **2.3 MB 的零遺忘混合草書殘差適配器**（[`src/tangut_llm/train_tangut_cursive_ocr.py`](src/tangut_llm/train_tangut_cursive_ocr.py)、[`src/tangut_llm/flagrain_cursive_ocr.py`](src/tangut_llm/flagrain_cursive_ocr.py)）。此模型無損導出 `glyph.onnx` 雙路 512 維歸一化視覺向量，結合 108 字／210 筆真實西夏草書例字（2,100 筆毛筆書寫增強）與 774 筆刻本負樣本訓練線性殘差適配器、多原型餘弦檢索庫與草書／刻本領域閘控。完整留一交叉驗證（LOOCV）結果見 [`eval_reports/cursive_ocr_model_meta.json`](eval_reports/cursive_ocr_model_meta.json)：
-
-| 評測切分（嚴格零洩漏留一交叉驗證） | 樣本數 | 原版 `mixocr-v4.9` | `mixocr-v4.9-cursive-v1` | 增幅 |
-| --- | ---: | ---: | ---: | ---: |
-| **未見真實西夏草書寫本（LOOCV · Top-1）** | 173 | 30.64% | **61.27%** | **+30.63 個百分點（2.00×）** |
-| **未見真實西夏草書寫本（LOOCV · Top-5）** | 173 | 47.40% | **82.66%** | **+35.26 個百分點** |
-| **未見真實西夏草書寫本（LOOCV · Top-10）** | 173 | 54.91% | **85.55%** | **+30.64 個百分點** |
-| **未見真實西夏草書寫本（LOOCV · Top-24）** | 173 | 65.90% | **89.02%** | **+23.12 個百分點** |
-| **未見刻本／印本留出對照（Top-1）** | 387 | 100.00% | **100.00%** | **0.00% 退化（零遺忘）** |
-
----
-
 ### 資料來源與授權規範
 
 `data/` 目錄內所有資料均取自公版歷史文獻或開放授權語言學資料庫，不包含受版權保護之現代專著與商業辭書：
@@ -343,7 +314,6 @@ python3 -m mlx_lm convert \
 | **第三階段 · 七任務 SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | 五項任務宏平均最高（`43.90%`）與音韻任務最高（`84.67%`） |
 | **第四階段 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | 對勘翻譯（`55.68%`）與 CoNLL-U 依存句法（`24.43%`）最高 |
 | **古籍寫本 VLM OCR · 3B** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | 黑水城西夏文寫本辨識與 FlagRain 校勘（校勘字準確率 `89.03%`，CER `0.1097`） |
-| **西夏草書 OCR · ONNX** | [`XiajieGuo/vyutpatti-tangut-cursive-ocr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-cursive-ocr) | 2.3 MB 零遺忘西夏草書殘差適配器（LOOCV Top-1 `30.64% → 61.27%`、Top-5 `82.66%`、刻本 `0.00%` 退化；MIT） |
 
 ---
 
