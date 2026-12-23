@@ -10,3 +10,12 @@ exports/
 *.pt
 *.gguf
 data/tokenizer_preview_*/
+
+# Secrets & credentials (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*secret*
