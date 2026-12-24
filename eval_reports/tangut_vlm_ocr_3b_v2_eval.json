@@ -1,0 +1,109 @@
+{
+  "version": "v2",
+  "base_model": "XiajieGuo/vyutpatti-tangut-vlm-ocr-3b (v1)",
+  "model_id": "XiajieGuo/vyutpatti-tangut-vlm-ocr-3b",
+  "hardware": "NVIDIA L4 (24 GB VRAM, BF16)",
+  "real_manuscript_sources": [
+    "Khara-Khoto Tang. 2892",
+    "Khara-Khoto Tang. 2546",
+    "Khara-Khoto Tang. 5116"
+  ],
+  "epochs": 2,
+  "lora_r": 32,
+  "train_examples": 2276,
+  "train_loss": 0.3139,
+  "elapsed_seconds": 6099.1,
+  "v1_baseline": {
+    "samples": 80,
+    "overall_cer": 0.9979,
+    "overall_char_accuracy": 0.0021,
+    "exact_match_rate": 0.05,
+    "by_task": {
+      "manuscript_ocr": {
+        "samples": 44,
+        "cer": 1.5878,
+        "char_accuracy": 0.0,
+        "exact_match_rate": 0.0
+      },
+      "ocr_proofread": {
+        "samples": 36,
+        "cer": 0.2213,
+        "char_accuracy": 0.7787,
+        "exact_match_rate": 0.1111
+      }
+    },
+    "by_source": {
+      "real_manuscript": {
+        "samples": 37,
+        "cer": 1.7534,
+        "char_accuracy": 0.0,
+        "exact_match_rate": 0.0
+      },
+      "real_flagrain_proofread": {
+        "samples": 30,
+        "cer": 0.2391,
+        "char_accuracy": 0.7609,
+        "exact_match_rate": 0.0667
+      },
+      "synthetic_flagrain_proofread": {
+        "samples": 6,
+        "cer": 0.1346,
+        "char_accuracy": 0.8654,
+        "exact_match_rate": 0.3333
+      },
+      "synthetic_khara_khoto": {
+        "samples": 7,
+        "cer": 0.7612,
+        "char_accuracy": 0.2388,
+        "exact_match_rate": 0.0
+      }
+    }
+  },
+  "v2_fine_tuned": {
+    "samples": 80,
+    "overall_cer": 0.3659,
+    "overall_char_accuracy": 0.6341,
+    "exact_match_rate": 0.075,
+    "by_task": {
+      "manuscript_ocr": {
+        "samples": 44,
+        "cer": 0.5118,
+        "char_accuracy": 0.4882,
+        "exact_match_rate": 0.0
+      },
+      "ocr_proofread": {
+        "samples": 36,
+        "cer": 0.1738,
+        "char_accuracy": 0.8262,
+        "exact_match_rate": 0.1667
+      }
+    },
+    "by_source": {
+      "real_manuscript": {
+        "samples": 37,
+        "cer": 0.4425,
+        "char_accuracy": 0.5575,
+        "exact_match_rate": 0.0
+      },
+      "real_flagrain_proofread": {
+        "samples": 30,
+        "cer": 0.1838,
+        "char_accuracy": 0.8162,
+        "exact_match_rate": 0.1333
+      },
+      "synthetic_flagrain_proofread": {
+        "samples": 6,
+        "cer": 0.125,
+        "char_accuracy": 0.875,
+        "exact_match_rate": 0.3333
+      },
+      "synthetic_khara_khoto": {
+        "samples": 7,
+        "cer": 0.8582,
+        "char_accuracy": 0.1418,
+        "exact_match_rate": 0.0
+      }
+    }
+  },
+  "cer_reduction_abs": 0.632
+}
