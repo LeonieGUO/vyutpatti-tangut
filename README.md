@@ -146,7 +146,8 @@ All three merged BF16 checkpoints (`4.574B` parameters with the expanded `+6,176
 | **Stage 2 · CPT Base** | [`XiajieGuo/vyutpatti-tangut-4b-base`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base) | Continually pretrained base for downstream Tangut fine-tuning |
 | **Stage 3 · 7-Task SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | Highest 5-task macro average (`43.90%`) and phonology (`84.67%`) |
 | **Stage 4 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | Highest parallel translation (`55.68%`) |
-| **v1.1 · 4-Language Collation SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation) | Continual update on NVIDIA L4 (`Mahāsahasrapramardanī` 42-stanza collation); highest Zero-Lexicon Leipzig Glossing (`47.07%`, `+4.02 pts`) & CoNLL-U UD Syntax (`25.64%`, `+1.55 pts`) |
+| **v1.1 · 4-Language Collation SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation) | Continual update on NVIDIA L4 (`Mahāsahasrapramardanī` 42-stanza collation); highest CoNLL-U UD Syntax (`25.64%`, `+1.55 pts`) |
+| **v1.2 · Multi-Witness Collation SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.2) | Continual update on NVIDIA A100-80GB chaining from `v1.1` with Khara-Khoto `Tang. 2892/2546/5116` collation; all-time highs on Zero-Lexicon Leipzig Glossing (`49.53%`, `+6.48 pts`) & Manuscript Cloze (`18.67%`, `+6.34 pts`), `43.14%` macro |
 | **VLM OCR · 3B** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | Khara-Khoto Tangut manuscript OCR & proofreading (`89.03%` char acc on proofreading, CER `0.1097`) |
 
 ```python
@@ -314,7 +315,8 @@ python3 -m mlx_lm convert \
 | **第二階段 · CPT 基座** | [`XiajieGuo/vyutpatti-tangut-4b-base`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base) | 領域繼續預訓練基座，適合作為下游西夏任務微調起點 |
 | **第三階段 · 七任務 SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | 五項任務宏平均最高（`43.90%`）與音韻任務最高（`84.67%`） |
 | **第四階段 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | 對勘翻譯（`55.68%`）最高 |
-| **v1.1 · 四語對勘增量微調** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation) | 於 NVIDIA L4 融入《護國三寶偈》42 頌四語對勘微調；無詞典萊比錫標註（`47.07%`，`+4.02 pts`）與 CoNLL-U 依存句法（`25.64%`，`+1.55 pts`）雙創歷史新高 |
+| **v1.1 · 四語對勘增量微調** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation) | 於 NVIDIA L4 融入《護國三寶偈》42 頌四語對勘微調；CoNLL-U 依存句法（`25.64%`，`+1.55 pts`）最高 |
+| **v1.2 · 黑水城多本對勘更新** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.2) | 於 NVIDIA A100-80GB 承接 `v1.1` 融入黑水城寫本（`Tang. 2892/2546/5116`）多語對勘；無詞典萊比錫標註（`49.53%`，`+6.48 pts`）與殘卷缺字補全（`18.67%`，`+6.34 pts`）雙創歷史新高，宏平均 `43.14%` |
 | **古籍寫本 VLM OCR · 3B** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | 黑水城西夏文寫本辨識與 FlagRain 校勘（校勘字準確率 `89.03%`，CER `0.1097`） |
 
 ---

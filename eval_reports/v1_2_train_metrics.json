@@ -1,0 +1,9 @@
+{
+  "version": "v1.2",
+  "start_model": "XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cpt_loss": 1.565,
+  "sft_train_loss": 0.2624,
+  "sft_eval_loss": 0.3541,
+  "sft_seconds": 964.5
+}

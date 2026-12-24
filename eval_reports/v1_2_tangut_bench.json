@@ -1,0 +1,164 @@
+{
+  "model": "XiajieGuo/vyutpatti-tangut-4b-sft-v1.2",
+  "evaluated_items": 150,
+  "per_task_mean_score": {
+    "cloze_restore": 0.1867,
+    "leipzig_gloss": 0.4953,
+    "phonology_wenhai": 0.7,
+    "translation": 0.5249,
+    "ud_parse": 0.25
+  },
+  "macro_average": 0.4314,
+  "sample_outputs": [
+    {
+      "id": "phon_U+18785",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𘞅**（U+1792D，李範文號 L2696，四角號碼 `240122`）\n- GX2024.11 擬音：`la̱¹`\n- 龔煌城擬音（GHC）：`la¹`\n- 《文海》韻類：`1.17`（《同音》第 9 類）\n- 《文海》索引：L24.141（Ping_17）\n- 漢語釋義：1.凫、幡\n- English gloss: a.transliteration"
+    },
+    {
+      "id": "phon_U+178E8",
+      "task": "phonology_wenhai",
+      "score": 0.3,
+      "pred": "西夏字：**𗣨**（U+1792D，李範文號 L3496，四角號碼 `280422`）\n- GX2024.11 擬音：`tsho¹`\n- 龔煌城擬音（GHC）：`tshjo¹`\n- 《文海》韻類：`1.51`（《同音》第 6 類）\n- 《文海》索引：L57.261（Ping_51）\n- 漢語釋義：衣服\n- English gloss: clothes/clothes/theatric clothes"
+    },
+    {
+      "id": "phon_U+17779",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗝹**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`vwu̱h¹`\n- 龔煌城擬音（GHC）：`wụ¹`\n- 《文海》韻類：`1.58`（《同音》第 2 類）\n- 《文海》索引：L63.161（Ping_58）\n- 漢語釋義：榆\n- English gloss: elm"
+    },
+    {
+      "id": "phon_U+17CF9",
+      "task": "phonology_wenhai",
+      "score": 0.7,
+      "pred": "西夏字：**𗳹**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`tṣhau̱h¹`\n- 龔煌城擬音（GHC）：`tśhjụ¹`\n- 《文海》韻類：`1.58`（《同音》第 7 類）\n- 《文海》索引：L63.161（Ping_58）\n- 漢語釋義：诱\n- English gloss: attract, lure"
+    },
+    {
+      "id": "phon_U+171FF",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗇿**（U+1792D，李範文號 L3496，四角號碼 `280422`）\n- GX2024.11 擬音：`de¹`\n- 龔煌城擬音（GHC）：`djij¹`\n- 《文海》韻類：`1.36`（《同音》第 3 類）\n- 漢語釋義：疾病\n- English gloss: ill, disease"
+    },
+    {
+      "id": "phon_U+18505",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𘔅**（U+1792D，李範文號 L3496，四角號碼 `280422`）\n- GX2024.11 擬音：`rzur²`\n- 龔煌城擬音（GHC）：`zjur²`\n- 《文海》韻類：`2.70`（《同音》第 9 類）\n- 漢語釋義：火炬\n- English gloss: burning火炬"
+    },
+    {
+      "id": "phon_U+1819B",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𘆛**（U+1791D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`ntha¹`\n- 龔煌城擬音（GHC）：`thja̱¹`\n- 《文海》韻類：`1.22`（《同音》第 3 類）\n- 《文海》索引：L30.161（Ping_22）\n- 漢語釋義：纬线\n- English gloss: weft"
+    },
+    {
+      "id": "phon_U+182F6",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𘋶**（U+1792D，李範文號 L3596，四角號碼 `284140`）\n- GX2024.11 擬音：`gwi²`\n- 龔煌城擬音（GHC）：`gjwi²`\n- 《文海》韻類：`2.10`（《同音》第 5 類）\n- 漢語釋義：鬼\n- English gloss: ghost/spirit"
+    },
+    {
+      "id": "phon_U+18577",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𘕷**（U+1792D，李範文號 L3496，四角號碼 `280422`）\n- GX2024.11 擬音：`ror²`\n- 龔煌城擬音（GHC）：`rjor²`\n- 《文海》韻類：`2.80`（《同音》第 9 類）\n- 漢語釋義：茂盛\n- English gloss: abundant"
+    },
+    {
+      "id": "phon_U+178C4",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗣄**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`tho̱²`\n- 龔煌城擬音（GHC）：`tho²`\n- 《文海》韻類：`2.42`（《同音》第 3 類）\n- 漢語釋義：何\n- English gloss: what/which/whatever"
+    },
+    {
+      "id": "phon_U+17D39",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗴹**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`no̱²`\n- 龔煌城擬音（GHC）：`no²`\n- 《文海》韻類：`2.42`（《同音》第 3 類）\n- 漢語釋義：【脑】【瑙】\n- English gloss: brain"
+    },
+    {
+      "id": "phon_U+185F6",
+      "task": "phonology_wenhai",
+      "score": 0.3,
+      "pred": "西夏字：** rar**（U+1791D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`rar¹`\n- 龔煌城擬音（GHC）：`rjar¹`\n- 《文海》韻類：`1.82`（《同音》第 9 類）\n- 《文海》索引：L86.161（Ping_82）\n- 漢語釋義： rar\n- English gloss: rare"
+    },
+    {
+      "id": "phon_U+184D7",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𘓗**（U+1792D，李範文號 L2696，四角號碼 `240122`）\n- GX2024.11 擬音：`dẓə̱¹`\n- 龔煌城擬音（GHC）：`dźə¹`\n- 《文海》韻類：`杂平7`（《同音》第 7 類）\n- 《文海》索引：M07.262（Za_Ping_VII）\n- 漢語釋義：专注\n- English gloss: concentrate/zen; be single-minded/concentrated"
+    },
+    {
+      "id": "phon_U+17538",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗔸**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`baa̱²`\n- 龔煌城擬音（GHC）：`bia²`\n- 《文海》韻類：`2.15`（《同音》第 1 類）\n- 漢語釋義：【跋】\n- English gloss: a.surname"
+    },
+    {
+      "id": "phon_U+17EB8",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗺸**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`zwə¹`\n- 龔煌城擬音（GHC）：`zjwɨ¹`\n- 《文海》韻類：`1.30`（《同音》第 9 類）\n- 《文海》索引：L40.161（Ping_30）\n- 漢語釋義：籽\n- English gloss: seed"
+    },
+    {
+      "id": "phon_U+17C8F",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗲏**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`nah²`\n- 龔煌城擬音（GHC）：`njạ²`\n- 《文海》韻類：`2.57`（《同音》第 3 類）\n- 漢語釋義：恼怒\n- English gloss: worry, anger; annoyed/angry"
+    },
+    {
+      "id": "phon_U+18250",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𘉐**（U+1792D，李範文號 L3496，四角號碼 `280422`）\n- GX2024.11 擬音：`yuo¹`\n- 龔煌城擬音（GHC）：`ˑio̱w¹`\n- 《文海》韻類：`1.57`（《同音》第 8 類）\n- 《文海》索引：L62.131（Ping_57）\n- 漢語釋義：功\n- English gloss: contribution"
+    },
+    {
+      "id": "phon_U+18134",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𘄴**（U+1792D，李範文號 L2696，四角號碼 `240122`）\n- GX2024.11 擬音：`tshi¹`\n- 龔煌城擬音（GHC）：`tshji¹`\n- 《文海》韻類：`1.11`（《同音》第 6 類）\n- 《文海》索引：L18.251（Ping_11）\n- 漢語釋義：1.要需求【齐】【寂】【戚】【籍】【缉】\n- English gloss: important, urgent; want/need"
+    },
+    {
+      "id": "phon_U+17724",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗜤**（U+1791D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`kiw¹`\n- 龔煌城擬音（GHC）：`kjiw¹`\n- 《文海》韻類：`1.45`（《同音》第 5 類）\n- 《文海》索引：L54.161（Ping_45）\n- 漢語釋義：【记】树名\n- English gloss: a.kind.of.tree"
+    },
+    {
+      "id": "phon_U+18195",
+      "task": "phonology_wenhai",
+      "score": 0.7,
+      "pred": "西夏字：**𘆕**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`ŋġa̱²`\n- 龔煌城擬音（GHC）：`ga̱²`\n- 《文海》韻類：`2.21`（《同音》第 5 類）\n- 漢語釋義：瘦\n- English gloss: thin"
+    },
+    {
+      "id": "phon_U+173D8",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗏘**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`rġha̱r²`\n- 龔煌城擬音（GHC）：`ɣar²`\n- 《文海》韻類：`2.73`（《同音》第 8 類）\n- 漢語釋義：胸\n- English gloss: chest/upper.rather"
+    },
+    {
+      "id": "phon_U+183F1",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𘏱**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`si̱w²`\n- 龔煌城擬音（GHC）：`sew²`\n- 《文海》韻類：`2.38`（《同音》第 6 類）\n- 漢語釋義：1.花斑【秀】【修】【苏】【狩】【骚】【箫】\n- English gloss: spotted"
+    },
+    {
+      "id": "phon_U+173F9",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗏹**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`yu²`\n- 龔煌城擬音（GHC）：`ˑju²`\n- 《文海》韻類：`2.02`（《同音》第 8 類）\n- 漢語釋義：常\n- English gloss: frequently, often; always"
+    },
+    {
+      "id": "phon_U+1750E",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗔎**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`ġhae̱¹`\n- 龔煌城擬音（GHC）：`ɣiej¹`\n- 《文海》韻類：`1.34`（《同音》第 8 類）\n- 《文海》索引：L45.111（Ping_34）\n- 漢語釋義：整\n- English gloss: array"
+    },
+    {
+      "id": "phon_U+17DCE",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗷎**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`rqaə̱r²`\n- 龔煌城擬音（GHC）：`kiər²`\n- 《文海》韻類：`2.76`（《同音》第 5 類）\n- 漢語釋義：分离分别区分\n- English gloss: separate/distinguish"
+    }
+  ]
+}
