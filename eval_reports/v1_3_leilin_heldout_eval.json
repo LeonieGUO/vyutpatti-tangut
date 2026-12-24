@@ -1,0 +1,90 @@
+{
+  "model": "XiajieGuo/vyutpatti-tangut-4b-sft-v1.3",
+  "evaluated": 30,
+  "zhuzi_boilerplate_count": 0,
+  "zhuzi_boilerplate_rate": 0.0,
+  "valid_gloss_rate": 1.0,
+  "exact_1to1_alignment_rate": 0.9333,
+  "samples": [
+    {
+      "id": "leilin_clean_gloss_0006",
+      "has_zhuzi": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𘙌𘍴𗑠𗔫𗤾𘈎𘆄𗼻𗆖𘂤𗫻𗺖\n\\gla 𘙌 𘍴 𗑠 𗔫 𗤾𘈎 𘆄 𗼻𗆖 𘂤 𗫻 𗺖\n\\glb kə¹ llih¹ rir² duh¹ lo²-toh² nə² lləh²-rar¹ qha̱¹ ndźe¹ tsə̱¹\n\\glc PFV:IN/IMP:IN 入 ACCS 遇 兄弟 PL 地田 INTESS 居 草\n\\ft 一入，見其兄弟於田野之中，草\n```",
+      "gold": "```gloss\n\\ex 𘙌𘍴𗑠𗔫𗤾𘈎𘆄𗼻𗆖𘂤𗫻𗺖\n\\gla 𘙌 𘍴 𗑠 𗔫 𗤾𘈎 𘆄 𗼻𗆖 𘂤 𗫻 𗺖\n\\glb kə¹ llih¹ rir² duh¹ lo²-toh² nə² lləh²-rar¹ qha̱¹ ndźe¹ tsa̱¹\n\\glc PFV:IN/IMP:IN 入 ACCS 遇 兄弟 -PL 地田 INTESS 居 草\n\\ft 遭逢荒亂，兄弟居於田野之中，採草\n```"
+    },
+    {
+      "id": "leilin_clean_gloss_0060",
+      "has_zhuzi": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗎉𗗙𗞞𗤄𗊬𘘮𘁛𘞁𘆄𗑠𗥩𗷳𘙇𘃡𘗬\n\\gla 𗎉 𗗙 𗞞 𗤄 𗊬 𘘮 𘁛𘞁 𘆄 𗑠 𗥩 𗷳 𘙇 𘃡 𘗬\n\\glb kəh² ye¹ da² ryər¹ qu̱h² mo² zəh¹-li² nə² rir² lwu² du̱² rər² vi¹ dźu¹\n\\glc 伋 之 PFV/IMP 問 答 我 兒童 -PL -COM -CON 過 PFV:DIR/IMP:DIR 為₁ 欺\n\\ft 伋，何以問之？吾與諸童子相會，為時不久，乃妄\n```",
+      "gold": "```gloss\n\\ex 𗎉𗗙𗞞𗤄𗊬𘘮𘁛𘞁𘆄𗑠𗥩𗷳𘙇𘃡𘗬\n\\gla 𗎉 𗗙 𗞞 𗤄 𗊬 𘘮 𘁛𘞁 𘆄 𗑠 𗥩 𗷳 𘙇 𘃡 𘗬\n\\glb kəh² ye¹ da² ryər¹ qu̱h² mo² zəh¹-li² nə² rir² lwu² du̱² rər² vi¹ dźu¹\n\\glc 伋 -OBJ PFV/IMP 問 答 我 兒童 -PL -COM 聚 期 PFV:DIR/IMP:DIR 為₁ 欺\n\\ft 伋其故，答曰：「吾與兒童相約有期，豈可欺\n```"
+    },
+    {
+      "id": "leilin_clean_gloss_0112",
+      "has_zhuzi": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗷬𘝦𘃡𗾞𗇸𘓐𗖌𗞞𗜍𗖵𘓺𘁤𗫌𘋩𘙌\n\\gla 𗷬 𘝦 𘃡 𗾞𗇸 𘓐 𗖌 𗞞 𗜍 𗖵 𘓺𘁤 𗫌 𘋩 𘙌\n\\glb rtśhwor² dźə? vi¹ nnə²-zəh¹ dzwo² gə² da² sa¹ bu¹ rŋwə̱r¹-tśhiw² ni¹ do̱² kə¹\n\\glc 僕 ERG ERG 日夜 人 一 PFV/IMP 殺 REF 公主 居 TERM PFV:IN/IMP:IN\n\\ft 僕人。日夕時，人欲殺之，遂入公主家\n```",
+      "gold": "```gloss\n\\ex 𗷬𘝦𘃡𗾞𗇸𘓐𗖌𗞞𗜍𗖵𘓺𘁤𗫌𘋩𘙌\n\\gla 𗷬 𘝦 𘃡 𗾞𗇸 𘓐 𗖌 𗞞 𗜍 𗖵 𘓺𘁤 𗫌 𘋩 𘙌\n\\glb rtśhwor² dźə? vi¹ nnə²-zəh¹ dzwo² gə² da² sa¹ bu¹ rŋwə̱r¹-tśhiw² ni¹ do̱² kə¹\n\\glc 僕 ERG -APPL 晝夜 人 一 PFV/IMP 殺 -INS 公女 居 TERM PFV:IN/IMP:IN\n\\ft 家奴於白晝殺人，匿入公主府第之中不敢\n```"
+    },
+    {
+      "id": "leilin_clean_gloss_0120",
+      "has_zhuzi": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𘃛𗥦𗃵𗙼𗸋𗊴𗛧𘅞𘏋𘋨𘒇𗇋𘗠𗘩𗀹\n\\gla 𘃛 𗥦𗃵 𗙼 𗸋𗊴 𗛧 𘅞𘏋 𘋨𘒇 𗇋 𘗠 𗘩𗀹\n\\glb rar² ġhu̱¹-puh² yu² rtsi̱wr²-se¹ lluh¹ rner²-sə̱¹ dzwə¹-tshi² rmer² ġha̱¹ rnə̱r²-zih¹\n\\glc 即 皇宮 ANTE 液血 漂浮 面色 帝侍 -NMLZ 门 黄帝\n\\ft 即帝前，血流滿面，帝侍黃帝\n```",
+      "gold": "```gloss\n\\ex 𘃛𗥦𗃵𗙼𗸋𗊴𗛧𘅞𘏋𘋨𘒇𗇋𘗠𗘩𗀹\n\\gla 𘃛 𗥦𗃵 𗙼 𗸋𗊴 𗛧 𘅞𘏋 𘋨𘒇 𗇋 𘗠 𗘩𗀹\n\\glb rar² ġhu̱¹-puh² yu² rtsi̱wr²-se¹ lluh¹ rner²-sə̱¹ dzwə¹-tshi² rmer² ġha̱¹ rnə̱r²-zi¹\n\\glc 即 皇宮 前 血觸 流 面色 奉帝 -NMLZ 门 黃子\n\\ft 於楹柱前以頭觸柱，血流被面。帝令小黃門\n```"
+    },
+    {
+      "id": "leilin_clean_gloss_0145",
+      "has_zhuzi": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗫂𘕣𗍊𘋨𘟂𘘣𗫔𗂸𘒣𗸯𘐞𘟂𘉞𘘣𘂤\n\\gla 𗫂 𘕣 𗍊 𘋨 𘟂 𘘣 𗫔 𗂸 𘒣 𗸯 𘐞 𘟂 𘉞 𘘣 𘂤\n\\glb ta¹ vwa̱² su² dzwə¹ ŋwu̱² yə² yi¹ bi² da̱h² dźwu¹ ? ŋwu̱² na² yə² qha̱¹\n\\glc 者 何 如 帝 COP 謂 眾 臣 曰 仁 騎 COP 2SG 謂 INTESS\n\\ft 何如為帝乎？」眾臣曰：「仁德可為君。」\n```",
+      "gold": "```gloss\n\\ex 𗫂𘕣𗍊𘋨𘟂𘘣𗫔𗂸𘒣𗸯𘐞𘟂𘉞𘘣𘂤\n\\gla 𗫂 𘕣 𗍊 𘋨 𘟂 𘘣 𗫔 𗂸 𘒣 𗸯 𘐞 𘟂 𘉞 𘘣 𘂤\n\\glb ta¹ vwa̱² su² dzwə¹ ŋwu̱² yə² yi¹ bi² da̱h² dźwu¹ ŋwi̱² ŋwu̱² na² yə² qha̱¹\n\\glc 者 何 如 帝 COP 謂 眾 臣 曰 仁 騎 COP 2SG 謂 INTESS\n\\ft 為何如之君？」群臣皆曰：「君乃仁君也。」\n```"
+    },
+    {
+      "id": "leilin_clean_gloss_0207",
+      "has_zhuzi": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𘘣𗫶𗫈𗢪𘑫𗫸𗫸𗳒𗗎𘒣𘎪𗫶𗫂𘙌𗅆\n\\gla 𘘣 𗫶 𗫈 𗢪𘑫 𗫸𗫸 𗳒 𗗎 𘒣 𘎪 𗫶 𗫂 𘙌 𗅆\n\\glb yə² de² se¹ pi¹-qa̱ṃ¹ yih²-yih² ŋwu̱² rpwər¹ da̱h² ntshe¹ de² ta¹ kə¹ deṃ²\n\\glc 謂 DIR1- 今 比干 復復 INS 諫 曰 說₁ DIR1- TOP PFV:IN/IMP:IN 定\n\\ft 謂今復以比干之言諫之，其言果定\n```",
+      "gold": "```gloss\n\\ex 𘘣𗫶𗫈𗢪𘑫𗫸𗫸𗳒𗗎𘒣𘎪𗫶𗫂𘙌𗅆\n\\gla 𘘣 𗫶 𗫈 𗢪𘑫 𗫸𗫸 𗳒 𗗎 𘒣 𘎪 𗫶 𗫂 𘙌 𗅆\n\\glb yə² de² se¹ pi¹-qa̱ṃ¹ yih²-yih² ŋwu̱² rpwər¹ da̱h² ntshe¹ de² ta¹ kə¹ deṃ²\n\\glc 謂 DIR1-2A 今 比干 復復 INS 諫 曰 說₁ PROG TOP PFV:IN/IMP:IN 定\n\\ft 今比干屢屢進諫不休，必定\n```"
+    },
+    {
+      "id": "leilin_clean_gloss_0257",
+      "has_zhuzi": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗾖𘚇𘜔𗗙𗞞𘓯𗅉𘂆𘌎𗓈𗋚𘏒𘔫𘂀𗗙\n\\gla 𗾖 𘚇 𘜔 𗗙 𗞞 𘓯 𗅉 𘂆 𘌎𗓈 𗋚 𘏒 𘔫 𘂀 𗗙\n\\glb rgor¹ voh¹ rŋi̱wr² ye¹ da² khoṃ¹ nuo¹ tsə¹ śi²-lhwu̱¹ və² phai̱² llu̱h² se² ye¹\n\\glc 男 孤 一 -OBJ PFV:DOWN/IMP:DOWN 賜 又 CONC 穀服 DIR1- 解 貧 民 -OBJ\n\\ft 予諸孤，復以穀衣施於貧民，\n```",
+      "gold": "```gloss\n\\ex 𗾖𘚇𘜔𗗙𗞞𘓯𗅉𘂆𘌎𗓈𗋚𘏒𘔫𘂀𗗙\n\\gla 𗾖 𘚇 𘜔 𗗙 𗞞 𘓯 𗅉 𘂆 𘌎𗓈 𗋚 𘏒 𘔫 𘂀 𗗙\n\\glb rgor¹ voh¹ rŋi̱wr² ye¹ da² khoṃ¹ nuo¹ tsə¹ śi²-lhwu̱¹ və² phai̱² llu̱h² se² ye¹\n\\glc 男 孤 -PL -OBJ PFV/IMP 賜₁ 後 CONC 穀服 DIR1- 解 貧 民 -OBJ\n\\ft 賞賜眾多孤獨男子，隨後又開散穀物衣物予貧民，\n```"
+    },
+    {
+      "id": "leilin_clean_gloss_0262",
+      "has_zhuzi": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗟻𗿖𗨂𗐯𗓈𗔛𗳒𗫡𗆐𘊐𘓖𘒣𘓊𗸦𘀍\n\\gla 𗟻 𗿖𗨂𗐯 𗓈 𗔛 𗳒 𗫡𗆐 𘊐 𘓖 𘒣 𘓊𗸦 𘀍\n\\glb phi¹ ŋġaa̱²-yeṃ¹-qae̱h² lhwu̱¹ gwi² ŋwu̱² nə²-lleh² ke¹ qo̱ṃ¹ da̱h² rzər¹-dźwu¹ na²\n\\glc 使₁ 【宴嬰】 衣 着₁ -INS 至於 及 公 曰 寡人 汝\n\\ft 使燕嬰至，公曰：「寡人，汝\n```",
+      "gold": "```gloss\n\\ex 𗟻𗿖𗨂𗐯𗓈𗔛𗳒𗫡𗆐𘊐𘓖𘒣𘓊𗸦𘀍\n\\gla 𗟻 𗿖𗨂𗐯 𗓈 𗔛 𗳒 𗫡 𗆐 𘊐 𘓖 𘒣 𘓊𗸦 𘀍\n\\glb phi¹ ŋġaa̱²-yeṃ¹-qae̱h² lhwu̱¹ gwi² ŋwu̱² nə² lleh² ke¹ qo̱ṃ¹ da̱h² rzər¹-dźwu¹ na²\n\\glc 使₁ 【宴.】界 衣 着₂ -INS 至 來 及 公 曰 寡人 汝\n\\ft 入席，使晏嬰著衣而來。及至，景公曰：「寡人與汝\n```"
+    },
+    {
+      "id": "leilin_clean_gloss_0270",
+      "has_zhuzi": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗠰𗅉𘊐𘓖𗿖𗓞𘒫𘆝𘆤𗟻𘂛𘆝𗖌𗞞𗏋\n\\gla 𗠰 𗅉 𘊐 𘓖 𗿖 𗓞 𘒫 𘆝 𘆤 𗟻 𘂛 𘆝 𗖌 𗞞 𗏋\n\\glb thi¹ nuo¹ ke¹ qo̱ṃ¹ ŋġaa̱² tśu¹ nzi̱w² rer¹ śuo¹ phi¹ tshi̱² rer¹ gə² da² si²\n\\glc 飲 後 乃 公 顏 祖 遣 馬 養 使₁ 低 馬 一 PFV/IMP 死₂\n\\ft 飲後，乃遣公孫敖養馬，不久一匹劣馬死。\n```",
+      "gold": "```gloss\n\\ex 𗠰𗅉𘊐𘓖𗿖𗓞𘒫𘆝𘆤𗟻𘂛𘆝𗖌𗞞𗏋\n\\gla 𗠰 𗅉 𘊐 𘓖 𗿖 𗓞 𘒫 𘆝 𘆤 𗟻 𘂛 𘆝 𗖌 𗞞 𗏋\n\\glb thi¹ nuo¹ ke¹ qo̱ṃ¹ ŋġaa̱² tśu¹ nzi̱w² rer¹ śuo¹ phi¹ tshi̱² rer¹ gə² da² si²\n\\glc 飲 後 景 公 顏 銮 遣 馬 養 使₁ 贱 馬 一 PFV/IMP 死₁\n\\ft 之後，景公遣顏鑾養馬，竟死一馬。\n```"
+    },
+    {
+      "id": "leilin_clean_gloss_0321",
+      "has_zhuzi": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𘃞𘟑𗡝𘈫𗤒𗅁𘏉𗉺𗽂𗯩𘓐𘜔𗼠𗤩𗗙\n\\gla 𘃞 𘟑 𗡝 𘈫 𗤒 𗅁 𘏉𗉺𗽂 𗯩 𘓐 𘜔 𗼠𗤩 𗗙\n\\glb lə¹ ha̱ṃ² ka¹ wu̱² kiw¹ wu̱² tśhow¹-ṣaa̱¹-ġhi̱w¹ twu̱h¹ dzwo² rŋi̱wr² khwə¹-ghwaṃ¹ ye¹\n\\glc 也 漢 蹇 州 年 INE 越沙賈 處 人 多 屈原 之\n\\ft 也。漢代建武年間，穿沙賈處人多，屈原\n```",
+      "gold": "```gloss\n\\ex 𘃞𘟑𗡝𘈫𗤒𗅁𘏉𗉺𗽂𗯩𘓐𘜔𗼠𗤩𗗙\n\\gla 𘃞 𘟑 𗡝 𘈫 𗤒 𗅁 𘏉𗉺𗽂 𗯩 𘓐 𘜔 𗼠𗤩 𗗙\n\\glb lə¹ ha̱ṃ² ka¹ wu̱² kiw¹ wu̱² tśhow¹-ṣaa̱¹-ġhi̱w¹ twu̱h¹ dzwo² rŋi̱wr² khwə¹-ghwaṃ¹ ye¹\n\\glc 也 漢 闡 武 年 INE 越沙賈 處 人 多 屈原 之\n\\ft 之。漢建武年間，長沙某處眾人見屈原\n```"
+    }
+  ]
+}

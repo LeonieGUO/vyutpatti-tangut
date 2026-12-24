@@ -1,0 +1,12 @@
+{
+  "model": "XiajieGuo/vyutpatti-tangut-4b-sft-v1.3",
+  "start_model": "XiajieGuo/vyutpatti-tangut-4b-sft-v1.2",
+  "gpu": "NVIDIA L4",
+  "train_examples": 4235,
+  "clean_leilin_examples": 2835,
+  "open_replay_examples": 1400,
+  "valid_examples": 180,
+  "sft_train_loss": 0.2724,
+  "sft_eval_loss": 0.2518,
+  "sft_seconds": 3279.0
+}
