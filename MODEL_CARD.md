@@ -4,7 +4,8 @@
 `Vyutpatti-Tangut-4B` is a **100% Open-Safe (Apache-2.0)** Tangut-native language model family built by expanding `Qwen/Qwen3-4B` with **+6,176 atomic Unicode Tangut characters** (`U+17000–U+187FF`, `U+18D00–U+18D7F`, `U+16FE0`) and training across four stages on a single **NVIDIA A100-SXM4-40GB** GPU:
 - **`vyutpatti-tangut-4b-base`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base)): Tangut-native continually pretrained base model (Stage 1 + Stage 2 CPT).
 - **`vyutpatti-tangut-4b-sft`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft)): 7-task multi-task philological instruction-tuned model (Stage 3 SFT, highest 5-task macro score `43.90%`).
-- **`vyutpatti-tangut-4b-rlvr`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr)): Verifiable philological reinforcement learning variant trained with GRPO over 4 deterministic verifiers (Stage 4 RLVR, highest UD syntax `24.43%` and parallel translation `55.68%`).
+- **`vyutpatti-tangut-4b-rlvr`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr)): Verifiable philological reinforcement learning variant trained with GRPO over 4 deterministic verifiers (Stage 4 RLVR, highest parallel translation `55.68%`).
+- **`vyutpatti-tangut-4b-sft-v1.1-collation`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation)): Continual philological collation update trained on NVIDIA L4 (24 GB, BF16) with the 42-stanza 4-language *Mahāsahasrapramardanī Ratnagāthā* edition (`GX2024.11` + Yue Ji standard), achieving new best **Zero-Lexicon Leipzig Glossing (`47.07%`, `+4.02 pts`)** and **UD CoNLL-U Syntax (`25.64%`, `+1.55 pts`)**.
 
 ## Architecture & Training Specifications
 | Field | Value |
@@ -22,14 +23,14 @@
 ## Benchmark Results (`Tangut-Bench`, 150 Held-Out Zero-Leakage Items)
 See [`eval_reports/tangut_bench_comparison.json`](eval_reports/tangut_bench_comparison.json) for full machine-readable metrics and [`eval_reports/`](eval_reports/) for per-model sample outputs.
 
-| Task | Stock `Qwen/Qwen3-4B` | `vyutpatti-tangut-4b-sft` | `vyutpatti-tangut-4b-rlvr` |
-| --- | ---: | ---: | ---: |
-| `phonology_wenhai` (`GX2024.11` & *Wenhai*) | 0.00% | **84.67%** | 82.33% |
-| `translation` (Tangut→Zh/En) | 3.92% | 55.38% | **55.68%** |
-| `leipzig_gloss` (Zero-Lexicon) | 0.00% | **43.05%** | **43.05%** |
-| `ud_parse` (CoNLL-U) | 0.00% | 24.09% | **24.43%** |
-| `cloze_restore` (Manuscript `□`) | 6.00% | **12.33%** | **12.33%** |
-| **5-Task Macro Average** | **1.98%** | **43.90% (22.2×)** | **43.57% (22.0×)** |
+| Task | Stock `Qwen/Qwen3-4B` | `vyutpatti-tangut-4b-sft` | `vyutpatti-tangut-4b-rlvr` | `vyutpatti-tangut-4b-sft-v1.1-collation` |
+| --- | ---: | ---: | ---: | ---: |
+| `phonology_wenhai` (`GX2024.11` & *Wenhai*) | 0.00% | **84.67%** | 82.33% | 75.33% |
+| `translation` (Tangut→Zh/En) | 3.92% | 55.38% | **55.68%** | 52.44% |
+| `leipzig_gloss` (Zero-Lexicon) | 0.00% | 43.05% | 43.05% | **47.07%** |
+| `ud_parse` (CoNLL-U) | 0.00% | 24.09% | 24.43% | **25.64%** |
+| `cloze_restore` (Manuscript `□`) | 6.00% | **12.33%** | **12.33%** | 10.50% |
+| **5-Task Macro Average** | **1.98%** | **43.90% (22.2×)** | 43.57% (22.0×) | 42.20% (21.3×) |
 | **Eval Wall-Clock Time (150 items)** | 3,062.7 s | **1,663.6 s (1.84×)** | **1,665.8 s (1.84×)** |
 
 ## Ablation Matrix & 14B Teacher Distillation

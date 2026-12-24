@@ -130,7 +130,7 @@ To address optical character recognition and OCR proofreading on degraded Tangut
 
 All records in `data/` are derived from public-domain historical sources or openly licensed linguistic datasets:
 
-- **Public-domain historical texts (11th–14th c.):** *Leilin* (《類林》), *Suijin* (《新集碎金置掌文》), *Ezang 15 Mahāprajñāpāramitā Sūtra* (《俄藏15·大般若波羅蜜多經》), *Juyongguan Cloud Platform East-Wall Inscription* (1345 CE, four-language parallels), *Heart Sūtra* witnesses, *Sāgara-nāgarāja-paripṛcchā* (T599), and *Wenhai* (《文海》) 97 Level-Tone rhymes and 11 Mixed Category classes.
+- **Public-domain historical texts (11th–14th c.):** *Leilin* (《類林》), *Suijin* (《新集碎金置掌文》), *Ezang 15 Mahāprajñāpāramitā Sūtra* (《俄藏15·大般若波羅蜜多經》), *Juyongguan Cloud Platform East-Wall Inscription* (1345 CE, four-language parallels), *Mahāsahasrapramardanī Ratnagāthā* (《佛說守護大千國土經・護國三寶偈》, 42-stanza four-language collation across Sanskrit, Kangyur Tibetan, Khara-Khoto Tangut 9-syl/7-syl witnesses `Инв.№817` / `Or.12380/2474`, and Chinese `T0999`), *Heart Sūtra* witnesses, *Sāgara-nāgarāja-paripṛcchā* (T599), and *Wenhai* (《文海》) 97 Level-Tone rhymes and 11 Mixed Category classes.
 - **Open-licensed linguistic resources:** `UniversalDependencies/UD_Tangut-MiCA` (CC-BY-SA), `semakosa/tangut-pronunciation-db` (`GX2024.11` and Gong Hwang-cherng `GHC`), BabelStone *Wenhai* index (Andrew West), `tinbreaker/tangut-text` open corpus, and `tangut_xhzd` open character/compound lexicons.
 
 See [`data/corpus_manifest.json`](data/corpus_manifest.json) for exact per-source document counts and task splits.
@@ -145,7 +145,8 @@ All three merged BF16 checkpoints (`4.574B` parameters with the expanded `+6,176
 | --- | --- | --- |
 | **Stage 2 · CPT Base** | [`XiajieGuo/vyutpatti-tangut-4b-base`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base) | Continually pretrained base for downstream Tangut fine-tuning |
 | **Stage 3 · 7-Task SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | Highest 5-task macro average (`43.90%`) and phonology (`84.67%`) |
-| **Stage 4 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | Highest parallel translation (`55.68%`) and CoNLL-U parsing (`24.43%`) |
+| **Stage 4 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | Highest parallel translation (`55.68%`) |
+| **v1.1 · 4-Language Collation SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation) | Continual update on NVIDIA L4 (`Mahāsahasrapramardanī` 42-stanza collation); highest Zero-Lexicon Leipzig Glossing (`47.07%`, `+4.02 pts`) & CoNLL-U UD Syntax (`25.64%`, `+1.55 pts`) |
 | **VLM OCR · 3B** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | Khara-Khoto Tangut manuscript OCR & proofreading (`89.03%` char acc on proofreading, CER `0.1097`) |
 
 ```python
@@ -297,7 +298,7 @@ python3 -m mlx_lm convert \
 
 `data/` 目錄內所有資料均取自公版歷史文獻或開放授權語言學資料庫，不包含受版權保護之現代專著與商業辭書：
 
-- **公版歷史文獻（11–14 世紀）**：《類林》、《新集碎金置掌文》、《俄藏 15 · 大般若波羅蜜多經》、居庸關雲臺東壁四語刻石（1345 年）、《心經》寫本、《海龍王經》（T599）以及《文海》平聲 97 韻與雜類 11 韻分類。
+- **公版歷史文獻（11–14 世紀）**：《類林》、《新集碎金置掌文》、《俄藏 15 · 大般若波羅蜜多經》、居庸關雲臺東壁四語刻石（1345 年）、《佛說守護大千國土經・護國三寶偈》（42 頌梵・藏甘珠爾・黑水城西夏九字／七字本 `Инв.№817` / `Or.12380/2474`・漢譯 `T0999` 四語對勘本）、《心經》寫本、《海龍王經》（T599）以及《文海》平聲 97 韻與雜類 11 韻分類。
 - **開放授權語言學資源**：`UniversalDependencies/UD_Tangut-MiCA`（CC-BY-SA）、`semakosa/tangut-pronunciation-db`（`GX2024.11` 與龔煌城擬音 `GHC`）、BabelStone《文海》索引（Andrew West）、`tinbreaker/tangut-text` 開放語料及 `tangut_xhzd` 開放字詞資料。
 
 各來源篇數與任務切分明細見 [`data/corpus_manifest.json`](data/corpus_manifest.json)。
@@ -312,7 +313,8 @@ python3 -m mlx_lm convert \
 | --- | --- | --- |
 | **第二階段 · CPT 基座** | [`XiajieGuo/vyutpatti-tangut-4b-base`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base) | 領域繼續預訓練基座，適合作為下游西夏任務微調起點 |
 | **第三階段 · 七任務 SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | 五項任務宏平均最高（`43.90%`）與音韻任務最高（`84.67%`） |
-| **第四階段 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | 對勘翻譯（`55.68%`）與 CoNLL-U 依存句法（`24.43%`）最高 |
+| **第四階段 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | 對勘翻譯（`55.68%`）最高 |
+| **v1.1 · 四語對勘增量微調** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation) | 於 NVIDIA L4 融入《護國三寶偈》42 頌四語對勘微調；無詞典萊比錫標註（`47.07%`，`+4.02 pts`）與 CoNLL-U 依存句法（`25.64%`，`+1.55 pts`）雙創歷史新高 |
 | **古籍寫本 VLM OCR · 3B** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | 黑水城西夏文寫本辨識與 FlagRain 校勘（校勘字準確率 `89.03%`，CER `0.1097`） |
 
 ---

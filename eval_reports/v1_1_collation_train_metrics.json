@@ -1,0 +1,8 @@
+{
+  "start_model": "/content/drive/MyDrive/Tangut-LLM-Lab/checkpoints/vyutpatti-tangut-4b-sft",
+  "gpu": "NVIDIA L4",
+  "cpt_loss": 2.0331,
+  "sft_train_loss": 0.4154,
+  "sft_eval_loss": 0.3547,
+  "sft_seconds": 3299.4
+}
