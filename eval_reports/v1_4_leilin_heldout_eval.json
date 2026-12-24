@@ -1,0 +1,120 @@
+{
+  "model": "XiajieGuo/vyutpatti-tangut-4b-sft-v1.4",
+  "evaluated": 30,
+  "zhuzi_boilerplate_count": 0,
+  "zhuzi_boilerplate_rate": 0.0,
+  "archaic_style_count": 0,
+  "archaic_style_rate": 0.0,
+  "valid_gloss_rate": 1.0,
+  "exact_1to1_alignment_rate": 0.9333,
+  "samples": [
+    {
+      "id": "leilin_modern_gloss_0006",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𘙌𘍴𗑠𗔫𗤾𘈎𘆄𗼻𗆖𘂤𗫻𗺖\n\\gla 𘙌 𘍴 𗑠 𗔫 𗤾𘈎 𘆄 𗼻𗆖 𘂤 𗫻 𗺖\n\\glb kə¹ llih¹ rir² duh¹ lo²-toh² nə² lləh²-rar¹ qha̱¹ ndźe¹ tsə̱¹\n\\glc PFV:IN/IMP:IN 入 ACCS 遇 兄弟 PL 地田 INTESS 居 草\n\\ft 遇見了，兄弟們在田地裡住著，草\n```",
+      "gold": "```gloss\n\\ex 𘙌𘍴𗑠𗔫𗤾𘈎𘆄𗼻𗆖𘂤𗫻𗺖\n\\gla 𘙌 𘍴 𗑠 𗔫 𗤾𘈎 𘆄 𗼻𗆖 𘂤 𗫻 𗺖\n\\glb kə¹ llih¹ rir² duh¹ lo²-toh² nə² lləh²-rar¹ qha̱¹ ndźe¹ tsa̱¹\n\\glc PFV:IN/IMP:IN 入 ACCS 遇 兄弟 -PL 地田 INTESS 居 草\n\\ft 陷入困苦並遭遇災荒，兄弟們在田地裡採草吃。\n```"
+    },
+    {
+      "id": "leilin_modern_gloss_0048",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗪘𗳷𗂧𗖄𘆏𘓟𗅋𘇄𗑩𘔼𗳷𘒏𗑠𗸓𗿳\n\\gla 𗪘 𗳷 𗂧 𗖄 𘆏 𘓟 𗅋 𘇄 𗑩 𘔼 𗳷 𘒏 𗑠 𗸓 𗿳\n\\glb śi¹ tṣhau̱h¹ lheh² nwi¹ nllaə̱¹ dẓae̱² mi¹ lwu¹ ŋgi² nuo¹ tṣhau̱h¹ ga¹ rir² rdwə̱r¹ dzeṃ¹\n\\glc 先 楚 國 恩 還 信 NEG 損 願 CAUS 楚 軍 ACCS 騎 時\n\\ft 以前楚國的恩情沒有失掉，因為想要報答楚國的恩情，所以跟楚軍交戰的時候，\n```",
+      "gold": "```gloss\n\\ex 𗪘𗳷𗂧𗖄𘆏𘓟𗅋𘇄𗑩𘔼𗳷𘒏𗑠𗸓𗿳\n\\gla 𗪘 𗳷 𗂧 𗖄 𘆏 𘓟 𗅋 𘇄 𗑩 𘔼 𗳷 𘒏 𗑠 𗸓 𗿳\n\\glb śi¹ tṣhau̱h¹ lheh² nwi¹ nllaə̱¹ dẓae̱² mi¹ lwu¹ ŋgi² nuo¹ tṣhau̱h¹ ga¹ rir² rdwə̱r¹ dzeṃ¹\n\\glc 先 楚 國 恩 返 信 NEG 損 願 CAUS 楚 軍 ACCS 騎 時\n\\ft 為了報答從前楚國的恩情、不失信用，在與楚軍對陣的時候，\n```"
+    },
+    {
+      "id": "leilin_modern_gloss_0090",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𘂬𘘣𗉮𘃛𗍠𗃵𗙼𘏩𗗎𗅲𘙇𘃡𗤁𗂧𗤀\n\\gla 𘂬 𘘣 𗉮𘃛 𗍠𗃵 𗙼 𘏩 𗗎 𗅲 𘙇 𘃡 𗤁 𗂧 𗤀\n\\glb wo̱¹ yə² tśhə²-rar² khiṃ¹-puh² yu² feṃh² rpwər¹ teṃh² rər² vi¹ tśhiw¹ lheh² śe¹\n\\glc 有 謂 立即 瑾殿 ANTE 懸 諫 禮 PFV:DIR/IMP:DIR 為₁ 六 國 代\n\\ft 有時候，他立刻把琴懸在宮殿前面，向大家講禮節，六國時代\n```",
+      "gold": "```gloss\n\\ex 𘂬𘘣𗉮𘃛𗍠𗃵𗙼𘏩𗗎𗅲𘙇𘃡𗤁𗂧𗤀\n\\gla 𘂬𘘣 𗉮𘃛 𗍠𗃵 𗙼 𘏩 𗗎𗅲 𘙇 𘃡 𗤁𗂧 𗤀\n\\glb wo̱¹-yə² tśhə²-rar² khiṃ¹-puh² yu² feṃh² rpwər¹-teṃh² rər² vi¹ tśhiw¹-lheh² śe¹\n\\glc 有曰 立即 檀殿 ANTE 懸 諫禮 DIR2- 為₁ 六國 代\n\\ft 於是立刻把琴掛在宮殿前面，當作勸諫的禮器。他是六國時代\n```"
+    },
+    {
+      "id": "leilin_modern_gloss_0132",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𘄎𘝣𗈹𗦾𘃡𗅻𘜳𘏸𗭒𗈪𗓓𘑲𗁀𘞪𗅋\n\\gla 𘄎𘝣 𗈹𗦾 𘃡 𗅻𘜳 𘏸 𗭒 𗈪 𗓓 𘑲𗁀 𘞪𗅋\n\\glb gi¹-nae̱ṃ¹ nsi¹-nyu¹ vi¹ tshə¹-tha̱² ṣaə̱¹ khə¹ a¹ tśhe¹ tśoṃ¹-qo̱¹ teh¹-mi¹\n\\glc 清濁 察視 -APPL 舍利 師 足 PFV:UP/INTRG 舉 張廣 獨不\n\\ft 清濁，察視，舍利，師，足，一舉，張廣，獨不\n```",
+      "gold": "```gloss\n\\ex 𘄎𘝣𗈹𗦾𘃡𗅻𘜳𘏸𗭒𗈪𗓓𘑲𗁀𘞪𗅋\n\\gla 𘄎 𘝣 𗈹𗦾 𘃡 𗅻𘜳 𘏸 𗭒 𗈪 𗓓 𘑲 𗁀 𘞪𗅋\n\\glb gi¹ ṇae̱ṃ¹ nsi¹-nyu¹ vi¹ tshə¹-tha̱² ṣaə̱¹ khə¹ a¹ tśhe¹ tśoṃ¹ qo̱¹ teh¹-mi¹\n\\glc 清 濁 视-inspection -APPL 舍利 帝 足 PFV:UP/INTRG 舉 張 鋼 禮\n\\ft 是清廉還是貪濁。其餘七位使者都已經出發了，唯獨張綱沒有\n```"
+    },
+    {
+      "id": "leilin_modern_gloss_0174",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𘞌𗣜𗫻𘘣𗋚𘆏𘃡𘟑𗂧𗫡𗆐𗪘𗜈𗏴𘜼\n\\gla 𘞌 𗣜 𗫻 𘘣 𗋚 𘆏 𘃡 𘟑 𗂧 𗫡 𗆐 𗪘 𗜈 𗏴 𘜼\n\\glb rźər¹ thu² ndźe¹ yə² və² nllaə̱¹ vi¹ ha̱ṃ² lheh² nə² lleh² śi¹ zo̱ṃ² dźu¹ mpho²\n\\glc 實 此 居 謂 PFV:OUT/IMP:OUT 還 為₁ 漢 國 至 來 先 持 顯 合\n\\ft 他說：「我現在就在這裡。」於是漢國來到的時候，他顯然已經\n```",
+      "gold": "```gloss\n\\ex 𘞌𗣜𗫻𘘣𗋚𘆏𘃡𘟑𗂧𗫡𗆐𗪘𗜈𗏴𘜼\n\\gla 𘞌 𗣜 𗫻 𘘣 𗋚 𘆏 𘃡 𘟑 𗂧 𗫡𗆐 𗪘 𗜈 𗏴 𘜼\n\\glb rźər¹ thu² ndźe¹ yə² və² nllaə̱¹ vi¹ ha̱ṃ² lheh² nə²-lleh² śi¹ zo̱ṃ² dźu¹ mpho²\n\\glc 實 此 居 謂 PFV:OUT/IMP:OUT 還 為₁ 漢 國 來至 先 持 顯 合\n\\ft 蘇武果然還在這裡，於是讓他返回漢國。他當初拿著的符節，\n```"
+    },
+    {
+      "id": "leilin_modern_gloss_0216",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": false,
+      "pred": "```gloss\n\\ex 𘏼𘟙𗗙𗗎𘒣𘙌𘗐𗆧𘂆𗥦𗀔𗅋𗃡𗪵𘗐\n\\gla 𘏼𘟙 𗗙 𗗎 𘒣 𘙌 𘗐 𗆧 𘂆 𗥦 𗀔 𗅋𗃡𗪵 𘗐\n\\glb tśhiw²-ne² ye¹ rpwər¹ da̱h² kə¹ de² siw¹ tsə¹ ġhu̱¹ tśhaw¹ mi¹-puh²-tṣae̱¹ de²\n\\glc 紂 王 -OBJ 諫 曰 DIR1- INTRG/OPT 新 亦 頭 SUPE 不冠 INTRG/OPT\n\\ft 紂王勸諫說：「你如果再改嫁，頭上就不戴冠帽了！」\n```",
+      "gold": "```gloss\n\\ex 𘏼𘟙𗗙𗗎𘒣𘙌𘗐𗆧𘂆𗥦𗀔𗅋𗃡𗪵𘗐\n\\gla 𘏼𘟙 𗗙 𗗎 𘒣 𘙌 𘗐 𗆧 𘂆 𗥦 𗀔 𗅋𗃡 𗪵 𘗐\n\\glb tśhiw²-ne² ye¹ rpwər¹ da̱h² kə¹ de² siw¹ tsə¹ ġhu̱¹ tśhaw¹ mi¹-puh² tṣae̱¹ de²\n\\glc 紂 王 -OBJ 諫 曰 DIR1- DIR2 NEG.COP 新 CONC 頭 SUPE 不冠\n\\ft 勸諫紂王說：「他即使頭上不戴新的帽子，\n```"
+    },
+    {
+      "id": "leilin_modern_gloss_0258",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𘈈𘓯𗵁𗥑𘕘𗓁𗅉𘍑𘓖𗗎𗦇𗰁𘃞𘘣𗉔\n\\gla 𘈈𘓯 𗵁𗥑𘕘𗓁 𗅉 𘍑𘓖 𗗎 𗦇 𗰁 𘃞 𘘣 𗉔\n\\glb mmi¹-khoṃ¹ qhu̱¹-hu̱¹-tsə̱¹-mi¹ nuo¹ leṃ¹-qo̱ṃ¹ rpwər¹ lli̱w² dźuo² lə¹ yə² tśiw¹\n\\glc 施與 孔夫子 後 離公 諫 -NEC 勇 也 謂 周\n\\ft 賜給他，孔夫子說：「以後離群索居，我能夠做到。」說完以後，周\n```",
+      "gold": "```gloss\n\\ex 𘈈𘓯𗵁𗥑𘕘𗓁𗅉𘍑𘓖𗗎𗦇𗰁𘃞𘘣𗉔\n\\gla 𘈈𘓯 𗵁𗥑𘕘𗓁 𗅉 𘍑𘓖 𗗎 𗦇 𗰁 𘃞 𘘣 𗉔\n\\glb mmi¹-khoṃ¹ qhu̱¹-hu̱¹-tsə̱¹-mi¹ nuo¹ leṃ¹-qo̱ṃ¹ rpwər¹ lli̱w² dźuo² lə¹ yə² tśiw¹\n\\glc 恩賜 孔夫子 後 離公 諫 所 勇 也 謂 周\n\\ft 恩賜給他們。孔夫子聽說後稱讚靈公說：「接受勸諫是真正的勇敢啊！」他是周\n```"
+    },
+    {
+      "id": "leilin_modern_gloss_0300",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗃬𗈶𗅉𘘮𗫌𘋩𘓐𗗙𘙇𘘣𗐱𗧓𗗙𗥦𗫂\n\\gla 𗃬 𗈶 𗅉 𘘮𗫌 𘋩 𘓐 𗗙 𘙇 𘘣 𗐱 𗧓 𗗙 𗥦 𗫂\n\\glb lli̱² sə¹ nuo¹ mo²-ni¹ do̱² dzwo² ye¹ rər² yə² ni² ŋa̱² ye¹ ġhu̱¹ ta¹\n\\glc 畏 死₂ 後 我家 TERM 人 -OBJ PFV:DIR/IMP:DIR 謂 12PL 1SG -OBJ 頭 TOP\n\\ft 恐怕會死。後來我到家裡，對家裡的人說：「我就是你們的頭領，\n```",
+      "gold": "```gloss\n\\ex 𗃬𗈶𗅉𘘮𗫌𘋩𘓐𗗙𘙇𘘣𗐱𗧓𗗙𗥦𗫂\n\\gla 𗃬 𗈶 𗅉 𘘮 𗫌 𘋩 𘓐 𗗙 𘙇 𘘣 𗐱 𗧓 𗗙 𗥦 𗫂\n\\glb lli̱² sə¹ nuo¹ mo² ni¹ do̱² dzwo² ye¹ rər² yə² ni² ŋa̱² ye¹ ġhu̱¹ ta¹\n\\glc 畏 死₂ 後 我 居 TERM 人 -OBJ PFV:DIR/IMP:DIR 如此 1SG -OBJ 頭 TOP ᴛᴏᴘ\n\\ft 好害怕的呢！我死了以後，對身邊的人這樣說：把我的頭\n```"
+    },
+    {
+      "id": "leilin_modern_gloss_0342",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗥑𗡝𗤀𘋅𗒯𘊇𘏸𘙇𘃡𗤛𗐨𘏸𗓽𘂦𗧺\n\\gla 𗥑𗡝 𗤀 𘋅𗒯 𘊇 𘏸 𘙇 𘃡 𗤛 𗐨 𘏸 𗓽𘂦 𗧺\n\\glb hu̱¹-ka¹ śe¹ sa̱ṃ¹-khi¹ śoṃ¹ ṣaə̱¹ rər² vi¹ tśoṃ¹ ṣai̱¹ ṣaə̱¹ lo̱¹-ha̱ṃ¹ tho̱ṃ¹\n\\glc 蜀相 代 三奇 上 史 PFV:DIR/IMP:DIR 為₁ 中書 舒 史 羅漢 泉\n\\ft 蜀漢時代，三奇上書說：「為人做事，要像中書、舒、史、羅漢、泉\n```",
+      "gold": "```gloss\n\\ex 𗥑𗡝𗤀𘋅𗒯𘊇𘏸𘙇𘃡𗤛𗐨𘏸𗓽𘂦𗧺\n\\gla 𗥑𗡝 𗤀 𘋅𗒯 𘊇 𘏸 𘙇 𘃡 𗤛 𗐨 𘏸 𗓽𘂦 𗧺\n\\glb hu̱¹-ka¹ śe¹ sa̱ṃ¹-khi¹ śoṃ¹ ṣaə̱¹ rər² vi¹ tśoṃ¹ ṣai̱¹ ṣaə̱¹ lo̱¹-ha̱ṃ¹ tho̱ṃ¹\n\\glc 蜀相 代 沙奇 上 史 PFV:DIR/IMP:DIR 為₁ 中 舒 史 羅漢 波\n\\ft 苻堅時代擔任著作郎，後來做中書侍郎，和羅漢波\n```"
+    },
+    {
+      "id": "leilin_modern_gloss_0384",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗑔𗅐𗂧𗡼𘀍𘒣𗖵𗞞𗨻𗫈𘝵𘝵𗜍𗧠𘝶\n\\gla 𗑔𗅐 𗂧𗡼 𘀍 𘒣 𗖵 𗞞 𗨻 𗫈 𘝵𘝵 𗜍 𗧠 𘝶\n\\glb mə̱²-la̱² lheh²-rber² na² da̱h² bu¹ da² vwi̱² se¹ ye¹-ye¹ sa¹ qae̱h² the²\n\\glc 果然 國相 汝 言 -INS PFV/IMP 為 今 自相 殺 欲 何\n\\ft 真實的國家大臣，聽從你的話去做。現在你想要殺害自己，為什麼\n```",
+      "gold": "```gloss\n\\ex 𗑔𗅐𗂧𗡼𘀍𘒣𗖵𗞞𗨻𗫈𘝵𘝵𗜍𗧠𘝶\n\\gla 𗑔𗅐 𗂧 𗡼 𘀍 𘒣 𗖵 𗞞 𗨻 𗫈 𘝵𘝵 𗜍 𗧠 𘝶\n\\glb mə̱²-la̱² lheh² rber² na² da̱h² bu¹ da² vwi̱² se¹ ye¹-ye¹ sa¹ qae̱h² the²\n\\glc 果然 國 佐 汝 曰 -COMP DIR1- 為 今 自相 殺 欲 何\n\\ft 果然就像你這位輔國大臣說的那樣了！現在敵人想要把我們殺光，這該怎麼\n```"
+    },
+    {
+      "id": "leilin_modern_gloss_0426",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗧓𗞞𗜍𗧓𘘣𘝚𘝵𗦬𘒣𘘣𘌽𘓐𗤾𗣫𘟠\n\\gla 𗧓 𗞞 𗜍 𗧓 𘘣 𘝚 𘝵 𗦬 𘒣 𘘣 𘌽 𘓐 𗤾 𗣫 𘟠\n\\glb ŋa̱² da² sa¹ ŋa̱² yə² rkwər¹ ye¹ ġu̱² da̱h² yə² thə² dzwo² lo² tse̱ṃ¹ dzu̱¹\n\\glc 1SG PFV/IMP 殺 1SG 謂 盜 自 共 曰 謂 此 人 兄 小 愛\n\\ft 我殺了他！」盜賊說：「我們一起說他！」這個人很喜歡小\n```",
+      "gold": "```gloss\n\\ex 𗧓𗞞𗜍𗧓𘘣𘝚𘝵𗦬𘒣𘘣𘌽𘓐𗤾𗣫𘟠\n\\gla 𗧓 𗞞 𗜍 𗧓 𘘣 𘝚 𘝵 𗦬 𘒣 𘘣 𘌽 𘓐 𗤾𗣫 𘟠\n\\glb ŋa̱² da² sa¹ ŋa̱² yə² rkwər¹ ye¹ ġu̱² da̱h² yə² thə² dzwo² lo²-tse̱ṃ¹ dzu̱¹\n\\glc 1SG PFV/IMP 殺 1SG 謂 盜 自 共 曰 謂 DEM 人 弟子 愛\n\\ft 把我殺了吧！」強盜們彼此商量說：「這個人這麼愛護弟弟，\n```"
+    },
+    {
+      "id": "leilin_modern_gloss_0468",
+      "has_zhuzi": false,
+      "has_archaic": false,
+      "valid_gloss": true,
+      "exact_1to1_align": true,
+      "pred": "```gloss\n\\ex 𗪘𗍊𗶠𗅋𗢵𗗧𗕸𘒣𘌽𘓐𗫂𗝠𘓐𗱸𗤶\n\\gla 𗪘𗍊 𗶠 𗅋 𗢵 𗗧𗕸 𘒣 𘌽 𘓐 𗫂 𗝠 𘓐 𗱸 𗤶\n\\glb śi¹-su² ndzu̱² mi¹ rvwo̱r¹ qaa̱¹-tśhoṃ¹ da̱h² thə² dzwo² ta¹ si¹ dzwo² llu̱h¹ nne¹\n\\glc 如前 坐 NEG 起 賈充 曰 DEM 人 TOP 樹 人 石 心\n\\ft 像這樣坐著不動。賈充說：「這個人是樹木和石頭的心\n```",
+      "gold": "```gloss\n\\ex 𗪘𗍊𗶠𗅋𗢵𗗧𗕸𘒣𘌽𘓐𗫂𗝠𘓐𗱸𗤶\n\\gla 𗪘 𗍊 𗶠 𗅋 𗢵 𗗧𗕸 𘒣 𘌽 𘓐 𗫂 𗝠 𘓐 𗱸 𗤶\n\\glb śi¹ su² ndzu̱² mi¹ rvwo̱r¹ qaa̱¹-tśhoṃ¹ da̱h² thə² dzwo² ta¹ si¹ dzwo² llu̱h¹ nne¹\n\\glc 先 如 坐 NEG 起 郎中 曰 DEM 人 TOP 樹 人 石 心\n\\ft 卻像剛才一樣安坐著不站起來。郎中說：「這個人真是木頭人、石頭心腸\n```"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "model": "XiajieGuo/vyutpatti-tangut-4b-sft-v1.4",
+  "start_model": "XiajieGuo/vyutpatti-tangut-4b-sft-v1.2",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "train_examples": 5193,
+  "valid_examples": 206,
+  "source_counts": {
+    "leilin_modern_zh_v1_4": 2835,
+    "open_lexicon_chars": 420,
+    "juyongguan": 84,
+    "ud_tangut_mica_modern_zh": 412,
+    "tinbreaker_classical_modern_zh": 158,
+    "open_lexicon_words": 280,
+    "leilin_modern_trans": 333,
+    "ud_tangut_mica": 210,
+    "buddhist_modern_trans": 212,
+    "tinbreaker_classical": 160,
+    "huguosanbaoji_collation_modern_zh": 40,
+    "huguosanbaoji_collation": 44,
+    "huguosanbaoji_kb": 5
+  },
+  "task_counts": {
+    "leipzig_gloss": 3514,
+    "phonology_wenhai": 420,
+    "compound_analysis": 280,
+    "modern_zh_translation": 545,
+    "ud_parse": 120,
+    "cloze_restore": 160,
+    "translation": 90,
+    "multilingual_collation": 50,
+    "collation_philology_qa": 5,
+    "tangut_9_vs_7_collation": 9
+  },
+  "sft_train_loss": 0.3176,
+  "sft_eval_loss": 0.3259,
+  "sft_seconds": 1616.5
+}

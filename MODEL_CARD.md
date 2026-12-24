@@ -8,6 +8,7 @@
 - **`vyutpatti-tangut-4b-sft-v1.1-collation`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation)): Continual philological collation update trained on NVIDIA L4 (24 GB, BF16) with the 42-stanza 4-language *Mahāsahasrapramardanī Ratnagāthā* edition (`GX2024.11` + Yue Ji standard), achieving new best **UD CoNLL-U Syntax (`25.64%`, `+1.55 pts`)**.
 - **`vyutpatti-tangut-4b-sft-v1.2`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.2)): Continual multi-witness Khara-Khoto (`Tang. 2892 / 2546 / 5116`) trilingual collation update trained on NVIDIA A100-SXM4-80GB (BF16) starting from `v1.1-collation`, reaching all-time highs on **Zero-Lexicon Leipzig Glossing (`49.53%`, `+6.48 pts`)** and **Manuscript Cloze Restoration (`18.67%`, `+6.34 pts`)** with `43.14%` 5-task macro average.
 - **`vyutpatti-tangut-4b-sft-v1.3`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.3)): Continual clean-*Leilin* update trained on NVIDIA L4 (24 GB, BF16) starting from `v1.2`, replacing all legacy mechanical-gloss (`逐字釋讀`) *Leilin* samples with the Vols. 2–10 *Leilin* corpus OCR’d from woodblock plates in Shi Jinbo, Huang Zhenhua & Nie Hongyin, *Leilin yanjiu* (《類林研究》, 1993) (`2,835` clean *Leilin* + `1,400` open replay; `sft_eval_loss = 0.2518`), driving held-out *Leilin* boilerplate rate from **`84.1% → 0.0%`** (`100%` valid gloss, `93.33%` exact 1:1 alignment) and setting a new high on **Manuscript Cloze Restoration (`20.83%`)**.
+- **`vyutpatti-tangut-4b-sft-v1.4`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.4)): **Modern-Chinese Tangut-Syntax Edition**, retrained cleanly from `v1.2` on **NVIDIA A100-SXM4-80GB (BF16)** (`5,193` train / `206` valid, LoRA `r=32`, 2 epochs; `sft_train_loss = 0.3176`, `sft_eval_loss = 0.3259`, `26.9 min`) to translate Tangut into **clear, fluent, accurate Modern Chinese faithful to Tangut syntax** (preserving Buddhist terminology and proper nouns while eliminating pseudo-classical/archaic prose and legacy `逐字釋讀` boilerplate). Achieves **`0.0%`** boilerplate, **`0.0%`** archaic style, **`100%`** valid gloss format, and **`93.33%`** exact 1:1 alignment on held-out *Leilin* lines, while lifting `Tangut-Bench` Macro Average to **`42.36%`** (`+0.32 pts` over v1.3, Translation **`54.54%`**, Leipzig Glossing **`43.34%`**).
 
 ## Architecture & Training Specifications
 | Field | Value |
@@ -25,15 +26,15 @@
 ## Benchmark Results (`Tangut-Bench`, 150 Held-Out Zero-Leakage Items)
 See [`eval_reports/tangut_bench_comparison.json`](eval_reports/tangut_bench_comparison.json) for full machine-readable metrics and [`eval_reports/`](eval_reports/) for per-model sample outputs.
 
-| Task | Stock `Qwen/Qwen3-4B` | `vyutpatti-tangut-4b-sft` | `vyutpatti-tangut-4b-rlvr` | `v1.1-collation` | `v1.2` | **`v1.3`** |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `phonology_wenhai` (`GX2024.11` & *Wenhai*) | 0.00% | **84.67%** | 82.33% | 75.33% | 70.00% | 72.00% |
-| `translation` (Tangut→Zh/En) | 3.92% | 55.38% | **55.68%** | 52.44% | 52.49% | 50.84% |
-| `leipzig_gloss` (Zero-Lexicon) | 0.00% | 43.05% | 43.05% | 47.07% | **49.53%** | 42.70% |
-| `ud_parse` (CoNLL-U) | 0.00% | 24.09% | 24.43% | **25.64%** | 25.00% | 23.84% |
-| `cloze_restore` (Manuscript `□`) | 6.00% | 12.33% | 12.33% | 10.50% | 18.67% | **20.83%** |
-| **5-Task Macro Average** | **1.98%** | **43.90% (22.2×)** | 43.57% (22.0×) | 42.20% (21.3×) | 43.14% (21.8×) | **42.04% (21.2×)** |
-| **Held-Out *Leilin* (30 · Boilerplate / Valid / 1:1 Align)** | — | — | — | — | 84.1% / 99.1% / 90.7% | **0.0% / 100% / 93.33%** |
+| Task | Stock `Qwen/Qwen3-4B` | `vyutpatti-tangut-4b-sft` | `vyutpatti-tangut-4b-rlvr` | `v1.1-collation` | `v1.2` | `v1.3` | **`v1.4` (Modern-ZH)** |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `phonology_wenhai` (`GX2024.11` & *Wenhai*) | 0.00% | **84.67%** | 82.33% | 75.33% | 70.00% | 72.00% | 72.00% |
+| `translation` (Tangut→Zh/En) | 3.92% | 55.38% | **55.68%** | 52.44% | 52.49% | 50.84% | **54.54%** |
+| `leipzig_gloss` (Zero-Lexicon) | 0.00% | 43.05% | 43.05% | 47.07% | **49.53%** | 42.70% | 43.34% |
+| `ud_parse` (CoNLL-U) | 0.00% | 24.09% | 24.43% | **25.64%** | 25.00% | 23.84% | 23.24% |
+| `cloze_restore` (Manuscript `□`) | 6.00% | 12.33% | 12.33% | 10.50% | 18.67% | **20.83%** | 18.67% |
+| **5-Task Macro Average** | **1.98%** | **43.90% (22.2×)** | 43.57% (22.0×) | 42.20% (21.3×) | 43.14% (21.8×) | 42.04% (21.2×) | **42.36% (21.4×)** |
+| **Held-Out *Leilin* (30 · Boilerplate / Archaic / 1:1 Align)** | — | — | — | — | 84.1% / — / 90.7% | 0.0% / 53.7%* / 93.33% | **0.0% / 0.0% / 93.33%** |
 
 ## Ablation Matrix & 14B Teacher Distillation
 Full 6-run ablation results without vocabulary expansion (`3B r16` → `7B r64`) and verified 14B teacher distillation summaries (`339 / 800` public-domain sentences accepted at `0.9788` mean verifier score) are archived in [`eval_reports/ablation_matrix.md`](eval_reports/ablation_matrix.md) and [`eval_reports/distill_summary.json`](eval_reports/distill_summary.json):
