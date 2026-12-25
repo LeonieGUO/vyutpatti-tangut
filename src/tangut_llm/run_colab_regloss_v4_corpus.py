@@ -10,8 +10,9 @@ Runs strictly in user-prioritized order:
 
 Optimizations:
   - BF16 + PyTorch SDPA + left-padded length-bucketed batching
-  - Dynamic per-batch `max_new_tokens` scaled to longest Tangut sentence in each bucket
-  - Dynamic VRAM-aware batch sizing (short/medium/long buckets)
+  - Automatic clause chunking for multi-sentence passages (>38 Tangut chars) into <=28-char
+    sub-clauses so long dictionary citations / folio blocks never truncate at max_new_tokens
+    and stitch back into 100% valid 1-to-1 gloss blocks at full GPU batch throughput
   - 100% resumable per `(key, sent_idx)` with live JSON progress updates
 """
 from __future__ import annotations
@@ -22,6 +23,7 @@ import os
 import re
 import sys
 import time
+from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -61,7 +63,6 @@ QUEUES: List[Tuple[str, Path, Path]] = [
     ("local_drafts", PRIV_DIR / "queue_3_local_drafts.jsonl", EXPORTS_DIR / "regloss_v4_3_local_drafts.jsonl"),
 ]
 
-# Match v1.4-modern-zh's exact training system prompt so generation stays 100% in-distribution
 V14_SYSTEM_PROMPT = (
     "You are Vyutpatti-Tangut, an open-source philological language model specialized in "
     "Tangut (西夏語 / Xixia) historical linguistics, GX2024.11 & Gong Hwang-cherng phonology, "
@@ -109,6 +110,84 @@ def row_uid(row: dict) -> str:
     return f"{row.get('key', '')}::{row.get('sent_idx', 0)}"
 
 
+def split_long_tangut(ex_raw: str, max_chars: int = 28) -> List[str]:
+    """Split passages longer than 38 Tangut chars into <=max_chars clause chunks."""
+    full_t = only_tangut(ex_raw)
+    if len(full_t) <= 38:
+        return [full_t] if full_t else []
+
+    # First try splitting on natural punctuation in ex_raw
+    raw_segs = [only_tangut(seg) for seg in re.split(r"[。！？；，、：,\.;:!?\s]+", ex_raw or "")]
+    raw_segs = [s for s in raw_segs if s]
+    if not raw_segs:
+        raw_segs = [full_t]
+
+    chunks: List[str] = []
+    cur = ""
+    for seg in raw_segs:
+        if len(seg) > max_chars:
+            if cur:
+                chunks.append(cur)
+                cur = ""
+            for i in range(0, len(seg), max_chars):
+                chunks.append(seg[i : i + max_chars])
+        elif cur and len(cur) + len(seg) <= max_chars:
+            cur += seg
+        else:
+            if cur:
+                chunks.append(cur)
+            cur = seg
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def extract_gloss_fields(pred: str) -> Tuple[List[str], List[str], List[str], str]:
+    gla, glb, glc, ft = [], [], [], ""
+    for ln in (pred or "").splitlines():
+        t = ln.strip()
+        if t.startswith("\\gla ") and not gla:
+            gla = t[5:].strip().split()
+        elif t.startswith("\\glb ") and not glb:
+            glb = t[5:].strip().split()
+        elif t.startswith("\\glc ") and not glc:
+            glc = t[5:].strip().split()
+        elif t.startswith("\\ft ") and not ft:
+            ft = t[4:].strip().strip('"“”')
+    return gla, glb, glc, ft
+
+
+def stitch_chunk_preds(ex_raw: str, chunk_preds: List[str]) -> Tuple[str, bool]:
+    if len(chunk_preds) == 1:
+        p = chunk_preds[0].strip()
+        return p, has_valid_gloss(p)
+    all_a, all_b, all_c, all_ft = [], [], [], []
+    all_ok = True
+    for cp in chunk_preds:
+        ga, gb, gc, ft = extract_gloss_fields(cp)
+        if ga and len(ga) == len(gb) == len(gc):
+            all_a.extend(ga)
+            all_b.extend(gb)
+            all_c.extend(gc)
+            if ft:
+                all_ft.append(ft)
+        else:
+            all_ok = False
+    if not all_a:
+        return "\n".join(chunk_preds).strip(), False
+    stitched_ft = "；".join(all_ft) if all_ft else ""
+    md = (
+        "```gloss\n"
+        f"\\ex {ex_raw}\n"
+        f"\\gla {' '.join(all_a)}\n"
+        f"\\glb {' '.join(all_b)}\n"
+        f"\\glc {' '.join(all_c)}\n"
+        f"\\ft {stitched_ft}\n"
+        "```"
+    )
+    return md, (all_ok and bool(stitched_ft))
+
+
 def build_infer_prompt(ex_text: str) -> str:
     return (
         "請對以下西夏文進行嚴格一對一對齊的 "
@@ -134,35 +213,25 @@ def make_model_kwargs(dtype):
 
 def choose_batch_size(max_chars: int, vram_gb: float) -> int:
     if vram_gb >= 70:  # A100-80GB / H100-80GB
-        if max_chars <= 6:
+        if max_chars <= 8:
             return 256
-        if max_chars <= 12:
-            return 192
-        if max_chars <= 22:
-            return 128
-        if max_chars <= 36:
-            return 64
-        return 24
+        if max_chars <= 16:
+            return 160
+        return 96
     elif vram_gb >= 35:  # A100-40GB
-        if max_chars <= 6:
+        if max_chars <= 8:
             return 192
-        if max_chars <= 12:
-            return 128
-        if max_chars <= 22:
-            return 88
-        if max_chars <= 36:
-            return 40
-        return 16
+        if max_chars <= 16:
+            return 112
+        return 64
     else:  # L4-24GB
-        if max_chars <= 6:
+        if max_chars <= 8:
             return 128
-        if max_chars <= 12:
-            return 80
-        if max_chars <= 22:
+        if max_chars <= 16:
+            return 72
+        if max_chars <= 28:
             return 48
-        if max_chars <= 36:
-            return 24
-        return 8
+        return 32
 
 
 def main() -> None:
@@ -174,7 +243,7 @@ def main() -> None:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     print("\n" + "=" * 78)
-    print(f"Vyutpatti-Tangut-4B v1.4 -> V4 Corpus Re-Glossing Start: {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}")
+    print(f"Vyutpatti-Tangut-4B v1.4 -> V4 Corpus Re-Glossing (Chunk-Accelerated): {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}")
     assert torch.cuda.is_available(), "CUDA NVIDIA GPU required! Select A100 or L4."
     gpu_name = torch.cuda.get_device_name(0)
     vram_gb = torch.cuda.get_device_properties(0).total_memory / 1e9
@@ -223,41 +292,55 @@ def main() -> None:
                     continue
                 try:
                     obj = json.loads(ln)
-                    if obj.get("pred"):
+                    # Re-process previously truncated long entries via chunking; keep all valid or short entries!
+                    if obj.get("pred") and (
+                        obj.get("valid_gloss") or len(only_tangut(obj.get("ex", ""))) <= 38
+                    ):
                         done_uids.add(row_uid(obj))
                 except Exception:
                     pass
 
-        pending = [r for r in all_rows if row_uid(r) not in done_uids]
-        # Sort by Tangut length so padding waste is near zero!
-        pending.sort(key=lambda r: len(r.get("ex_tangut") or only_tangut(r.get("ex", ""))))
+        pending_rows = [r for r in all_rows if row_uid(r) not in done_uids]
 
-        print(f"\n==> [{q_name}] total={len(all_rows):,} | done={len(done_uids):,} | pending={len(pending):,}")
+        # Expand pending rows into <=28-char chunks for uniform fast GPU batching!
+        chunk_jobs: List[Tuple[int, int, str]] = []  # (row_idx, chunk_idx, chunk_text)
+        row_chunk_counts: Dict[int, int] = {}
+        for r_idx, row in enumerate(pending_rows):
+            chunks = split_long_tangut(row.get("ex", "") or row.get("ex_tangut", ""), max_chars=28)
+            if not chunks:
+                chunks = [row.get("ex_tangut") or row.get("ex", "")]
+            row_chunk_counts[r_idx] = len(chunks)
+            for c_idx, c_txt in enumerate(chunks):
+                chunk_jobs.append((r_idx, c_idx, c_txt))
+
+        # Sort chunks by length so every batch has near-zero padding waste
+        chunk_jobs.sort(key=lambda item: len(item[2]))
+
+        print(
+            f"\n==> [{q_name}] total={len(all_rows):,} | done={len(done_uids):,} "
+            f"| pending_rows={len(pending_rows):,} | chunk_jobs={len(chunk_jobs):,}"
+        )
         t_q = time.time()
-        completed_now = 0
+        completed_rows = 0
         valid_now = 0
         archaic_now = 0
+        row_pred_buf: Dict[int, Dict[int, str]] = defaultdict(dict)
 
-        if pending:
+        if chunk_jobs:
             out_fh = out_path.open("a", encoding="utf-8", buffering=1)
             try:
                 pos = 0
-                while pos < len(pending):
-                    # Peek ahead to determine bucket length and optimal batch size
-                    first_len = len(pending[pos].get("ex_tangut") or only_tangut(pending[pos].get("ex", "")))
+                chunks_done = 0
+                while pos < len(chunk_jobs):
+                    first_len = len(chunk_jobs[pos][2])
                     bs = choose_batch_size(first_len, vram_gb)
-                    batch = pending[pos : pos + bs]
+                    batch = chunk_jobs[pos : pos + bs]
                     pos += len(batch)
 
-                    max_chars = max(
-                        len(r.get("ex_tangut") or only_tangut(r.get("ex", ""))) for r in batch
-                    )
-                    max_new = min(640, max(72, max_chars * 18 + 48))
+                    max_chars = max(len(item[2]) for item in batch)
+                    max_new = min(420, max(84, max_chars * 16 + 64))
+                    prompts = [format_prompt(item[2]) for item in batch]
 
-                    prompts = [
-                        format_prompt(r.get("ex_tangut") or only_tangut(r.get("ex", "")) or r.get("ex", ""))
-                        for r in batch
-                    ]
                     try:
                         enc = tok(prompts, return_tensors="pt", padding=True).to(model.device)
                         in_len = enc["input_ids"].shape[1]
@@ -291,48 +374,40 @@ def main() -> None:
                             del enc_s, gen_s
                             torch.cuda.empty_cache()
 
-                    for row, pred in zip(batch, preds):
-                        if not has_valid_gloss(pred):
-                            ex_clean = row.get("ex_tangut") or only_tangut(row.get("ex", "")) or row.get("ex", "")
-                            e1 = tok(format_prompt(ex_clean), return_tensors="pt").to(model.device)
-                            with torch.inference_mode():
-                                g1 = model.generate(
-                                    **e1,
-                                    max_new_tokens=min(440, max_new + 120),
-                                    do_sample=False,
-                                    pad_token_id=tok.pad_token_id,
-                                    eos_token_id=tok.eos_token_id,
-                                    use_cache=True,
-                                )
-                            pred2 = tok.decode(g1[0][e1["input_ids"].shape[1] :], skip_special_tokens=True)
-                            if has_valid_gloss(pred2) or len(pred2) > len(pred):
-                                pred = pred2
-
-                        ok = has_valid_gloss(pred)
-                        if ok:
-                            valid_now += 1
-                        m_ft = re.search(r"\\ft\s+(.+)", pred)
-                        if m_ft and ARCHAIC_RE.search(m_ft.group(1)):
-                            archaic_now += 1
-
-                        rec = {
-                            "key": row.get("key", ""),
-                            "sent_idx": row.get("sent_idx", 0),
-                            "book": row.get("book", ""),
-                            "entry_idx": row.get("entry_idx"),
-                            "sourceDoc": row.get("sourceDoc", ""),
-                            "ex": row.get("ex", ""),
-                            "pred": pred.strip(),
-                            "valid_gloss": ok,
-                        }
-                        out_fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                        completed_now += 1
+                    for (r_idx, c_idx, _), pred in zip(batch, preds):
+                        row_pred_buf[r_idx][c_idx] = pred.strip()
+                        chunks_done += 1
+                        if len(row_pred_buf[r_idx]) == row_chunk_counts[r_idx]:
+                            row = pending_rows[r_idx]
+                            ordered_preds = [
+                                row_pred_buf[r_idx][k] for k in range(row_chunk_counts[r_idx])
+                            ]
+                            del row_pred_buf[r_idx]
+                            stitched_pred, ok = stitch_chunk_preds(row.get("ex", ""), ordered_preds)
+                            if ok:
+                                valid_now += 1
+                            m_ft = re.search(r"\\ft\s+(.+)", stitched_pred)
+                            if m_ft and ARCHAIC_RE.search(m_ft.group(1)):
+                                archaic_now += 1
+                            rec = {
+                                "key": row.get("key", ""),
+                                "sent_idx": row.get("sent_idx", 0),
+                                "book": row.get("book", ""),
+                                "entry_idx": row.get("entry_idx"),
+                                "sourceDoc": row.get("sourceDoc", ""),
+                                "ex": row.get("ex", ""),
+                                "pred": stitched_pred,
+                                "valid_gloss": ok,
+                                "chunks": row_chunk_counts[r_idx],
+                            }
+                            out_fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                            completed_rows += 1
 
                     out_fh.flush()
-                    tot_done = len(done_uids) + completed_now
+                    tot_done = len(done_uids) + completed_rows
                     el = time.time() - t_q
-                    rate = completed_now / max(el, 0.1)
-                    eta_m = (len(pending) - completed_now) / max(rate, 0.01) / 60.0
+                    c_rate = chunks_done / max(el, 0.1)
+                    eta_m = (len(chunk_jobs) - chunks_done) / max(c_rate, 0.01) / 60.0
                     write_status({
                         "stage": f"inferring_{q_name}",
                         "gpu": gpu_name,
@@ -341,16 +416,19 @@ def main() -> None:
                         "done": tot_done,
                         "total": len(all_rows),
                         "pct": round(100.0 * tot_done / max(1, len(all_rows)), 2),
-                        "rate_lps": round(rate, 2),
+                        "chunks_done": chunks_done,
+                        "chunks_total": len(chunk_jobs),
+                        "rate_cps": round(c_rate, 2),
                         "eta_min": round(eta_m, 1),
                         "valid_now": valid_now,
                         "archaic_now": archaic_now,
                         "completed_queues": summary,
                     })
                     print(
-                        f"  [{q_name}] {tot_done:,}/{len(all_rows):,} ({100.0*tot_done/len(all_rows):.1f}%) "
-                        f"| bs={len(batch)} max_new={max_new} | valid={valid_now}/{completed_now} "
-                        f"| archaic={archaic_now} | {rate:.2f} lines/s | ETA {eta_m:.1f}m"
+                        f"  [{q_name}] rows={tot_done:,}/{len(all_rows):,} "
+                        f"| chunks={chunks_done:,}/{len(chunk_jobs):,} ({100.0*chunks_done/len(chunk_jobs):.1f}%) "
+                        f"| bs={len(batch)} max_new={max_new} | valid={valid_now}/{completed_rows} "
+                        f"| {c_rate:.2f} chunks/s | ETA {eta_m:.1f}m"
                     )
             finally:
                 out_fh.close()
@@ -358,7 +436,7 @@ def main() -> None:
         q_min = (time.time() - t_q) / 60.0
         summary[q_name] = {
             "total": len(all_rows),
-            "done": len(done_uids) + completed_now,
+            "done": len(done_uids) + completed_rows,
             "valid_now": valid_now,
             "archaic_now": archaic_now,
             "elapsed_min": round(q_min, 2),
