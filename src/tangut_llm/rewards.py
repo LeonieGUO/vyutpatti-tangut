@@ -27,11 +27,16 @@ VALID_UPOS = {
     "PART", "PRON", "PROPN", "PUNCT", "SCONJ", "SYM", "VERB", "X",
 }
 
-CANONICAL_PREFIXES = {"DIR1-", "DIR2-", "NEG-", "PROH-", "INTER-", "CAUS-"}
+CANONICAL_PREFIXES = {"DIR1-", "DIR2-", "NEG-", "PROH-", "POT-", "APPR-"}
 CANONICAL_SUFFIXES = {
-    "-OBJ", "-GEN", "-ERG", "-INS", "-LOC", "-INE", "-COM", "-PL", "-NMLZ",
-    "-1SG", "-2SG", "-1PL", "-2PL", "-AGR", "-CAUS", "-COND", "-CONC",
-    "-SUBE", "-SUPE", "-CMPR", "-APPL", "-REFL", "-HON",
+    "-1SG", "-2SG", "-1PL", "-2PL", "-1DU", "-2DU", "-AGR",
+    "-CAUS", "-APPL", "-PRF", "-PROG", "-FUT", "-NEC", "-APPR",
+}
+CANONICAL_ENCLITICS = {
+    "=OBJ", "=ACC", "=GEN", "=ERG", "=INS", "=INS.CVB", "=LOC", "=LOC.CVB",
+    "=INE", "=INE.CVB", "=SUPE", "=SUBE", "=COM", "=CMPR",
+    "=TOP", "=FOC", "=COND", "=CONC", "=CVB", "=TMP",
+    "=SFP", "=SFP:Q", "=NMLZ", "=PL", "=INDF",
 }
 
 
@@ -95,10 +100,13 @@ def leipzig_alignment_reward(
             tchars = TANGUT_RE.findall(a)
             if not tchars:
                 continue
-            expected_parts = [gx_map.get(ch, "") for ch in tchars]
+            expected_parts = [
+                gx_map.get(tchars[idx - 1], "") if ch == "\U00016fe0" and idx > 0 else gx_map.get(ch, "")
+                for idx, ch in enumerate(tchars)
+            ]
             if all(expected_parts):
                 checked += 1
-                b_clean = b.strip("-").replace("-", ".")
+                b_clean = re.sub(r"[-=~.]+", ".", b.strip("-=~."))
                 if b_clean == ".".join(expected_parts):
                     matched += 1
         if checked > 0:
