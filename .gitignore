@@ -10,6 +10,9 @@ exports/
 *.pt
 *.gguf
 data/tokenizer_preview_*/
+data/v2_0_unified/v2_sft_train.jsonl
+data/v2_0_unified/v2_sft_valid.jsonl
+data/v2_0_unified/v2_rlvr_prompts.jsonl
 
 # Secrets & credentials (NEVER COMMIT)
 .env

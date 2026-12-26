@@ -84,6 +84,28 @@ The held-out benchmark file [`data/tangut_bench.jsonl`](data/tangut_bench.jsonl)
 
 ---
 
+### `Vyutpatti-Tangut-4B v2.0` — Unified V4 Leipzig, Verbinator, Buddhist Lexicon & 6-Verifier GRPO
+
+To eliminate mild drift accumulated across sequential `v1.1–v1.4` LoRA updates (`phonology_wenhai` `84.67% → 72.00%`) and unify our late-2026 linguistic advances in one clean checkpoint, **`v2.0`** retrains cleanly from pre-drift `vyutpatti-tangut-4b-sft` via **Stage 1 Unified Multi-Task SFT** (`19,356` strictly Open-Safe examples across 12 tasks; `sft_train_loss = 0.3066`, `sft_eval_loss = 0.3076`, zero leakage against all 675 `Tangut-Bench` items, `0%` boilerplate, `0%` archaic prose, `0%` legacy V3 tags) followed by **Stage 2 6-Verifier V4 GRPO/RLVR** (`240` balanced prompts × 4 rollouts across `v4_leipzig_gloss`, `phonology_wenhai`, `ud_parse`, `cloze_restore`, `verb_morphology`, and `buddhist_lexicon`; `grpo_loss = -0.008`):
+
+- **V4 Rgyalrongic-Adapted Tangut Leipzig Standard (`-`, `=`, `~`)**: Word-level verbal affixes use `-`, phrase-/clause-edge enclitics (`=OBJ`, `=LOC`, `=INE`, `=INS`, `=TOP`, `=FOC`, `=SFP`, `=COND`, `=NMLZ`, `=PL`) attach via `=`, stem reduplication uses `~`, independent `QUOT`/`COP` remain bare, and `\gla` preserves pure Tangut Unicode.
+- **Tangut Verbinator v3.2 & Buddhist Lexicon v2.2 (`FlagRain/Tangut-dictionary v1.0.0`, CC BY-SA 4.0)**: Integrates 829 verbs (14-slot template, 474 directional prefix pairings, 67 stem A/B alternations, valency frames, Tibetan parallels), 1,791 Buddhist terms (1,282 Tibetan / 591 Sanskrit equivalents), and 19,221 cleaned word entries.
+
+| Evaluation Suite (`v2_0_summary.json`) | `v1.4` (Modern-ZH) | **`sft-v2` (Unified SFT)** | **`rlvr-v2` (Unified SFT+GRPO)** | Best Delta vs `v1.4` |
+| --- | ---: | ---: | ---: | ---: |
+| **`Tangut-Bench` 5-Task Macro Avg (150 items)** | 42.36% | 42.84% | **43.73%** | **+1.37 pts** |
+| — `phonology_wenhai` (zero-leakage) | 72.00% | **80.67%** | **80.67%** | **+8.67 pts** |
+| — `translation` (Tangut → Zh/En) | 54.54% | 55.40% | **55.49%** | **+0.95 pts** |
+| — `ud_parse` (CoNLL-U) / `cloze_restore` (`□`) | 23.24% / 18.67% | 22.36% / 15.50% | **23.55% / 18.67%** | **+0.31 / +0.00 pts** |
+| **Held-Out V4 *Leilin* (30) — Legacy V3 Tags (↓)** | 46.67% | **0.00%** | **0.00%** | **-46.67 pts** |
+| — Strict V4 Clean Rate / Mean V4 Compliance | 53.33% / 80.67% | **96.67% / 97.50%** | **96.67% / 97.50%** | **+43.34 / +16.83 pts** |
+| — 1:1 Exact Alignment / Mean V4 RLVR Score | 86.67% / 75.43% | **96.67% / 92.21%** | 93.33% / 89.43% | **+10.00 / +16.78 pts** |
+| **Held-Out Verb Morphology (40 verbs)** | 41.92% | 57.11% | **58.53%** | **+16.61 pts** |
+| **Held-Out Buddhist Lexicon (60 terms)** | 48.40% | 52.15% | **52.65%** | **+4.25 pts** |
+| **Verb + Buddhist Macro (100 items)** | 45.16% | 54.63% | **55.59%** | **+10.43 pts** |
+
+---
+
 ### Ablation Study & 14B Teacher Distillation
 
 To isolate the contributions of **(1) native `+6,176` Tangut vocabulary expansion + CPT**, **(2) model scale & LoRA rank**, and **(3) verified teacher distillation**, we ran a 6-model ablation matrix on A100 without vocabulary expansion ([`eval_reports/ablation_matrix.md`](eval_reports/ablation_matrix.md), [`eval_reports/ablation_matrix.json`](eval_reports/ablation_matrix.json)) alongside an open-safe 14B teacher distillation pipeline ([`eval_reports/distill_summary.json`](eval_reports/distill_summary.json)).
@@ -134,7 +156,7 @@ To address optical character recognition and OCR proofreading on degraded Tangut
 All records in `data/` are derived from public-domain historical sources or openly licensed linguistic datasets:
 
 - **Public-domain historical texts (11th–14th c.):** *Leilin* (《類林》), *Suijin* (《新集碎金置掌文》), *Ezang 15 Mahāprajñāpāramitā Sūtra* (《俄藏15·大般若波羅蜜多經》), *Juyongguan Cloud Platform East-Wall Inscription* (1345 CE, four-language parallels), *Mahāsahasrapramardanī Ratnagāthā* (《佛說守護大千國土經・護國三寶偈》, 42-stanza four-language collation across Sanskrit, Kangyur Tibetan, Khara-Khoto Tangut 9-syl/7-syl witnesses `Инв.№817` / `Or.12380/2474`, and Chinese `T0999`), *Heart Sūtra* witnesses, *Sāgara-nāgarāja-paripṛcchā* (T599), and *Wenhai* (《文海》) 97 Level-Tone rhymes and 11 Mixed Category classes.
-- **Open-licensed linguistic resources:** `UniversalDependencies/UD_Tangut-MiCA` (CC-BY-SA), `semakosa/tangut-pronunciation-db` (`GX2024.11` and Gong Hwang-cherng `GHC`), BabelStone *Wenhai* index (Andrew West), `tinbreaker/tangut-text` open corpus, and `tangut_xhzd` open character/compound lexicons.
+- **Open-licensed linguistic resources:** `UniversalDependencies/UD_Tangut-MiCA` (CC-BY-SA), `FlagRain/Tangut-dictionary v1.0.0` (CC BY-SA 4.0 — 19,221 cleaned words, 829 Verbinator entries, 1,791 Buddhist Lexicon entries, 6,175-char phonology index), `semakosa/tangut-pronunciation-db` (`GX2024.11` and Gong Hwang-cherng `GHC`), BabelStone *Wenhai* index (Andrew West), `tinbreaker/tangut-text` open corpus, and `tangut_xhzd` open character/compound lexicons.
 
 See [`data/corpus_manifest.json`](data/corpus_manifest.json) for exact per-source document counts and task splits.
 
@@ -146,15 +168,18 @@ Browse all 6 flagship checkpoints together in the **[Vyutpatti Tangut Philology 
 
 | Stage / Flagship Model | Hugging Face Repository | Notes |
 | --- | --- | --- |
+| **v2.0 Flagship · V4 + 6-Verifier GRPO** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr-v2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr-v2) | **Recommended flagship**: `43.73%` `Tangut-Bench` (`80.67%` phonology, `55.49%` translation), `0.0%` legacy V3 / archaic / boilerplate, `97.50%` V4 compliance, `58.53%` Verb Morphology, `52.65%` Buddhist Lexicon |
+| **v2.0 Unified SFT · V4 + Lexicon** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v2) | Highest held-out V4 *Leilin* exact 1:1 alignment (`96.67%`) &amp; mean V4 RLVR score (`92.21%`), `42.84%` `Tangut-Bench` (`80.67%` phonology) |
 | **Stage 2 · CPT Base** | [`XiajieGuo/vyutpatti-tangut-4b-base`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base) | Continually pretrained base for downstream Tangut fine-tuning |
-| **Stage 3 · 7-Task SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | Highest 5-task macro average (`43.90%`) and phonology (`84.67%`) |
-| **Stage 4 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | Highest parallel translation (`55.68%`) and UD syntax (`24.43%`) |
-| **Latest SFT · v1.4 (Modern Zh)** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.4`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.4) | Recommended Modern-Chinese Tangut-syntax edition (`0.0%` boilerplate / `0.0%` archaic prose / `93.33%` 1:1 align on held-out *Leilin*, `54.54%` translation, `18.67%` cloze) |
+| **Stage 3 · 7-Task SFT (v1)** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | Original 7-task SFT (`43.90%` legacy-bench macro, `84.67%` phonology) |
+| **Stage 4 · GRPO / RLVR (v1)** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | Original Stage 4 GRPO (`55.68%` translation, `24.43%` UD syntax) |
 | **Tier-2 VLM OCR · 3B (v2)** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | Real Khara-Khoto manuscript OCR &amp; proofreading (`v2` on L4: real direct OCR `0.00% → 55.75%`, proofreading `76.09% → 81.62%` / `2×` exact match, overall CER `-63.20 pts`) |
 | **Companion CPU OCR · v3.0** | [`XiajieGuo/vyutpatti-tangut-ocr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr) | Clean-room pure-CPU INT8 ONNX OCR suite (`~64.5 MB`, [`LeonieGUO/vyutpatti-tangut-ocr`](https://github.com/LeonieGUO/vyutpatti-tangut-ocr)) |
 
 <details>
-<summary>Archival intermediate SFT checkpoints (<code>v1.1</code>–<code>v1.3</code>, preserved publicly for benchmark reproducibility)</summary>
+<summary>Archival intermediate SFT checkpoints (<code>v1.1</code>–<code>v1.4</code>, preserved publicly for benchmark reproducibility)</summary>
+
+- [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.4`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.4): Modern-Chinese Tangut-syntax edition (`0.0%` boilerplate / `0.0%` archaic, `42.36%` `Tangut-Bench`; superseded by `v2.0`).
 
 - [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation): 4-language *Mahāsahasrapramardanī* collation update (`25.64%` UD syntax).
 - [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.2): Multi-witness Khara-Khoto (`Tang. 2892/2546/5116`) collation update (`49.53%` zero-lexicon glossing, `43.14%` macro).
@@ -166,7 +191,7 @@ Browse all 6 flagship checkpoints together in the **[Vyutpatti Tangut Philology 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-model_id = "XiajieGuo/vyutpatti-tangut-4b-sft-v1.4"
+model_id = "XiajieGuo/vyutpatti-tangut-4b-rlvr-v2"
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map="auto")
 ```
@@ -265,6 +290,28 @@ python3 -m mlx_lm convert \
 
 ---
 
+### `Vyutpatti-Tangut-4B v2.0`：統一 V4 萊比錫標準、動詞庫、佛教詞庫與六驗證器 GRPO
+
+為徹底消除 `v1.1–v1.4` 連續四輪增量微調所累積的音韻遺忘（`phonology_wenhai` 自 `84.67%` 漂移至 `72.00%`），並一次性整合最新開放語言學資源，**`v2.0`** 從未漂移的 `vyutpatti-tangut-4b-sft` 乾淨起步，執行 **Stage 1 統一 12 任務 SFT**（`19,356` 筆 100% Open-Safe 語料，零洩漏、零套話、零文言腔、零舊版 V3 標籤；`sft_train_loss = 0.3066`，`sft_eval_loss = 0.3076`）接續 **Stage 2 六驗證器 V4 GRPO/RLVR**（`240` 題平衡驗證提示 × 4 路採樣，涵蓋 `v4_leipzig_gloss`、`phonology_wenhai`、`ud_parse`、`cloze_restore`、`verb_morphology` 與 `buddhist_lexicon`；`grpo_loss = -0.008`）：
+
+- **V4 嘉絨語支適配萊比錫標準（`-`、`=`、`~`）**：詞內動詞詞綴用 `-`、短語/小句邊緣附著語素（`=OBJ`/`=LOC`/`=INE`/`=TOP`/`=SFP`/`=COND`/`=NMLZ`/`=PL`）用 `=` 附著於宿主、詞幹重疊用 `~`、`QUOT`/`COP` 維持獨立成詞、`\gla` 保持純西夏文 Unicode。
+- **動詞檢索 Verbinator v3.2 與佛教詞彙庫 v2.2（`FlagRain/Tangut-dictionary v1.0.0`，CC BY-SA 4.0）**：完整融入 829 條西夏動詞（14 槽位模板、474 趨向前綴配對、67 組 A/B 詞幹交替、配價框架與藏文對應）、1,791 條佛教術語（含 1,282 藏文／591 梵文對應）及 19,221 條清洗版詞典詞條。
+
+| 評測基準（[`eval_reports/v2_0_summary.json`](eval_reports/v2_0_summary.json)） | `v1.4`（現代漢語版） | **`sft-v2`（統一 SFT）** | **`rlvr-v2`（統一 SFT+GRPO）** | 較 `v1.4` 最高增幅 |
+| --- | ---: | ---: | ---: | ---: |
+| **`Tangut-Bench` 五任務宏平均（150 題）** | 42.36% | 42.84% | **43.73%** | **+1.37 個百分點** |
+| — `phonology_wenhai`（零洩漏） | 72.00% | **80.67%** | **80.67%** | **+8.67 個百分點** |
+| — `translation`（夏 → 漢／英） | 54.54% | 55.40% | **55.49%** | **+0.95 個百分點** |
+| — `ud_parse`（CoNLL-U）／`cloze_restore`（`□`） | 23.24% / 18.67% | 22.36% / 15.50% | **23.55% / 18.67%** | **+0.31 / +0.00 個百分點** |
+| **V4《類林》留出集（30 題）— 舊版 V3 標籤誤用率（↓）** | 46.67% | **0.00%** | **0.00%** | **-46.67 個百分點** |
+| — 嚴格 V4 潔淨率／平均 V4 合規率 | 53.33% / 80.67% | **96.67% / 97.50%** | **96.67% / 97.50%** | **+43.34 / +16.83 個百分點** |
+| — 1:1 嚴格對齊率／平均 V4 RLVR 驗證分 | 86.67% / 75.43% | **96.67% / 92.21%** | 93.33% / 89.43% | **+10.00 / +16.78 個百分點** |
+| **動詞形態留出集（40 動詞）** | 41.92% | 57.11% | **58.53%** | **+16.61 個百分點** |
+| **佛教詞彙留出集（60 術語）** | 48.40% | 52.15% | **52.65%** | **+4.25 個百分點** |
+| **動詞＋佛教詞彙宏平均（100 題）** | 45.16% | 54.63% | **55.59%** | **+10.43 個百分點** |
+
+---
+
 ### 消融實驗與 14B 雲端教師蒸餾
 
 為嚴格拆解 **(1) `+6,176` 原生詞表擴充與 CPT**、**(2) 模型規模與 LoRA Rank** 及 **(3) 可驗證教師蒸餾** 各自的貢獻，我們於單張 A100 完成了 6 組無詞表擴充對照實驗（[`eval_reports/ablation_matrix.md`](eval_reports/ablation_matrix.md)、[`eval_reports/ablation_matrix.json`](eval_reports/ablation_matrix.json)）與公版語料 14B 教師蒸餾管線（[`eval_reports/distill_summary.json`](eval_reports/distill_summary.json)）。
@@ -315,7 +362,7 @@ python3 -m mlx_lm convert \
 `data/` 目錄內所有資料均取自公版歷史文獻或開放授權語言學資料庫，不包含受版權保護之現代專著與商業辭書：
 
 - **公版歷史文獻（11–14 世紀）**：《類林》、《新集碎金置掌文》、《俄藏 15 · 大般若波羅蜜多經》、居庸關雲臺東壁四語刻石（1345 年）、《佛說守護大千國土經・護國三寶偈》（42 頌梵・藏甘珠爾・黑水城西夏九字／七字本 `Инв.№817` / `Or.12380/2474`・漢譯 `T0999` 四語對勘本）、《心經》寫本、《海龍王經》（T599）以及《文海》平聲 97 韻與雜類 11 韻分類。
-- **開放授權語言學資源**：`UniversalDependencies/UD_Tangut-MiCA`（CC-BY-SA）、`semakosa/tangut-pronunciation-db`（`GX2024.11` 與龔煌城擬音 `GHC`）、BabelStone《文海》索引（Andrew West）、`tinbreaker/tangut-text` 開放語料及 `tangut_xhzd` 開放字詞資料。
+- **開放授權語言學資源**：`UniversalDependencies/UD_Tangut-MiCA`（CC-BY-SA）、`FlagRain/Tangut-dictionary v1.0.0`（CC BY-SA 4.0 — 19,221 清洗後詞條、829 動詞 Verbinator、1,791 佛教術語含藏梵對應、6,175 字音韻表）、`semakosa/tangut-pronunciation-db`（`GX2024.11` 與龔煌城擬音 `GHC`）、BabelStone《文海》索引（Andrew West）、`tinbreaker/tangut-text` 開放語料及 `tangut_xhzd` 開放字詞資料。
 
 各來源篇數與任務切分明細見 [`data/corpus_manifest.json`](data/corpus_manifest.json)。
 
@@ -327,15 +374,18 @@ python3 -m mlx_lm convert \
 
 | 訓練階段／旗艦模型 | Hugging Face 模型倉庫 | 說明 |
 | --- | --- | --- |
+| **v2.0 旗艦 · V4 + 六驗證器 GRPO** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr-v2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr-v2) | **最新推薦主力**：`Tangut-Bench` `43.73%`（音韻 `80.67%`、翻譯 `55.49%`）、舊標籤／文言腔／套話全 `0.0%`、V4 合規 `97.50%`、動詞 `58.53%`、佛教詞彙 `52.65%` |
+| **v2.0 統一 SFT · V4 + 詞庫版** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v2) | V4《類林》1:1 對齊（`96.67%`）與 V4 驗證均分（`92.21%`）最高，`Tangut-Bench` `42.84%`（音韻 `80.67%`） |
 | **第二階段 · CPT 基座** | [`XiajieGuo/vyutpatti-tangut-4b-base`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base) | 領域繼續預訓練基座，適合作為下游西夏任務微調起點 |
-| **第三階段 · 七任務 SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | 五項任務宏平均最高（`43.90%`）與音韻任務最高（`84.67%`） |
-| **第四階段 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | 對勘翻譯（`55.68%`）與依存句法（`24.43%`）最高 |
-| **最新推薦 SFT · v1.4（現代漢語版）** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.4`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.4) | 現代漢語西夏句法重構版（《類林》留出實測套話 `0.0%`、偽文言 `0.0%`、1 對 1 對齊 `93.33%`；翻譯 `54.54%`、殘卷補全 `18.67%`） |
+| **第三階段 · 七任務 SFT（v1）** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | 初代七任務 SFT（舊基準宏平均 `43.90%`、音韻 `84.67%`） |
+| **第四階段 · GRPO / RLVR（v1）** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | 初代第四階段 GRPO（翻譯 `55.68%`、依存句法 `24.43%`） |
 | **古籍寫本 VLM OCR · 3B（v2）** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | 黑水城真實寫本辨識與校勘（`v2` 於 L4 微調：真實寫本直識 `0.00% → 55.75%`、真實寫本校勘 `76.09% → 81.62%`／整行命中翻倍、總 CER 降 `63.20` 個百分點） |
 | **配套純 CPU OCR · v3.0** | [`XiajieGuo/vyutpatti-tangut-ocr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr) | 100% 純自研多文字西夏文與社科院對譯表 INT8 ONNX 套件（~64.5 MB，[`LeonieGUO/vyutpatti-tangut-ocr`](https://github.com/LeonieGUO/vyutpatti-tangut-ocr)） |
 
 <details>
-<summary>過渡歷史存檔版本（<code>v1.1</code>–<code>v1.3</code>，保留公開以便復現歷史評測表）</summary>
+<summary>過渡歷史存檔版本（<code>v1.1</code>–<code>v1.4</code>，保留公開以便復現歷史評測表）</summary>
+
+- [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.4`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.4)：現代漢語西夏句法重構版（套話／偽文言 `0.0%`，`Tangut-Bench` `42.36%`；已由 `v2.0` 取代）。
 
 - [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation)：《護國三寶偈》四語對勘增量微調（CoNLL-U 依存句法 `25.64%`）。
 - [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.2)：黑水城寫本（`Tang. 2892/2546/5116`）多語對勘更新（無詞典萊比錫標註 `49.53%`，宏平均 `43.14%`）。

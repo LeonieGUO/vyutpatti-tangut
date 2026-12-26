@@ -1,0 +1,81 @@
+{
+  "model": "XiajieGuo/vyutpatti-tangut-4b-sft-v1.4",
+  "evaluated": 100,
+  "per_task_mean_score": {
+    "buddhist_lexicon": 0.484,
+    "verb_morphology": 0.4192
+  },
+  "macro_average": 0.4516,
+  "samples": [
+    {
+      "id": "eval_verb_000",
+      "task": "verb_morphology",
+      "score": 0.4118,
+      "pred": "動詞：**𗬁**（U+1714D，GX2024.11 `deṃ²`，釋義：停】）\n- 音韻：GX2024.11 `deṃ²`，釋義：停】\n- 詞幹交替（A/B 干）：`deṃ²` / `deṃ²`\n- 趨向前綴配對：`deṃ²`（前綴 `teṃh¹`、`teṃh²`）\n- 配價與句法框架：2\n- 漢語釋義：停】\n- English gloss: stop, cease; stop/abolish",
+      "gold": "西夏動詞（A 幹）：𗬁（GX2024.11: deṃ²；GHC: djɨj²；韻部: 2.37）\n詞幹交替：無（單詞幹動詞）\n釋義：止；停；休；绝 / stop, cease\n及物性與自主性：tr=vi，volitionality=heteronomous，配價框架=ABS-LOC/ALL\n句法論元結構：位移／處所格框：ABS(主語) + LOC/ALL/ABL(𘕿/𘋩/𗅁/𘂤/𗏣/𘜘)\n趨向前綴配對：𗋚 OUT(DIR1)"
+    },
+    {
+      "id": "eval_verb_001",
+      "task": "verb_morphology",
+      "score": 0.5294,
+      "pred": "動詞：**𘈧**（U+1714D，GX2024.11 `nde̱¹`，釋義：传、转）\n- 音韻：`de̱¹`（《同音》第 3 類）\n- 詞幹交替（A/B 干）：`nde̱¹` / `nde̱¹`\n- 趨向前綴配對：`de̱¹`（`to`）→ `de̱¹`（`to`）\n- 配價與句法框架：2\n- 漢語釋義：传、转\n- English gloss: pass, pass on; pass/transfer",
+      "gold": "西夏動詞（A 幹）：𘈧（GX2024.11: nde̱¹；GHC: de̱j¹；韻部: 1.37）\n詞幹交替：無（單詞幹動詞）\n釋義：传；转；交；流 / pass, pass on, biography\n及物性與自主性：tr=vdt，volitionality=autonomous，配價框架=ERG/ABS-DAT-ABS\n句法論元結構：三價次位格（Secondative）：A(ERG 𘝦𘃡 / ABS) + 接受者/受話者(DAT 𗗙) + 客體(ABS)\n趨向前綴配對：𗋚 OUT(DIR1)、𘙌 IN(DIR1)、𘙇 AWAY(DIR1)、𗏺 AWAY(DIR2/OPT)\n藏文對應：bskor ba / brgyud pa / ston pa（自主「轉動、傳授」）"
+    },
+    {
+      "id": "eval_verb_002",
+      "task": "verb_morphology",
+      "score": 0.3529,
+      "pred": "動詞：**𗤋**（U+1714D，GX2024.11 `me¹`，釋義：ɴᴇɢ.ᴇx.ᴠ）\n- 音韻：GX2024.11 `me¹`，釋義：ɴᴇɢ.ᴇx.ᴠ\n- 語法功能：動詞\n- 趨向前綴配對：`ne`（`me¹`）\n- 配價與句法：2\n- 漢語釋義：无\n- English gloss: not, nothing, to not have [ɴᴇɢ.ᴇx.ᴠ]",
+      "gold": "西夏動詞（A 幹）：𗤋（GX2024.11: me¹；GHC: mjij¹；韻部: 1.36）\n詞幹交替：無（單詞幹動詞）\n釋義：無；不存在；沒有（否定存在動詞） / not exist, lack (NEG.EX)\n及物性與自主性：tr=vi/vt，volitionality=heteronomous，配價框架=EXP-ABS/AntiERG\n句法論元結構：ABS / (Possessor + Theme ABS) + 𗤋（否定存在詞，兼作無主否定）\n趨向前綴配對：𘗐 TOW(DIR2/OPT)、𘙌 IN(DIR1)\n藏文對應：med (མེད，非自主否定存在)"
+    },
+    {
+      "id": "eval_verb_003",
+      "task": "verb_morphology",
+      "score": 0.4118,
+      "pred": "動詞：**𘏷**（U+1714D，GX2024.11 `ndi¹`，釋義：分区分分配）\n- 音韻：GX2024.11 `ndi¹`，釋義：区分分配\n- 詞幹交替（A/B 干）：`ndi¹` / `ndi̱¹`\n- 趨向前綴配對：`zae²-`（`ndi¹`）；`zae²-`（`ndi̱¹`）\n- 配價與句法框架：21（`A-LOC`）\n- 漢語釋義：分区分分配\n- English gloss: divide, separate, assign; divide/separate/allocate",
+      "gold": "西夏動詞（A 幹）：𘏷（GX2024.11: ndi¹；GHC: dji̱¹；韻部: 1.14）\n詞幹交替：無（單詞幹動詞）\n釋義：分；裂；份；分取 / divide, distribute\n及物性與自主性：tr=vt，volitionality=both，配價框架=ERG-ABS/AntiERG\n句法論元結構：分離作格及物格框：A(ABS 或 ERG 𘝦𘃡) + P(ABS 或有生/定指 AntiERG 𗗙)\n趨向前綴配對：𗞞 TOW(DIR1)、𘙇 AWAY(DIR1)"
+    },
+    {
+      "id": "eval_verb_004",
+      "task": "verb_morphology",
+      "score": 0.5882,
+      "pred": "動詞：**𗫙**（U+1714D，GX2024.11 `lə̱²`，釋義：相扑）\n- 音韻：GX2024.11 `lə̱²`，釋義：相扑\n- 詞幹交替（A/B 干）：`lə̱²` / `lə²`\n- 趨向前綴配對：`lo̱²-`（`le²-` 2111，`lo̱²-` 2112）\n- 配價與句法框架：配價 2，框架 `A2-VERB`（動詞前綴方向標記）\n- 漢語釋義：相扑\n- English gloss: sumo wrestling",
+      "gold": "西夏動詞（A 幹）：𗫙（GX2024.11: lə̱²；GHC: lə²；韻部: 2.25）\n詞幹交替：無（單詞幹動詞）\n釋義：相扑 / wrestling\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)"
+    },
+    {
+      "id": "eval_verb_005",
+      "task": "verb_morphology",
+      "score": 0.3333,
+      "pred": "動詞：**𗘳**（U+1714D，GX2024.11 `ndu²`，釋義：刺𗘳）\n- 音韻：GX2024.11 `ndu²`，釋義：刺𗘳\n- 誤寫：ndu²（原義：刺𗘳）\n- 詞幹交替（A/B 干）：`ndu²`（拔刺）\n- 趨向前綴配對：`do̱²-`（方向：前）`do̱²`（前）`do̱²`（前）`do̱²`（前）`do̱²`（前）`do̱²`（前）\n- 配價與句法框架：21（`A-LOC`）\n- 漢語釋義：刺𗘳\n- English gloss: prick/stab",
+      "gold": "西夏動詞（A 幹）：𗘳（GX2024.11: ndu²；GHC: dju̱²；韻部: 2.06）\nB 幹（詞幹交替）：𘎰（GX2024.11: ndo¹；GHC: djo̱¹；韻部: 1.53）\n交替觸發條件：1SG/2SG→3 取 B 幹 𘎰 (djo̱¹)\n釋義：刺；刺傷 / stab, pierce\n及物性與自主性：tr=vt，volitionality=autonomous，配價框架=ERG-ABS/AntiERG\n句法論元結構：ERG/ABS + PAT(AntiERG 𗗙 / ABS) (+ INS 𗳒) + 𗘳/𘎰\n趨向前綴配對：𗱢 DOWN(DIR1)\n藏文對應：'bugs / phug (自主「刺」)"
+    },
+    {
+      "id": "eval_verb_006",
+      "task": "verb_morphology",
+      "score": 0.4706,
+      "pred": "動詞：**𗈦**（U+1714D，GX2024.11 `lha̱h²`，釋義：1.迷惑、迷、倒）\n- 音韻：GX2024.11 `lha̱h²`，釋義：1.迷惑、迷、倒\n- 誤讀：`lha`（`lhə`）\n- 詞幹交替（A/B 干）：`lha̱h²`（p.122，2024.11 有 1.迷惑、迷、倒）\n- 趨向前綴配對：`za̱h¹`（进）`za̱¹`（前）`za̱h²`（前）`za̱¹`（前）`za̱h²`（前）`za̱¹`（前）\n- 配價與句法框架：21（`A`）\n- 漢語釋義：迷惑、迷、倒\n- English gloss: puzzle, confuse; be lost in",
+      "gold": "西夏動詞（A 幹）：𗈦（GX2024.11: lha̱h²；GHC: lhạ；韻部: 杂上9）\n詞幹交替：無（單詞幹動詞）\n釋義：惑；迷；失；辟 / be confused, puzzle\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗞞 TOW(DIR1)\n藏文對應：'khrul pa（非自主「錯亂、迷亂」）"
+    },
+    {
+      "id": "eval_verb_007",
+      "task": "verb_morphology",
+      "score": 0.4118,
+      "pred": "動詞：**𗧠**（U+1714D，GX2024.11 `qae̱h²`，釋義：欲、贪）\n- 音韻：《同音》第 5 類（`qae̱h²`），《文海》置右上 5.25（非全上 5 類）；《文海》索引 L33.162（Ping_25）。《文海》右上 5.25 有 `qae̱h²`（非全上 5 類）。\n- 詞幹交替：-a²（p. 185，非典型）；-a²（p. 185，非典型）；-a²（p. 185，非典型）；-a²（p. 185，非典型）；-a²（p. 185，非典型）；-a²（p. 185，非典型）；-a²（p. 185，非典型）；-a²（p. 185，非典型）；-a²（p. 185，非典型）；-a²（p. 185，非典型）。\n- 趨向前綴配對：`zae̱h²`（`qae̱h²` �",
+      "gold": "西夏動詞（A 幹）：𗧠（GX2024.11: qae̱h²；GHC: kiẹj²；韻部: 2.53）\n詞幹交替：無（單詞幹動詞）\n釋義：欲；想要；意欲（子句論元實義動詞，非模板後綴） / want, wish, intend (clause-taking matrix verb)\n及物性與自主性：tr=vt，volitionality=autonomous，配價框架=ERG-ABS/AntiERG\n句法論元結構：以子句為受事論元之實義動詞（ABS/ERG + [Clause] 𗧠）；可獨立攜帶自身動詞前綴，不屬模板內派生後綴\n趨向前綴配對：𗈪 UP(DIR1)\n動詞 14 槽位歸屬：clause_matrix\n藏文對應：'dod (འདོད，欲求助動詞)"
+    },
+    {
+      "id": "eval_verb_008",
+      "task": "verb_morphology",
+      "score": 0.4706,
+      "pred": "動詞：**𗤇**（U+1714D，GX2024.11 `di̱w²`，釋義：1.服从归顺、奔）\n- 音韻：GX2024.11 `di̱w²`，釋義：1.服从归顺、奔\n- 詞幹交替（A/B 干）：`di̱w²` / `di̱w²`\n- 趨向前綴配對：`do`（趋向前綴 `do-` 与本词组合，表示“往”）\n- 配價與句法框架：配價 2.15（`NMLZ` 与 15-21-25-30 混合），框架：`[NMLZ] [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ [NMLZ",
+      "gold": "西夏動詞（A 幹）：𗤇（GX2024.11: di̱w²；GHC: dew²；韻部: 2.38）\n詞幹交替：無（單詞幹動詞）\n釋義：归；投；奔；投灯 / obey\n及物性與自主性：tr=vi，volitionality=autonomous，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𘙌 IN(DIR1)、𘙇 AWAY(DIR1)"
+    },
+    {
+      "id": "eval_verb_009",
+      "task": "verb_morphology",
+      "score": 0.3529,
+      "pred": "動詞：**𗟴**（U+1714D，GX2024.11 `ŋkhə²`，釋義：【腔】）\n- 音韻：元音 `ə` 位於中上表\n- 詞幹交替：无\n- 趨向前綴配對：`ŋkhə²`（`to`）\n- 配價與句法：2\n- 漢語釋義：【腔】\n- English: 【腔】",
+      "gold": "西夏動詞（A 幹）：𗟴（GX2024.11: ŋkhə²；GHC: khjɨ̱²；韻部: 2.29）\n詞幹交替：無（單詞幹動詞）\n釋義：口；量词；含；漱 / oral cavity\n及物性與自主性：tr=vi，volitionality=autonomous，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)、𗋚 OUT(DIR1)"
+    }
+  ]
+}

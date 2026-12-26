@@ -1,0 +1,11 @@
+{
+  "model": "vyutpatti-tangut-4b-sft-v2",
+  "start_checkpoint": "vyutpatti-tangut-4b-sft",
+  "unfreeze_embed": false,
+  "gpu": "NVIDIA L4",
+  "train_examples": 19356,
+  "valid_examples": 704,
+  "sft_train_loss": 0.3066,
+  "sft_eval_loss": 0.3076,
+  "sft_seconds": 24369.9
+}
