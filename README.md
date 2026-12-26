@@ -142,22 +142,31 @@ See [`data/corpus_manifest.json`](data/corpus_manifest.json) for exact per-sourc
 
 ### Model Weights (Hugging Face Hub · Apache-2.0)
 
-All three merged BF16 checkpoints (`4.574B` parameters with the expanded `+6,176` Tangut vocabulary) are hosted on Hugging Face Hub for direct `from_pretrained()` loading:
+Browse all 6 flagship checkpoints together in the **[Vyutpatti Tangut Philology Suite Collection on Hugging Face](https://huggingface.co/collections/XiajieGuo/vyutpatti-tangut-philology-suite-6b2f81106960db7e8e54f00f)**. All merged 4B BF16 checkpoints (`4.574B` parameters with the expanded `+6,176` Tangut vocabulary) load directly via `from_pretrained()`:
 
-| Stage | Hugging Face Repository | Notes |
+| Stage / Flagship Model | Hugging Face Repository | Notes |
 | --- | --- | --- |
 | **Stage 2 · CPT Base** | [`XiajieGuo/vyutpatti-tangut-4b-base`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base) | Continually pretrained base for downstream Tangut fine-tuning |
 | **Stage 3 · 7-Task SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | Highest 5-task macro average (`43.90%`) and phonology (`84.67%`) |
-| **Stage 4 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | Highest parallel translation (`55.68%`) |
-| **v1.1 · 4-Language Collation SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation) | Continual update on NVIDIA L4 (`Mahāsahasrapramardanī` 42-stanza collation); highest CoNLL-U UD Syntax (`25.64%`, `+1.55 pts`) |
-| **v1.2 · Multi-Witness Collation SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.2) | Continual update on NVIDIA A100-80GB chaining from `v1.1` with Khara-Khoto `Tang. 2892/2546/5116` collation; all-time highs on Zero-Lexicon Leipzig Glossing (`49.53%`, `+6.48 pts`) & Manuscript Cloze (`18.67%`, `+6.34 pts`), `43.14%` macro |
-| **VLM OCR · 3B (v2)** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | Real Khara-Khoto manuscript OCR & proofreading (`v2` on L4: real direct OCR `0.00% → 55.75%`, real proofreading `76.09% → 81.62%` / `2×` exact match, overall CER `-63.20 pts`) |
+| **Stage 4 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | Highest parallel translation (`55.68%`) and UD syntax (`24.43%`) |
+| **Latest SFT · v1.4 (Modern Zh)** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.4`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.4) | Recommended Modern-Chinese Tangut-syntax edition (`0.0%` boilerplate / `0.0%` archaic prose / `93.33%` 1:1 align on held-out *Leilin*, `54.54%` translation, `18.67%` cloze) |
+| **Tier-2 VLM OCR · 3B (v2)** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | Real Khara-Khoto manuscript OCR &amp; proofreading (`v2` on L4: real direct OCR `0.00% → 55.75%`, proofreading `76.09% → 81.62%` / `2×` exact match, overall CER `-63.20 pts`) |
+| **Companion CPU OCR · v3.0** | [`XiajieGuo/vyutpatti-tangut-ocr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr) | Clean-room pure-CPU INT8 ONNX OCR suite (`~64.5 MB`, [`LeonieGUO/vyutpatti-tangut-ocr`](https://github.com/LeonieGUO/vyutpatti-tangut-ocr)) |
+
+<details>
+<summary>Archival intermediate SFT checkpoints (<code>v1.1</code>–<code>v1.3</code>, preserved publicly for benchmark reproducibility)</summary>
+
+- [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation): 4-language *Mahāsahasrapramardanī* collation update (`25.64%` UD syntax).
+- [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.2): Multi-witness Khara-Khoto (`Tang. 2892/2546/5116`) collation update (`49.53%` zero-lexicon glossing, `43.14%` macro).
+- [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.3`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.3): Clean-*Leilin* update (`0.0%` boilerplate, `20.83%` cloze; superseded by `v1.4` Modern-Chinese edition).
+
+</details>
 
 ```python
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-model_id = "XiajieGuo/vyutpatti-tangut-4b-sft"
+model_id = "XiajieGuo/vyutpatti-tangut-4b-sft-v1.4"
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map="auto")
 ```
@@ -314,16 +323,25 @@ python3 -m mlx_lm convert \
 
 ### 公開模型權重（Hugging Face Hub · Apache-2.0）
 
-三個階段的完整合併 BF16 權重（`4.574B` 參數，內含 `+6,176` 原生西夏字詞表）皆已公開託管於 Hugging Face Hub，可直接以 `transformers` 的 `from_pretrained()` 載入：
+全部 6 個主力旗艦模型已整理於 **[Hugging Face 精選合集（Vyutpatti Tangut Philology Suite）](https://huggingface.co/collections/XiajieGuo/vyutpatti-tangut-philology-suite-6b2f81106960db7e8e54f00f)**；所有 4B 合併 BF16 權重（`4.574B` 參數，內含 `+6,176` 原生西夏字詞表）皆可直接以 `transformers` 的 `from_pretrained()` 載入：
 
-| 訓練階段 | Hugging Face 模型倉庫 | 說明 |
+| 訓練階段／旗艦模型 | Hugging Face 模型倉庫 | 說明 |
 | --- | --- | --- |
 | **第二階段 · CPT 基座** | [`XiajieGuo/vyutpatti-tangut-4b-base`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base) | 領域繼續預訓練基座，適合作為下游西夏任務微調起點 |
 | **第三階段 · 七任務 SFT** | [`XiajieGuo/vyutpatti-tangut-4b-sft`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft) | 五項任務宏平均最高（`43.90%`）與音韻任務最高（`84.67%`） |
-| **第四階段 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | 對勘翻譯（`55.68%`）最高 |
-| **v1.1 · 四語對勘增量微調** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation) | 於 NVIDIA L4 融入《護國三寶偈》42 頌四語對勘微調；CoNLL-U 依存句法（`25.64%`，`+1.55 pts`）最高 |
-| **v1.2 · 黑水城多本對勘更新** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.2) | 於 NVIDIA A100-80GB 承接 `v1.1` 融入黑水城寫本（`Tang. 2892/2546/5116`）多語對勘；無詞典萊比錫標註（`49.53%`，`+6.48 pts`）與殘卷缺字補全（`18.67%`，`+6.34 pts`）雙創歷史新高，宏平均 `43.14%` |
+| **第四階段 · GRPO / RLVR** | [`XiajieGuo/vyutpatti-tangut-4b-rlvr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr) | 對勘翻譯（`55.68%`）與依存句法（`24.43%`）最高 |
+| **最新推薦 SFT · v1.4（現代漢語版）** | [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.4`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.4) | 現代漢語西夏句法重構版（《類林》留出實測套話 `0.0%`、偽文言 `0.0%`、1 對 1 對齊 `93.33%`；翻譯 `54.54%`、殘卷補全 `18.67%`） |
 | **古籍寫本 VLM OCR · 3B（v2）** | [`XiajieGuo/vyutpatti-tangut-vlm-ocr-3b`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b) | 黑水城真實寫本辨識與校勘（`v2` 於 L4 微調：真實寫本直識 `0.00% → 55.75%`、真實寫本校勘 `76.09% → 81.62%`／整行命中翻倍、總 CER 降 `63.20` 個百分點） |
+| **配套純 CPU OCR · v3.0** | [`XiajieGuo/vyutpatti-tangut-ocr`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr) | 100% 純自研多文字西夏文與社科院對譯表 INT8 ONNX 套件（~64.5 MB，[`LeonieGUO/vyutpatti-tangut-ocr`](https://github.com/LeonieGUO/vyutpatti-tangut-ocr)） |
+
+<details>
+<summary>過渡歷史存檔版本（<code>v1.1</code>–<code>v1.3</code>，保留公開以便復現歷史評測表）</summary>
+
+- [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.1-collation)：《護國三寶偈》四語對勘增量微調（CoNLL-U 依存句法 `25.64%`）。
+- [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.2`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.2)：黑水城寫本（`Tang. 2892/2546/5116`）多語對勘更新（無詞典萊比錫標註 `49.53%`，宏平均 `43.14%`）。
+- [`XiajieGuo/vyutpatti-tangut-4b-sft-v1.3`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.3)：純淨《類林》更新（套話 `0.0%`，殘卷補全 `20.83%`；已由 `v1.4` 現代漢語版取代）。
+
+</details>
 
 ---
 
