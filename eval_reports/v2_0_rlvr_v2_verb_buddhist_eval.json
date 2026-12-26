@@ -1,0 +1,81 @@
+{
+  "model": "XiajieGuo/vyutpatti-tangut-4b-rlvr-v2",
+  "evaluated": 100,
+  "per_task_mean_score": {
+    "buddhist_lexicon": 0.5265,
+    "verb_morphology": 0.5853
+  },
+  "macro_average": 0.5559,
+  "samples": [
+    {
+      "id": "eval_verb_000",
+      "task": "verb_morphology",
+      "score": 0.4706,
+      "pred": "西夏動詞（A 幹）：𗬁（GX2024.11: deṃ²；GHC: djɨj²；韻部: 2.37）\n詞幹交替：無（單詞幹動詞）\n釋義：停；止；息；停顿 / stop, cease\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗞞 TOW(DIR1)",
+      "gold": "西夏動詞（A 幹）：𗬁（GX2024.11: deṃ²；GHC: djɨj²；韻部: 2.37）\n詞幹交替：無（單詞幹動詞）\n釋義：止；停；休；绝 / stop, cease\n及物性與自主性：tr=vi，volitionality=heteronomous，配價框架=ABS-LOC/ALL\n句法論元結構：位移／處所格框：ABS(主語) + LOC/ALL/ABL(𘕿/𘋩/𗅁/𘂤/𗏣/𘜘)\n趨向前綴配對：𗋚 OUT(DIR1)"
+    },
+    {
+      "id": "eval_verb_001",
+      "task": "verb_morphology",
+      "score": 0.5294,
+      "pred": "西夏動詞（A 幹）：𘈧（GX2024.11: nde̱¹；GHC: de̱j¹；韻部: 1.35）\n詞幹交替：無（單詞幹動詞）\n釋義：传；转；转达；转交 / pass, pass on\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗞞 TOW(DIR1)",
+      "gold": "西夏動詞（A 幹）：𘈧（GX2024.11: nde̱¹；GHC: de̱j¹；韻部: 1.37）\n詞幹交替：無（單詞幹動詞）\n釋義：传；转；交；流 / pass, pass on, biography\n及物性與自主性：tr=vdt，volitionality=autonomous，配價框架=ERG/ABS-DAT-ABS\n句法論元結構：三價次位格（Secondative）：A(ERG 𘝦𘃡 / ABS) + 接受者/受話者(DAT 𗗙) + 客體(ABS)\n趨向前綴配對：𗋚 OUT(DIR1)、𘙌 IN(DIR1)、𘙇 AWAY(DIR1)、𗏺 AWAY(DIR2/OPT)\n藏文對應：bskor ba / brgyud pa / ston pa（自主「轉動、傳授」）"
+    },
+    {
+      "id": "eval_verb_002",
+      "task": "verb_morphology",
+      "score": 0.4706,
+      "pred": "西夏動詞（A 幹）：𗤋（GX2024.11: me¹；GHC: mjij¹；韻部: 1.36）\n詞幹交替：無（單詞幹動詞）\n釋義：无；无有；无物；无用 / not, nothing, to not exist\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)",
+      "gold": "西夏動詞（A 幹）：𗤋（GX2024.11: me¹；GHC: mjij¹；韻部: 1.36）\n詞幹交替：無（單詞幹動詞）\n釋義：無；不存在；沒有（否定存在動詞） / not exist, lack (NEG.EX)\n及物性與自主性：tr=vi/vt，volitionality=heteronomous，配價框架=EXP-ABS/AntiERG\n句法論元結構：ABS / (Possessor + Theme ABS) + 𗤋（否定存在詞，兼作無主否定）\n趨向前綴配對：𘗐 TOW(DIR2/OPT)、𘙌 IN(DIR1)\n藏文對應：med (མེད，非自主否定存在)"
+    },
+    {
+      "id": "eval_verb_003",
+      "task": "verb_morphology",
+      "score": 0.5294,
+      "pred": "西夏動詞（A 幹）：𘏷（GX2024.11: ndi¹；GHC: dji̱¹；韻部: 1.12）\n詞幹交替：無（單詞幹動詞）\n釋義：分；分派；分離 / divide, assign\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)",
+      "gold": "西夏動詞（A 幹）：𘏷（GX2024.11: ndi¹；GHC: dji̱¹；韻部: 1.14）\n詞幹交替：無（單詞幹動詞）\n釋義：分；裂；份；分取 / divide, distribute\n及物性與自主性：tr=vt，volitionality=both，配價框架=ERG-ABS/AntiERG\n句法論元結構：分離作格及物格框：A(ABS 或 ERG 𘝦𘃡) + P(ABS 或有生/定指 AntiERG 𗗙)\n趨向前綴配對：𗞞 TOW(DIR1)、𘙇 AWAY(DIR1)"
+    },
+    {
+      "id": "eval_verb_004",
+      "task": "verb_morphology",
+      "score": 1.0,
+      "pred": "西夏動詞（A 幹）：𗫙（GX2024.11: lə̱²；GHC: lə²；韻部: 2.25）\n詞幹交替：無（單詞幹動詞）\n釋義：战；战；战；相扑 / fight, war\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)",
+      "gold": "西夏動詞（A 幹）：𗫙（GX2024.11: lə̱²；GHC: lə²；韻部: 2.25）\n詞幹交替：無（單詞幹動詞）\n釋義：相扑 / wrestling\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)"
+    },
+    {
+      "id": "eval_verb_005",
+      "task": "verb_morphology",
+      "score": 0.4167,
+      "pred": "西夏動詞（A 幹）：𗘳（GX2024.11: ndu²；GHC: dju̱²；韻部: 2.06）\n詞幹交替：無（單詞幹動詞）\n釋義：刺；穿；穿刺；穿刺术 / prick, puncture\n及物性與自主性：tr=vt，volitionality=autonomous，配價框架=ERG-ABS/AntiERG\n句法論元結構：分離作格及物格框：A(ABS 或 ERG 𘝦𘃡) + P(ABS 或有生/定指 AntiERG 𗗙)\n趨向前綴配對：𘙌 IN(DIR1)、𗈪 UP(DIR1)\n藏文對應：'phrul (自主「刺」)",
+      "gold": "西夏動詞（A 幹）：𗘳（GX2024.11: ndu²；GHC: dju̱²；韻部: 2.06）\nB 幹（詞幹交替）：𘎰（GX2024.11: ndo¹；GHC: djo̱¹；韻部: 1.53）\n交替觸發條件：1SG/2SG→3 取 B 幹 𘎰 (djo̱¹)\n釋義：刺；刺傷 / stab, pierce\n及物性與自主性：tr=vt，volitionality=autonomous，配價框架=ERG-ABS/AntiERG\n句法論元結構：ERG/ABS + PAT(AntiERG 𗗙 / ABS) (+ INS 𗳒) + 𗘳/𘎰\n趨向前綴配對：𗱢 DOWN(DIR1)\n藏文對應：'bugs / phug (自主「刺」)"
+    },
+    {
+      "id": "eval_verb_006",
+      "task": "verb_morphology",
+      "score": 0.5882,
+      "pred": "西夏動詞（A 幹）：𗈦（GX2024.11: lha̱h²；GHC: lhạ²；韻部: 2.56）\n詞幹交替：無（單詞幹動詞）\n釋義：迷；惑；乱；迷乱 / be confused, be lost\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)",
+      "gold": "西夏動詞（A 幹）：𗈦（GX2024.11: lha̱h²；GHC: lhạ；韻部: 杂上9）\n詞幹交替：無（單詞幹動詞）\n釋義：惑；迷；失；辟 / be confused, puzzle\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗞞 TOW(DIR1)\n藏文對應：'khrul pa（非自主「錯亂、迷亂」）"
+    },
+    {
+      "id": "eval_verb_007",
+      "task": "verb_morphology",
+      "score": 0.7059,
+      "pred": "西夏動詞（A 幹）：𗧠（GX2024.11: qae̱h²；GHC: kiẹj²；韻部: 2.52）\n詞幹交替：無（單詞幹動詞）\n釋義：欲；爱；贪；求 / desire, wish, lust, to want\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)",
+      "gold": "西夏動詞（A 幹）：𗧠（GX2024.11: qae̱h²；GHC: kiẹj²；韻部: 2.53）\n詞幹交替：無（單詞幹動詞）\n釋義：欲；想要；意欲（子句論元實義動詞，非模板後綴） / want, wish, intend (clause-taking matrix verb)\n及物性與自主性：tr=vt，volitionality=autonomous，配價框架=ERG-ABS/AntiERG\n句法論元結構：以子句為受事論元之實義動詞（ABS/ERG + [Clause] 𗧠）；可獨立攜帶自身動詞前綴，不屬模板內派生後綴\n趨向前綴配對：𗈪 UP(DIR1)\n動詞 14 槽位歸屬：clause_matrix\n藏文對應：'dod (འདོད，欲求助動詞)"
+    },
+    {
+      "id": "eval_verb_008",
+      "task": "verb_morphology",
+      "score": 0.5588,
+      "pred": "西夏動詞（A 幹）：𗤇（GX2024.11: di̱w²；GHC: dew²；韻部: 2.35）\n詞幹交替：無（單詞幹動詞）\n釋義：归；服从；归顺；归附 / obey\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𘙌 IN(DIR1)",
+      "gold": "西夏動詞（A 幹）：𗤇（GX2024.11: di̱w²；GHC: dew²；韻部: 2.38）\n詞幹交替：無（單詞幹動詞）\n釋義：归；投；奔；投灯 / obey\n及物性與自主性：tr=vi，volitionality=autonomous，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𘙌 IN(DIR1)、𘙇 AWAY(DIR1)"
+    },
+    {
+      "id": "eval_verb_009",
+      "task": "verb_morphology",
+      "score": 0.5471,
+      "pred": "西夏動詞（A 幹）：𗟴（GX2024.11: ŋkhə²；GHC: khjɨ̱²；韻部: 2.29）\n詞幹交替：無（單詞幹動詞）\n釋義：口；腔；口窝；腔室 / oral cavity\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)",
+      "gold": "西夏動詞（A 幹）：𗟴（GX2024.11: ŋkhə²；GHC: khjɨ̱²；韻部: 2.29）\n詞幹交替：無（單詞幹動詞）\n釋義：口；量词；含；漱 / oral cavity\n及物性與自主性：tr=vi，volitionality=autonomous，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)、𗋚 OUT(DIR1)"
+    }
+  ]
+}

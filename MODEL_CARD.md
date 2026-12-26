@@ -4,10 +4,12 @@
 `Vyutpatti-Tangut-4B` is a **100% Open-Safe (Apache-2.0)** Tangut-native language model family built by expanding `Qwen/Qwen3-4B` with **+6,176 atomic Unicode Tangut characters** (`U+17000–U+187FF`, `U+18D00–U+18D7F`, `U+16FE0`) and training across four stages on **NVIDIA A100** GPUs. All flagship releases are pinned in the **[Vyutpatti Tangut Philology Suite Collection](https://huggingface.co/collections/XiajieGuo/vyutpatti-tangut-philology-suite-6b2f81106960db7e8e54f00f)**:
 
 ### Flagship Checkpoints
+- **`vyutpatti-tangut-4b-rlvr-v2`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr-v2)): **Latest v2.0 Flagship Unified Edition (V4 Leipzig + Verbinator + Buddhist Lexicon + Modern-ZH + 6-Verifier GRPO)** — retrained cleanly from pre-drift `vyutpatti-tangut-4b-sft` (eliminating multi-generation `v1.1–v1.4` forgetting) across **19,356** Open-Safe multi-task SFT examples (`sft_train_loss = 0.3066`, `sft_eval_loss = 0.3076`) followed by 6-verifier V4 GRPO/RLVR (`240` balanced prompts × 4 rollouts, `grpo_loss = -0.008`). Achieves **`43.73%`** `Tangut-Bench` 5-task macro average (**`+1.37 pts`** over `v1.4`, lifting zero-leakage `phonology_wenhai` **`72.00% → 80.67%`**, `translation` **`54.54% → 55.49%`**, `ud_parse` **`23.24% → 23.55%`**), cuts held-out *Leilin* legacy V3 tags from **`46.67% → 0.00%`** (**`97.50%`** V4 compliance, **`0.0%`** boilerplate, **`0.0%`** archaic style, **`100%`** character conservation), and surges on held-out **Verb Morphology (`41.92% → 58.53%`, `+16.61 pts`)** and **Buddhist Lexicon (`48.40% → 52.65%`, `+4.25 pts`)**.
+- **`vyutpatti-tangut-4b-sft-v2`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v2)): **v2.0 Unified Multi-Task SFT Checkpoint** (`19,356` train / `704` valid across 12 tasks). Reaches the highest held-out V4 *Leilin* exact 1:1 alignment (**`96.67%`**, `+10.00 pts` over `v1.4`) and mean V4 RLVR score (**`92.21%`**, `+16.78 pts`), with `42.84%` `Tangut-Bench` (`80.67%` phonology, `55.40%` translation) and `54.63%` Verb/Buddhist macro.
 - **`vyutpatti-tangut-4b-base`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base)): Tangut-native continually pretrained base model (Stage 1 + Stage 2 CPT).
-- **`vyutpatti-tangut-4b-sft`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft)): 7-task multi-task philological instruction-tuned model (Stage 3 SFT, highest 5-task macro score `43.90%`).
-- **`vyutpatti-tangut-4b-rlvr`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr)): Verifiable philological reinforcement learning variant trained with GRPO over 4 deterministic verifiers (Stage 4 RLVR, highest parallel translation `55.68%`).
-- **`vyutpatti-tangut-4b-sft-v1.4`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.4)): **Latest Modern-Chinese Tangut-Syntax Edition**, retrained cleanly from `v1.2` on **NVIDIA A100-SXM4-80GB (BF16)** (`5,193` train / `206` valid, LoRA `r=32`, 2 epochs; `sft_train_loss = 0.3176`, `sft_eval_loss = 0.3259`, `26.9 min`) to translate Tangut into **clear, fluent, accurate Modern Chinese faithful to Tangut syntax** (preserving Buddhist terminology and proper nouns while eliminating pseudo-classical/archaic prose and legacy `逐字釋讀` boilerplate). Achieves **`0.0%`** boilerplate, **`0.0%`** archaic style, **`100%`** valid gloss format, and **`93.33%`** exact 1:1 alignment on held-out *Leilin* lines, while lifting `Tangut-Bench` Macro Average to **`42.36%`** (`+0.32 pts` over v1.3, Translation **`54.54%`**, Leipzig Glossing **`43.34%`**).
+- **`vyutpatti-tangut-4b-sft`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft)): Original 7-task multi-task philological instruction-tuned model (Stage 3 SFT, `43.90%` legacy-bench macro score).
+- **`vyutpatti-tangut-4b-rlvr`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr)): Original Stage 4 GRPO variant (`43.57%` macro, `55.68%` translation).
+- **`vyutpatti-tangut-4b-sft-v1.4`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v1.4)): Modern-Chinese Tangut-syntax v1.4 edition (`0.0%` boilerplate, `0.0%` archaic prose, `42.36%` `Tangut-Bench`; superseded by `v2.0`).
 - **`vyutpatti-tangut-vlm-ocr-3b` (v2)** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-vlm-ocr-3b)): Companion 3B Tangut manuscript Tier-2 VLM OCR model (`Qwen2.5-VL-3B-Instruct`, `v1` synthetic pre-adaptation → `v2` real Khara-Khoto `Tang. 2892 / 2546 / 5116` manuscript adaptation on **NVIDIA L4 24 GB BF16**, `LoRA r=32`, 2 epochs, `2,276` samples; [`eval_reports/tangut_vlm_ocr_3b_v2_eval.json`](eval_reports/tangut_vlm_ocr_3b_v2_eval.json)). Cuts overall held-out CER from **`0.9979 → 0.3659` (`-63.20 pts`)**, lifting real Khara-Khoto direct manuscript OCR from **`0.00% → 55.75%`** char accuracy (`CER 1.7534 → 0.4425`) and real manuscript proofreading from **`76.09% → 81.62%`** (`2.0×` exact line match, `6.67% → 13.33%`).
 - **`vyutpatti-tangut-ocr` (v3.0)** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr) · [GitHub](https://github.com/LeonieGUO/vyutpatti-tangut-ocr)): Companion clean-room pure-CPU INT8 ONNX OCR suite (`~64.5 MB` total).
 
@@ -29,18 +31,21 @@
 | Stage 4 RLVR / GRPO | 320 balanced verifiable prompts × 4 rollouts, 4 deterministic verifiers, LoRA `r=16`, `lr=1.2e-5`, BF16, `grpo_loss=0.0003` (51.1 min) |
 | Compute Hardware | Single `NVIDIA A100-SXM4-40GB` (Google Colab Pro+ / Google AI Ultra) |
 
-## Benchmark Results (`Tangut-Bench`, 150 Held-Out Zero-Leakage Items)
-See [`eval_reports/tangut_bench_comparison.json`](eval_reports/tangut_bench_comparison.json) for full machine-readable metrics and [`eval_reports/`](eval_reports/) for per-model sample outputs.
+## Benchmark Results (`Tangut-Bench`, 150 Held-Out Zero-Leakage Items + V4 & Lexicon Suites)
+See [`eval_reports/tangut_bench_comparison.json`](eval_reports/tangut_bench_comparison.json) and [`eval_reports/v2_0_summary.json`](eval_reports/v2_0_summary.json) for full machine-readable metrics and [`eval_reports/`](eval_reports/) for per-model sample outputs.
 
-| Task | Stock `Qwen/Qwen3-4B` | `vyutpatti-tangut-4b-sft` | `vyutpatti-tangut-4b-rlvr` | `v1.1-collation` | `v1.2` | `v1.3` | **`v1.4` (Modern-ZH)** |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `phonology_wenhai` (`GX2024.11` & *Wenhai*) | 0.00% | **84.67%** | 82.33% | 75.33% | 70.00% | 72.00% | 72.00% |
-| `translation` (Tangut→Zh/En) | 3.92% | 55.38% | **55.68%** | 52.44% | 52.49% | 50.84% | **54.54%** |
-| `leipzig_gloss` (Zero-Lexicon) | 0.00% | 43.05% | 43.05% | 47.07% | **49.53%** | 42.70% | 43.34% |
-| `ud_parse` (CoNLL-U) | 0.00% | 24.09% | 24.43% | **25.64%** | 25.00% | 23.84% | 23.24% |
-| `cloze_restore` (Manuscript `□`) | 6.00% | 12.33% | 12.33% | 10.50% | 18.67% | **20.83%** | 18.67% |
-| **5-Task Macro Average** | **1.98%** | **43.90% (22.2×)** | 43.57% (22.0×) | 42.20% (21.3×) | 43.14% (21.8×) | 42.04% (21.2×) | **42.36% (21.4×)** |
-| **Held-Out *Leilin* (30 · Boilerplate / Archaic / 1:1 Align)** | — | — | — | — | 84.1% / — / 90.7% | 0.0% / 53.7%* / 93.33% | **0.0% / 0.0% / 93.33%** |
+| Task | Stock `Qwen/Qwen3-4B` | `sft` (v1) | `rlvr` (v1) | `v1.4` (Modern-ZH) | **`sft-v2` (V4 Unified)** | **`rlvr-v2` (V4 + 6-Verifier GRPO)** |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `phonology_wenhai` (`GX2024.11` & *Wenhai*) | 0.00% | **84.67%** | 82.33% | 72.00% | **80.67%** | **80.67%** |
+| `translation` (Tangut→Zh/En) | 3.92% | 55.38% | **55.68%** | 54.54% | 55.40% | **55.49%** |
+| `leipzig_gloss` (Legacy V3-Tokenized Bench*) | 0.00% | 43.05% | 43.05% | **43.34%** | 40.27%* | 40.28%* |
+| `ud_parse` (CoNLL-U) | 0.00% | 24.09% | **24.43%** | 23.24% | 22.36% | **23.55%** |
+| `cloze_restore` (Manuscript `□`) | 6.00% | 12.33% | 12.33% | **18.67%** | 15.50% | **18.67%** |
+| **5-Task Macro Average** | **1.98%** | **43.90%** | 43.57% | 42.36% | 42.84% | **43.73% (+1.37 vs v1.4)** |
+| **Held-Out V4 *Leilin* (30 · Legacy V3 Tags ↓ / V4 Compliance / 1:1 Align / V4 RLVR)** | — | — | — | 46.67% / 80.67% / 86.67% / 75.43% | **0.00% / 97.50% / 96.67% / 92.21%** | **0.00% / 97.50% / 93.33% / 89.43%** |
+| **Held-Out Verb Morphology (40 verbs) & Buddhist Lexicon (60 terms)** | — | — | — | 41.92% / 48.40% (`45.16%`) | 57.11% / 52.15% (`54.63%`) | **58.53% / 52.65% (`55.59%`, +10.43)** |
+
+*\*Note: `Tangut-Bench`'s legacy `leipzig_gloss` gold spans use un-attached V3 token boundaries, whereas `v2.0` attaches phrase-/clause-edge enclitics (`lhi²=ta¹` / `濕=TOP`) under V4; on the V4 *Leilin* held-out benchmark, `v2.0` cuts legacy V3 tags from `46.67% → 0.00%` and raises V4 RLVR score from `75.43% → 92.21%` (`sft-v2`) / `89.43%` (`rlvr-v2`).*
 
 ## Ablation Matrix & 14B Teacher Distillation
 Full 6-run ablation results without vocabulary expansion (`3B r16` → `7B r64`) and verified 14B teacher distillation summaries (`339 / 800` public-domain sentences accepted at `0.9788` mean verifier score) are archived in [`eval_reports/ablation_matrix.md`](eval_reports/ablation_matrix.md) and [`eval_reports/distill_summary.json`](eval_reports/distill_summary.json):

@@ -1,0 +1,98 @@
+{
+  "evaluated_at": "2026-12-26T19:10:16Z",
+  "gpu": "NVIDIA L4",
+  "tangut_bench": {
+    "sft_v2": {
+      "macro_average": 0.4284,
+      "per_task_mean_score": {
+        "cloze_restore": 0.155,
+        "leipzig_gloss": 0.4027,
+        "phonology_wenhai": 0.8067,
+        "translation": 0.554,
+        "ud_parse": 0.2236
+      },
+      "seconds": 1728.0
+    },
+    "rlvr_v2": {
+      "macro_average": 0.4373,
+      "per_task_mean_score": {
+        "cloze_restore": 0.1867,
+        "leipzig_gloss": 0.4028,
+        "phonology_wenhai": 0.8067,
+        "translation": 0.5549,
+        "ud_parse": 0.2355
+      },
+      "seconds": 1727.3
+    }
+  },
+  "leilin_v4": {
+    "sft_v2": {
+      "model": "XiajieGuo/vyutpatti-tangut-4b-sft-v2",
+      "evaluated": 30,
+      "boilerplate_rate": 0.0,
+      "archaic_style_rate": 0.0,
+      "legacy_v3_tag_rate": 0.0,
+      "valid_gloss_rate": 1.0,
+      "exact_1to1_alignment_rate": 0.9667,
+      "exact_char_conservation_rate": 1.0,
+      "strict_v4_clean_rate": 0.9667,
+      "mean_v4_compliance": 0.975,
+      "mean_v4_rlvr_score": 0.9221
+    },
+    "rlvr_v2": {
+      "model": "XiajieGuo/vyutpatti-tangut-4b-rlvr-v2",
+      "evaluated": 30,
+      "boilerplate_rate": 0.0,
+      "archaic_style_rate": 0.0,
+      "legacy_v3_tag_rate": 0.0,
+      "valid_gloss_rate": 1.0,
+      "exact_1to1_alignment_rate": 0.9333,
+      "exact_char_conservation_rate": 1.0,
+      "strict_v4_clean_rate": 0.9667,
+      "mean_v4_compliance": 0.975,
+      "mean_v4_rlvr_score": 0.8943
+    },
+    "v1_4_baseline": {
+      "model": "XiajieGuo/vyutpatti-tangut-4b-sft-v1.4",
+      "evaluated": 30,
+      "boilerplate_rate": 0.0,
+      "archaic_style_rate": 0.0,
+      "legacy_v3_tag_rate": 0.4667,
+      "valid_gloss_rate": 1.0,
+      "exact_1to1_alignment_rate": 0.8667,
+      "exact_char_conservation_rate": 1.0,
+      "strict_v4_clean_rate": 0.5333,
+      "mean_v4_compliance": 0.8067,
+      "mean_v4_rlvr_score": 0.7543
+    }
+  },
+  "verb_buddhist": {
+    "sft_v2": {
+      "model": "XiajieGuo/vyutpatti-tangut-4b-sft-v2",
+      "evaluated": 100,
+      "per_task_mean_score": {
+        "buddhist_lexicon": 0.5215,
+        "verb_morphology": 0.5711
+      },
+      "macro_average": 0.5463
+    },
+    "rlvr_v2": {
+      "model": "XiajieGuo/vyutpatti-tangut-4b-rlvr-v2",
+      "evaluated": 100,
+      "per_task_mean_score": {
+        "buddhist_lexicon": 0.5265,
+        "verb_morphology": 0.5853
+      },
+      "macro_average": 0.5559
+    },
+    "v1_4_baseline": {
+      "model": "XiajieGuo/vyutpatti-tangut-4b-sft-v1.4",
+      "evaluated": 100,
+      "per_task_mean_score": {
+        "buddhist_lexicon": 0.484,
+        "verb_morphology": 0.4192
+      },
+      "macro_average": 0.4516
+    }
+  }
+}
