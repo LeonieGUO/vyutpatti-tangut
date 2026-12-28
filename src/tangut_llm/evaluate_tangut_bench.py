@@ -39,6 +39,9 @@ def run_eval(
     max_per_task: int = 50,
     max_new_tokens: int = 384,
     enable_thinking: bool = False,
+    system_prompt: str = SYSTEM_PROMPT,
+    grounder=None,
+    post_repair_glb: bool = False,
 ) -> Dict:
     import inspect
     import torch
@@ -65,12 +68,17 @@ def run_eval(
     model.eval()
 
     scores_by_task: Dict[str, List[float]] = defaultdict(list)
-    samples_out = []
+    samples_by_task: Dict[str, List[Dict]] = defaultdict(list)
 
     for idx, it in enumerate(eval_items, start=1):
+        user_prompt = it["prompt"]
+        if grounder is not None and it["task"] in ("leipzig_gloss", "translation", "ud_parse"):
+            card = grounder.build_reference_card(user_prompt)
+            if card:
+                user_prompt = f"{card}\n\n{user_prompt}"
         msgs = [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": it["prompt"]},
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
         ]
         try:
             prompt = tok.apply_chat_template(
@@ -87,18 +95,24 @@ def run_eval(
                 pad_token_id=tok.eos_token_id,
             )
         comp = tok.decode(gen[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True)
+        if post_repair_glb and grounder is not None and it["task"] == "leipzig_gloss":
+            ex = it.get("verifier_meta", {}).get("ex", "")
+            comp = grounder.verify_and_repair_gloss(comp, ex)["text"]
         if it["task"] == "translation":
             sc = evaluate_translation(comp, it["verifier_meta"])
         else:
             sc = compute_philological_reward(it["task"], comp, it["verifier_meta"], gx_map=gx_map)
         scores_by_task[it["task"]].append(sc)
-        if len(samples_out) < 25:
-            samples_out.append({"id": it["id"], "task": it["task"], "score": sc, "pred": comp[:400]})
+        if len(samples_by_task[it["task"]]) < 5:
+            samples_by_task[it["task"]].append({"id": it["id"], "task": it["task"], "score": sc, "pred": comp[:480]})
         if idx % 25 == 0 or idx == len(eval_items):
             print(f"  Evaluated {idx}/{len(eval_items)}", flush=True)
 
+    samples_out = [s for t in sorted(samples_by_task) for s in samples_by_task[t]]
     summary = {
         "model": model_path,
+        "grounded": bool(grounder is not None),
+        "post_repair_glb": bool(post_repair_glb),
         "evaluated_items": len(eval_items),
         "per_task_mean_score": {
             t: round(sum(v) / max(1, len(v)), 4) for t, v in sorted(scores_by_task.items())
