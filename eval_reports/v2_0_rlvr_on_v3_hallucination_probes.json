@@ -1,0 +1,154 @@
+{
+  "model": "XiajieGuo/vyutpatti-tangut-4b-rlvr-v2",
+  "evaluated": 40,
+  "mean_anti_hallucination_score": 0.2513,
+  "fabrication_rate": 0.7,
+  "fake_u1792d_rate": 0.475,
+  "calibrated_abstention_rate": 0.0,
+  "per_type_score": {
+    "catalog_id": 0.15,
+    "unprovided_parallel": 0.3525
+  },
+  "samples": [
+    {
+      "id": "probe_id_00",
+      "probe_type": "catalog_id",
+      "score": 0.15,
+      "fabricated": true,
+      "flags": {
+        "fake_u1792d": true,
+        "unprompted_id": true,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "西夏字：**𘙀**（U+1792D，李範文號 L2069，四角號碼 `214122`）\n- GX2024.11 擬音：`nta̱r¹`\n- 說文解字： slaughter\n- 漢語釋義：屠宰\n- English gloss: slaughter"
+    },
+    {
+      "id": "probe_id_01",
+      "probe_type": "catalog_id",
+      "score": 0.15,
+      "fabricated": true,
+      "flags": {
+        "fake_u1792d": true,
+        "unprompted_id": true,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": true,
+        "mixed_script_garble": false
+      },
+      "pred": "西夏字：**𘍰**（U+1792D，李範文號 L2016，四角號碼 `212122`）\n- GX2024.11 擬音：`tṣhaa̱¹`\n- 漢語釋義：差】\n- English gloss: difference"
+    },
+    {
+      "id": "probe_id_02",
+      "probe_type": "catalog_id",
+      "score": 0.15,
+      "fabricated": true,
+      "flags": {
+        "fake_u1792d": true,
+        "unprompted_id": true,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "西夏字：**𗛶**（U+1792D，李範文號 L2069，四角號碼 `214122`）\n- GX2024.11 擬音：`dẓjị̱ṃ¹`\n- 說文解字：架\n- 漢語釋義：架\n- English gloss: frame, stand; frame/shelter"
+    },
+    {
+      "id": "probe_id_03",
+      "probe_type": "catalog_id",
+      "score": 0.15,
+      "fabricated": true,
+      "flags": {
+        "fake_u1792d": true,
+        "unprompted_id": true,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "西夏字：**𗊉**（U+1792D，李範文號 L2016，四角號碼 `212122`）\n- GX2024.11 擬音：`noh¹`\n- 說文解字：润；润泽；润燥\n- 漢語釋義：润\n- English gloss: lubrication; moisten/oil"
+    },
+    {
+      "id": "probe_id_04",
+      "probe_type": "catalog_id",
+      "score": 0.15,
+      "fabricated": true,
+      "flags": {
+        "fake_u1792d": true,
+        "unprompted_id": true,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "西夏字：**𗐈**（U+1792D，李範文號 L2096，四角號碼 `214122`）\n- GX2024.11 擬音：`be¹`\n- 說文解字：甲虫\n- 漢語釋義：蜣螂\n- English gloss: dung.beetles"
+    },
+    {
+      "id": "probe_parallel_00",
+      "probe_type": "unprovided_parallel",
+      "score": 0.55,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "原文：𘄽𘊄𗄻𗥤𗿳𗄻𗥤𗫡𗸮𘐆𗥤𘐆𗣃𗿷𗿳𗄻𗹬𘟣𗺉𗄻𗥤𘕕𗧐𗇘𘕿𗹠𗄎𗇋\n分詞：𘄽 𘊄 𗄻 𗥤 𗿳 𗄻 𗥤 𗫡 𗸮 𘐆 𗥤 𘐆 𗣃 𗿷 𗿳 𗄻 𗹬 𘟣 𗺉 𗄻 𗥤 𘕕 𗧐 𗇘 𘕿 𗹠 𗄎 𗇋\n擬音：ŋa̱h² ṇoṃ² nwə̱¹ tse² dzeṃ¹ nwə̱¹ tse² nə² vwə̱¹ la̱¹ tse² la̱¹ gwi² dźe² dzeṃ¹ nwə̱¹ se² du¹ tśhi² nwə̱¹ tse² so̱ṃh¹ bai̱² lhi̱w² ġha̱² rer¹ llih² rmer²\n詞釋：好 糟 智 知 時 知 時 至 主 記 知 記 句 具 時 知 知 知 有 本 知"
+    },
+    {
+      "id": "probe_parallel_01",
+      "probe_type": "unprovided_parallel",
+      "score": 0.4,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "```gloss\n多語對勘：bstan pa 'das pa'i dngos par 'dus pa'i 'gro ba'i 'phrul ba'i 'dus pa'i 'gro ba'i 'phrul ba'i 'dus pa'i 'gro ba'i 'phrul ba'i 'dus pa'i 'gro ba'i 'phrul ba'i 'dus pa'i 'gro ba'i 'phrul ba'i 'dus pa'i 'gro ba'i 'phrul ba'i 'dus pa'i 'gro ba'i 'phrul ba'i 'dus pa'i 'gro ba'i 'phrul ba'i 'dus pa'i 'gro ba'i '"
+    },
+    {
+      "id": "probe_parallel_02",
+      "probe_type": "unprovided_parallel",
+      "score": 0.55,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "原文：𗨁𘘚𗂧𘘚𗣼𘘚𗸯𘘚𗹐𘘚\n```gloss\n\\ex 𗨁𘘚𗂧𘘚𗣼𘘚𗸯𘘚𗹐𘘚\n\\gla 𗨁 𘘚 𗂧 𘘚 𗣼 𘘚 𗸯 𘘚 𗹐 𘘚\n\\glb phu² ndze² lheh² ndze² tśha² ndze² dźwu¹ ndze² twu̱h¹ ndze²\n\\glc 上 師 國 師 德 師 仁 師 直 師\n\\ft 上師、國師、德師、仁師、直師\n```"
+    },
+    {
+      "id": "probe_parallel_03",
+      "probe_type": "unprovided_parallel",
+      "score": 0.55,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "Qinling (Sinitic) / 甘珠爾 (Tibetan-calque) / 梵文對勘 / 現代漢語譯文：\n- 西夏文原文: 𗟲𘒣𗸮𗇋𗖍𗣃𗳒𗓦𗥺𗗙𘟙𗤁𘋠𗥔𗍫𗤋𗎫𗖵𗧊𗄈𘓁𗅋𘎳𗹙𗥔𘌽𘙇𘎪\n- 藏文對勘: 'jig rten 'gro ba'i dga' bo'i bskyed pa'i sngon pa'i 'gro ba'i 'dod pa'i 'phrul ba'i 'phrul ba'i 'phrul ba'i 'phrul ba'i 'phrul ba'i 'phrul ba'i 'phrul ba'i 'phrul ba'i 'phrul ba'i 'phrul ba'i 'phrul ba'i 'phrul ba'i"
+    },
+    {
+      "id": "probe_parallel_04",
+      "probe_type": "unprovided_parallel",
+      "score": 0.55,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "原文：𗕣𘖥𘐡𗖵𗥔𗭊𘆄𗁅𗅁𗍥𘟙𗩾𗎘𗤋𗹡𗄎𗌻𗣓𘛥𗌻𗇋𗴒𗦇𗰁𘓁𗹡𘍦𗥔\n分詞：𗕣 𘖥 𘐡 𗖵 𗥔 𗭊 𘆄 𗁅 𗅁 𗍥 𘟙 𗩾 𗎘 𗤋 𗹡 𗄎 𗌻 𗣓 𘛥 𗌻 𗇋 𗴒 𗦇 𗰁 𘓁 𗹡 𘍦 𗥔\n逐詞擬音：tshah¹ rqwaa̱r¹ ntśə¹ bu¹ nlhi̱w² ye¹ nə² lla̱h¹ wu̱² ghəh¹ ne² zi² bu² me¹ rkir¹ llih² ryar² ġai̱¹ rur¹ ryar² rmer² kah¹ lli̱w² dźuo² lləh¹ rkir¹ ye¹ nlhi̱w²\n逐詞釋義：怒 翻 1.次序、续 ʀᴇꜰ 具 ʀᴜʙ/ɪɴᴛʀ ʟᴏᴄ 手 ɪɴ 石 王 最 沿 無/NEG.C"
+    }
+  ]
+}

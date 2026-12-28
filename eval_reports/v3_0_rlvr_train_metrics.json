@@ -1,0 +1,7 @@
+{
+  "model": "vyutpatti-tangut-4b-rlvr-v3",
+  "status": "done",
+  "grpo_loss": 0.0017,
+  "grpo_prompts": 300,
+  "grpo_seconds": 3198.4
+}

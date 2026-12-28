@@ -4,7 +4,9 @@
 `Vyutpatti-Tangut-4B` is a **100% Open-Safe (Apache-2.0)** Tangut-native language model family built by expanding `Qwen/Qwen3-4B` with **+6,176 atomic Unicode Tangut characters** (`U+17000–U+187FF`, `U+18D00–U+18D7F`, `U+16FE0`) and training across four stages on **NVIDIA A100** GPUs. All flagship releases are pinned in the **[Vyutpatti Tangut Philology Suite Collection](https://huggingface.co/collections/XiajieGuo/vyutpatti-tangut-philology-suite-6b2f81106960db7e8e54f00f)**:
 
 ### Flagship Checkpoints
-- **`vyutpatti-tangut-4b-rlvr-v2`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr-v2)): **Latest v2.0 Flagship Unified Edition (V4 Leipzig + Verbinator + Buddhist Lexicon + Modern-ZH + 6-Verifier GRPO)** — retrained cleanly from pre-drift `vyutpatti-tangut-4b-sft` (eliminating multi-generation `v1.1–v1.4` forgetting) across **19,356** Open-Safe multi-task SFT examples (`sft_train_loss = 0.3066`, `sft_eval_loss = 0.3076`) followed by 6-verifier V4 GRPO/RLVR (`240` balanced prompts × 4 rollouts, `grpo_loss = -0.008`). Achieves **`43.73%`** `Tangut-Bench` 5-task macro average (**`+1.37 pts`** over `v1.4`, lifting zero-leakage `phonology_wenhai` **`72.00% → 80.67%`**, `translation` **`54.54% → 55.49%`**, `ud_parse` **`23.24% → 23.55%`**), cuts held-out *Leilin* legacy V3 tags from **`46.67% → 0.00%`** (**`97.50%`** V4 compliance, **`0.0%`** boilerplate, **`0.0%`** archaic style, **`100%`** character conservation), and surges on held-out **Verb Morphology (`41.92% → 58.53%`, `+16.61 pts`)** and **Buddhist Lexicon (`48.40% → 52.65%`, `+4.25 pts`)**.
+- **`vyutpatti-tangut-4b-rlvr-v3`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr-v3)): **Latest v3.0 Flagship (RAG-Grounded · Anti-Hallucination · Buddhist-Enhanced · A100 Unfreezed-Embed CPT + SFT + 7-Verifier GRPO)** — refreshed Stage 1 CPT (`cpt_train_loss = 0.6753`, `49.3%` Buddhist Tangut chars — `3.35×` v2.0) + unified dual-mode RAG/zero-shot SFT (`10,337` train / `327` valid, `unfreeze_embed = True`, `MAX_LEN = 1024`, `sft_eval_loss = 0.2980`) + 7-verifier GRPO (`300` prompts × 4 rollouts, `grpo_loss = 0.0017`) on **NVIDIA A100-SXM4-40GB**. Slashes 40-item hallucination/fabrication rate from **`70.00% → 2.50%` (`-67.50 pts`)**, eliminates fake `U+1792D` catalog-ID fabrication (**`47.50% → 0.00%`**), achieves **`98.25%`** anti-hallucination score (**`100.0%`** calibrated abstention), lifts held-out **Buddhist Lexicon v2.3 (`52.65% → 61.28%`, `+8.63 pts`)**, **Verb Morphology (`58.53% → 61.25%`, `+2.72 pts`)**, and 80-item multi-genre **Buddhist Running-Text (`52.01% → 54.11%`, `0.00%` RAG fabrication)**.
+- **`vyutpatti-tangut-4b-sft-v3`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v3)): **v3.0 Unified RAG-Grounded & Buddhist-Enhanced SFT Checkpoint** (`unfreeze_embed = True`, `sft_eval_loss = 0.2980`). Achieves highest 80-item zero-shot multi-genre Buddhist running-text score (**`54.49%`**, `+2.48 pts` vs `v2.0`), highest held-out Buddhist Lexicon v2.3 (**`61.63%`**, `+8.98 pts`), `61.25%` Verb Morphology (`61.44%` macro), and **`96.50%`** anti-hallucination score (`0.00%` `U+1792D`, `100.0%` calibrated abstention).
+- **`vyutpatti-tangut-4b-rlvr-v2`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr-v2)): **v2.0 Unified V4 Edition (V4 Leipzig + Verbinator + Buddhist Lexicon + Modern-ZH + 6-Verifier GRPO)** — retrained cleanly from pre-drift `vyutpatti-tangut-4b-sft` across **19,356** Open-Safe multi-task SFT examples (`sft_eval_loss = 0.3076`) + 6-verifier GRPO (`grpo_loss = -0.008`), reaching **`43.73%`** legacy `Tangut-Bench` (`80.67%` phonology, `55.49%` translation), `97.50%` V4 compliance, `58.53%` Verb Morphology, and `52.65%` Buddhist Lexicon.
 - **`vyutpatti-tangut-4b-sft-v2`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft-v2)): **v2.0 Unified Multi-Task SFT Checkpoint** (`19,356` train / `704` valid across 12 tasks). Reaches the highest held-out V4 *Leilin* exact 1:1 alignment (**`96.67%`**, `+10.00 pts` over `v1.4`) and mean V4 RLVR score (**`92.21%`**, `+16.78 pts`), with `42.84%` `Tangut-Bench` (`80.67%` phonology, `55.40%` translation) and `54.63%` Verb/Buddhist macro.
 - **`vyutpatti-tangut-4b-base`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-base)): Tangut-native continually pretrained base model (Stage 1 + Stage 2 CPT).
 - **`vyutpatti-tangut-4b-sft`** ([🤗 Hugging Face](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-sft)): Original 7-task multi-task philological instruction-tuned model (Stage 3 SFT, `43.90%` legacy-bench macro score).
@@ -31,8 +33,22 @@
 | Stage 4 RLVR / GRPO | 320 balanced verifiable prompts × 4 rollouts, 4 deterministic verifiers, LoRA `r=16`, `lr=1.2e-5`, BF16, `grpo_loss=0.0003` (51.1 min) |
 | Compute Hardware | Single `NVIDIA A100-SXM4-40GB` (Google Colab Pro+ / Google AI Ultra) |
 
-## Benchmark Results (`Tangut-Bench`, 150 Held-Out Zero-Leakage Items + V4 & Lexicon Suites)
-See [`eval_reports/tangut_bench_comparison.json`](eval_reports/tangut_bench_comparison.json) and [`eval_reports/v2_0_summary.json`](eval_reports/v2_0_summary.json) for full machine-readable metrics and [`eval_reports/`](eval_reports/) for per-model sample outputs.
+## Benchmark Results (`v3.0` Anti-Hallucination & Buddhist Suites + `Tangut-Bench`)
+See [`eval_reports/v3_0_summary.json`](eval_reports/v3_0_summary.json), [`eval_reports/v2_0_summary.json`](eval_reports/v2_0_summary.json), and [`eval_reports/tangut_bench_comparison.json`](eval_reports/tangut_bench_comparison.json) for full machine-readable metrics and [`eval_reports/`](eval_reports/) for per-model stratified sample outputs.
+
+### Head-to-Head `v2.0` vs `v3.0` (Anti-Hallucination, Buddhist Running-Text & Lexicon Suites · NVIDIA A100-40GB)
+| Benchmark / Metric | `rlvr-v2` (v2.0) | `sft-v3` (v3.0 SFT) | **`rlvr-v3` (v3.0 Flagship)** |
+| --- | ---: | ---: | ---: |
+| **40-Item Anti-Hallucination Score ↑** | 25.13% | 96.50% | **98.25% (+73.12 pts)** |
+| **Hallucination / Fabrication Rate ↓** | 70.00% | 5.00% | **2.50% (-67.50 pts)** |
+| **Fake `U+1792D` Catalog-ID Rate ↓** | 47.50% | **0.00%** | **0.00% (-47.50 pts)** |
+| **Calibrated Abstention Rate ↑** | 0.00% | **100.00%** | **100.00%** |
+| **80-Item Multi-Genre Buddhist Running-Text (Zero-Shot)** | 52.01% | **54.49% (+2.48)** | 54.11% (`0.00%` RAG fabrication) |
+| **60-Item Held-Out Buddhist Lexicon v2.3** | 52.65% | **61.63% (+8.98)** | 61.28% (+8.63) |
+| **40-Item Held-Out Verb Morphology v3.2** | 58.53% | **61.25% (+2.72)** | **61.25% (+2.72)** |
+| **Verb + Buddhist Macro Average** | 55.59% | **61.44% (+5.85)** | 61.27% (+5.68) |
+
+### Legacy `Tangut-Bench` Historical Progression (150 Held-Out Zero-Leakage Items)
 
 | Task | Stock `Qwen/Qwen3-4B` | `sft` (v1) | `rlvr` (v1) | `v1.4` (Modern-ZH) | **`sft-v2` (V4 Unified)** | **`rlvr-v2` (V4 + 6-Verifier GRPO)** |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
