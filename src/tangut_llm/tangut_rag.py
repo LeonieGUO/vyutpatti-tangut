@@ -358,8 +358,11 @@ class TangutLexiconGrounder:
         if char_items:
             lines.append("• 單字擬音：" + " ".join(char_items))
 
-        lines.append("[/詞典與佛學參考卡片]")
-        return "\n".join(lines)
+        # Keep card compact so long passages never trigger prompt truncation before [/詞典與佛學參考卡片]
+        body = "\n".join(lines)
+        if len(body) > 950:
+            body = body[:950].rsplit(" ", 1)[0]
+        return body + "\n[/詞典與佛學參考卡片]"
 
     def repair_glb_line(self, gla_tokens: List[str], glb_tokens: List[str]) -> Tuple[List[str], int]:
         """Deterministically repair `\\glb` readings from GX2024.11 while preserving V4 boundaries (`-`, `=`, `~`, `.`)."""

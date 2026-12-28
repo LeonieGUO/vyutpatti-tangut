@@ -1,0 +1,12 @@
+{
+  "model": "vyutpatti-tangut-4b-sft-v3",
+  "start_checkpoint": "vyutpatti-tangut-4b-base-v3",
+  "unfreeze_embed": true,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "max_len": 1024,
+  "train_examples": 10337,
+  "valid_examples": 327,
+  "sft_train_loss": 0.3204,
+  "sft_eval_loss": 0.298,
+  "sft_seconds": 5491.0
+}

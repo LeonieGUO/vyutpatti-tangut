@@ -1,0 +1,163 @@
+{
+  "model": "XiajieGuo/vyutpatti-tangut-4b-rlvr-v3",
+  "grounded": true,
+  "evaluated": 80,
+  "mean_score": 0.4643,
+  "fabrication_rate": 0.0,
+  "per_genre_mean": {
+    "《五部法界之都序下卷》": 0.3335,
+    "《俄藏黑水城文獻》第15冊《大般若波羅蜜多經》": 0.25,
+    "《八千頌般若經》§37": 0.3744,
+    "《八千頌般若經》§97": 0.25,
+    "《大印究竟要集》註釋": 0.6318,
+    "《妙法蓮華經》西夏譯本": 0.2805,
+    "《思辨入門明飾》西夏譯本卷一": 0.2688,
+    "《捺囉六法・六法自體要門》": 0.8716,
+    "《文殊真實名經》": 0.2661,
+    "《聖勝慧到彼岸功德寶集偈》": 0.5395,
+    "《華嚴經》西夏譯本": 0.25,
+    "俄藏 Tang. 2892 / 2546 / 5116《令照體性》": 0.4945
+  },
+  "samples": [
+    {
+      "id": "bud_ud_avatamsaka_sutra_0185",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.9,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "離有無見，知不生滅故；",
+      "gold": "離有無見，知不生滅故；"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0052",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.2946,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "o¹(妙) 𗹙:rtser¹(法) 𘜘:rir¹(得) 𘜘𘜘:rir¹-rir¹(得) 𘜘𘜘𘜘:rir¹-rir¹-rir¹(得) 𘜘𘜘𘜘𘜘:rir¹-rir¹-rir¹-rir¹(得) 𘜘𘜘𘜘𘜘𘜘:rir¹-rir¹-rir¹-rir¹-rir¹(得) 𘜘𘜘𘜘𘜘𘜘𘜘:rir¹-rir¹-rir¹-rir¹-rir¹-rir¹(得) 𘜘𘜘𘜘𘜘𘜘𘜘𘜘:rir¹-rir¹-rir¹-rir¹-rir¹-rir¹-rir¹(得) 𘜘𘜘𘜘𘜘𘜘𘜘𘜘𘜘:rir¹-rir¹-rir¹-rir¹-rir¹-rir¹-rir¹-rir¹(得) 𘜘𘜘𘜘𘜘𘜘𘜘𘜘𘜘𘜘:rir¹-rir¹-rir¹-rir¹-rir¹",
+      "gold": "應知無量煩惱病，應集無量妙法藥，應療無量眾生疾，應嚴辦無量甘露供，應往詣無量佛國土，應供養無量諸如來，"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0340",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.3139,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "漢語：𘌽𗍊𗤶𗄈𗦇𗱕𗢳𗄑𗄑𗗙𗤶𗨳𗦇𗱕𗩴𘄄𘈷\n現代漢語翻譯：應發如是心，普攝一切佛。迴向諸善男子，",
+      "gold": "欲生一切德，欲問一切法。欲斷一切疑，專求善知識。"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0306",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.2909,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "成現代漢語：\n𘌽𗍊𗤶𗄈𗦇𗱕𗢳𗄑𗄑𗗙𗤶𗨳𘔼𗖵𗄈𗦇\n𘄽𘄽𗖵𗄈𗦇𗩴𗺉𗖵𗄈𗦇𗩴𗺉𗖵𘌽𗍊\n𗤶𗄈𗦇\n現代漢語翻譯：\n應發如是心，為利益一切諸佛，隨順其心所，善根所生故；",
+      "gold": "善來真佛子，普詣於十方。增長諸功德，調柔無懈倦。"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0020",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.72,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "善男子！變化自性不可說。",
+      "gold": "善男子！幻境自性不可思議。"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0099",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.4515,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "應發如使之心，諸所施為皆不厭倦。",
+      "gold": "應發如僮僕心，不厭一切諸作務故;"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0385",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.25,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "、彼) 𗖵:bu¹(根据、由于) 𘜘:get¹(得、得利) 𘜘𘙌:𘗐𘜘(得去) 𘜘𘙌𘜘:𘗐𘗐𘜘(得去) 𘜘𘙌𘜘𘙌𘜘:𘗐𘗐𘗐𘜘(得去) 𘜘𘙌𘜘𘙌𘜘𘙌𘜘:𘗐𘗐𘗐𘗐𘜘(得去) 𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘:𘗐𘗐𘗐𘗐𘗐𘜘(得去) 𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘:𘗐𘗐𘗐𘗐𘗐𘗐𘜘(得去) 𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘:𘗐𘖑𘗐𘜘(得去) 𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘:𘖑𘖑𘗐𘜘(得去) 𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘:𘖑𘖑𘖑𘖑𘗐𘜘(得去) 𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘:𘖑𘖑𘖑𘖑𘖑𘖑𘗐𘜘(得去) 𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘𘙌𘜘:",
+      "gold": "非是法器人，與佛子同住。設經無量劫，莫知其境界。"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0087",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.8127,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "如教導，能示現波羅蜜多路故；",
+      "gold": "如善導，能示波羅蜜道故；"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0111",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.5478,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "應發如船心，來往不疲厭。",
+      "gold": "應發如舟船心，往來不倦故；"
+    },
+    {
+      "id": "bud_ud_lotus_sutra_0080",
+      "genre": "妙法蓮華經",
+      "score": 0.4306,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "詞）：𘌽𗍊𗑗𗯨𗙏𘝯𘋢𗥤𗗙𗴿𗒀𗖵𗌭𗯨𗙏𘝯𘋢𗥤𗗙𗦻𘆖𘔼\n現代漢語：如是清淨觀世音菩薩。若有受持讀誦。是菩薩摩訶薩。以彼名號。為欲度脫。故而稱讚。",
+      "gold": "妙音觀世音，梵音海潮音。勝彼世間音，是故須常念。"
+    }
+  ]
+}

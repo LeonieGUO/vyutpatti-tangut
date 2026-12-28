@@ -1,0 +1,166 @@
+{
+  "model": "XiajieGuo/vyutpatti-tangut-4b-sft-v3",
+  "grounded": true,
+  "post_repair_glb": true,
+  "evaluated_items": 150,
+  "per_task_mean_score": {
+    "cloze_restore": 0.1233,
+    "leipzig_gloss": 0.0,
+    "phonology_wenhai": 0.7517,
+    "translation": 0.5262,
+    "ud_parse": 0.2197
+  },
+  "macro_average": 0.3242,
+  "sample_outputs": [
+    {
+      "id": "cloze_0000",
+      "task": "cloze_restore",
+      "score": 0.0,
+      "pred": "推測缺損原字：**𗞞**（U+1714B，GX2024.11 `da²`，釋義：ᴘꜰᴠ/ɪᴍᴘ）\n補全原句：𗂙𗍁𗖌𘙇𘃡𗫐𘊴𗦻𗈪𗱁𗞞𘋮𗟻𘕿𘖱"
+    },
+    {
+      "id": "cloze_0001",
+      "task": "cloze_restore",
+      "score": 0.0,
+      "pred": "推測缺損原字：**𗈪**（U+1714B，GX2024.11 `a¹`，釋義：一；ɪɴᴛʀɢ/ᴘꜰᴠ:ᴜᴘ）\n補全原句：𘃞𗧓𗗙𗬼𘟂𗈪𗇏𘋩𘙌𘎪𗈪𗧤𘝵𗯩𘖙"
+    },
+    {
+      "id": "cloze_0002",
+      "task": "cloze_restore",
+      "score": 0.0,
+      "pred": "推測缺損原字：**𘞁**（U+1714D，GX2024.11 `li²`，釋義：【利】【吏】【吏】）\n補全原句：𗿄𗩇𗍠𗂏𗉔𘜸𘞁𘃡𘝨𗃁𗗧𗗙𘒣𘘣𘁛"
+    },
+    {
+      "id": "cloze_0003",
+      "task": "cloze_restore",
+      "score": 0.0,
+      "pred": "推測缺損原字：**𘒣**（U+1714D，GX2024.11 `da̱h²`，釋義：言语）\n補全原句：𘒏𘴈𘒚𗳷𘟙𗓁𗅉𘴈𗕣𘕘𗘼𗗙𗖣𘒣𘝵"
+    },
+    {
+      "id": "cloze_0004",
+      "task": "cloze_restore",
+      "score": 0.0,
+      "pred": "推測缺損原字：**𗶷**（U+17149，GX2024.11 `śə¹`，釋義：往去）\n補全原句：𗎭𗶷𗄼𘅍𗷰𗳒𘒣𘘣𗨙𘖑𘜕𗧓𘓺𘋨𗋑"
+    },
+    {
+      "id": "ud_gloss_0001",
+      "task": "leipzig_gloss",
+      "score": 0.0,
+      "pred": "𗉘𘝨 𗉣 𗅋𗋃 𘋢𗥤 𗶠𘏚 𗈪𗢵 𗂈 𘏈 𘊱 𗔛 𗢳 𗏣 𘃎𘜼 𘌽𗍊 𘒣 𘘥 𗯨𗖻 𗯨𗙏𘝯 𘋢𗥤 𘕣 𗦫𘔼𗖵 𗯨𗙏𘝯 𘘥𘃞\ntśhə¹ zoh² phi¹ mi¹-si¹ dẓaa̱ṃ² tse² ndzu̱²=tih² a¹ rvwo̱r¹ vwa̱h¹ pha̱¹ gwi² tha̱¹ rer² pah¹ mpho² thə²=su² da̱h² yə¹ rur¹ puh¹ ġhai̱h² mbao̱¹ dẓaa̱ṃ² tse² vwa̱² yiw¹-nuo¹=bu¹ rur¹ ġhai̱h² mbao̱¹ yə¹=lə¹"
+    },
+    {
+      "id": "ud_gloss_0004",
+      "task": "leipzig_gloss",
+      "score": 0.0,
+      "pred": "𗓱 𗋽 𘜶𘂤 𗛧 𗋭𘅍 𗋕 𗦻 𘆖𗌭 𗋽 𗼗 𗯩 𗬁 𘜘\nte¹ rzər² lleh²=qha̱¹ lluh¹ dih¹=zeh¹ tha¹ mme² ntshə¹=qu̱¹ rzər² deṃ¹ twu̱h¹ deṃ² rir¹"
+    },
+    {
+      "id": "ud_gloss_0011",
+      "task": "leipzig_gloss",
+      "score": 0.0,
+      "pred": "𗳱𘂤 𘓐 𗖌 𘌽𗍊 𘒣 𘘥 𗱕𗩴 𗾖𘈷 𗞞𘅇𗃬𗐱 𗍳𘆄 𗤶𗨳𗳒 𗯨𗙏𘝯𘋢𗥤𗗙 𗦻 𘆖 𗦇 𗋕 𘋢𗥤𗫂 𘋢𗋐𗗙 𗃬 𗤋 𘈈 𗩱 𗍳𘆄 𘎤𗓱 𗳱𗗙 𗦻 𘆖 𗩱𗌭 𘌽 𘂭𘝚𘂤 𘙌𗅆 𗧐𗇘 𘜘𗐱 𘘣\n𘑭/GEN 𘓐/NMLZ 一 以此 说A 说A 诸善 男儿 DIR1-PROHIB-PL 你们A 至心A INS 世界觀音菩薩=OBJ 名 诵A 东西A 此 菩薩=TOP 有情=OBJ 恐惧A NEG-RED 恩賜A 能A 你们A 假若A 其=OBJ 名 诵A 能A COND 诸怨贼=LOC DIR1-DET 解脫A 得A=PL 说A"
+    },
+    {
+      "id": "ud_gloss_0023",
+      "task": "leipzig_gloss",
+      "score": 0.0,
+      "pred": "𗉣 𗅋𗋃 𗓱 𘓐 𗤁𗰗𗍫 𗦲 𗣋𘀺 𘔏 𘜔 𘋢𗥤𗗙 𗦻 𗧯 𗅉 𗠇𗡄 𗓈𘋳 𗫠𗶤 𗩜𗿧𗳒 𗈪𘗽 𗋕𘆄𗗙 𗏺 𗴿𗒀 𗭪𘗐 𘟂 𗍳 𗉣𘕿 𘝶 𗦜 𗋕 𗩴𗾖𘈷 𗩴𗡸𘓐𗗙 𗣼𘉐𗫂 𗈪𗉘 𗮅𘃞\n𗅋𗋃 𗓱 𘓐 𗤁𗰗𗍫 𗦲 𗣋𘀺 𘔏 𘜔 𘋢𗥤𗗙 𗦻 𗧯 𗅉 𗠇𗡄 𗓈𘋳 𗫠𗶤 𗩜𗿧𗳒 𗈪𘗽 𗋕𘆄𗗙 𗏺 𗴿𗒀 𗭪𘗐 𘟂 𗍳 𗉣𘕿 𘝶 𗦜 𗋕 𗩴𗾖𘈷 𗩴𗡸𘓐𗗙 𗣼𘉐𗫂 𗈪𗉘 𗮅𘃞\n𗅋𗋃 𗓱 𘓐 𗤁𗰗𗍫 𗦲 𗣋𘀺 𘔏 𘜔 𘋢𗥤𗗙 𗦻 𗧯 𗅉 𗠇𗡄 𗓈𘋳 𗫠𗶤 𗩜𗿧𗳒 𗈪𘗽 𗋕𘆄𗗙 𗏺 𗴿𗒀 𗭪𘗐 𘟂 𗍳 𗉣𘕿 𘝶 𗦜 𗋕 𗩴𗾖𘈷 𗩴𗡸𘓐𗗙 𗣼𘉐𗫂 𗈪𗉘 𗮅𘃞"
+    },
+    {
+      "id": "ud_gloss_0026",
+      "task": "leipzig_gloss",
+      "score": 0.0,
+      "pred": "分詞：𗉣 𗅋𗋃 𗋕 𗯨𗙏𘝯𘋢𗥤𗗙 𗦻 𗒐𗧋𗖵 𘌽𗍊 𘖑𗆄 𗎘𗤋 𗼕𗣼 𘞙𗼜 𘜘𘃞\n萊比錫標註：phi¹ mi¹-si¹ tha¹ rur¹.ġhai̱h².mbao̱¹.dẓaa̱ṃ².tse²=ye¹ mme² ġhwae̱¹.re̱r²=bu¹ thə².su² mə¹.puh¹ bau̱².me¹ lo¹.tśha² geh¹.ġhai̱² rir¹=lə¹"
+    },
+    {
+      "id": "phon_U+18785",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𘞅**\n- GX2024.11 擬音：`la̱¹`\n- 龔煌城擬音（GHC）：`la¹`\n- 《文海》韻類：`1.17`（《同音》第 9 類）\n- 漢語釋義：雁\n- English gloss: a kind of bird"
+    },
+    {
+      "id": "phon_U+178E8",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗣨**\n- GX2024.11 擬音：`the¹`\n- 龔煌城擬音（GHC）：`thjij¹`\n- 《文海》韻類：`1.36`（《同音》第 3 類）\n- 漢語釋義：衣服\n- English gloss: clothes; clothing"
+    },
+    {
+      "id": "phon_U+17779",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗝹**\n- GX2024.11 擬音：`vwu̱h¹`\n- 龔煌城擬音（GHC）：`wụ¹`\n- 《文海》韻類：`1.58`（《同音》第 2 類）\n- 漢語釋義：榆\n- English gloss: elm"
+    },
+    {
+      "id": "phon_U+17CF9",
+      "task": "phonology_wenhai",
+      "score": 0.25,
+      "pred": "西夏字：**𗳹**\n- GX2024.11 擬音：`tṣau̱h¹`\n- 龔煌城擬音（GHC）：`tśjụ¹`\n- 《文海》韻類：`1.59`（《同音》第 7 類）\n- 漢語釋義：诱\n- English gloss: to lure; to attract"
+    },
+    {
+      "id": "phon_U+171FF",
+      "task": "phonology_wenhai",
+      "score": 0.95,
+      "pred": "西夏字：**𗇿**\n- GX2024.11 擬音：`de¹`\n- 龔煌城擬音（GHC）：`djij¹`\n- 《文海》韻類：`1.36`（《同音》第 3 類）\n- 漢語釋義：疾病\n- English gloss: disease"
+    },
+    {
+      "id": "ud_trans_0001",
+      "task": "translation",
+      "score": 0.8369,
+      "pred": "漢文對勘：爾時無盡意菩薩。即從座起。偏袒右肩。合掌 forward。而白佛言。世尊。觀世音菩薩。何以故。名觀世音？\nEnglish: Thereupon Endless-Intent Bodhisattva rose from his seat, uncovered his right shoulder, pressed his palms together in front, and said to the Buddha: World-Honored One! Why is World-Voice-Perceiver Bodhisattva so called?"
+    },
+    {
+      "id": "ud_trans_0004",
+      "task": "translation",
+      "score": 0.4429,
+      "pred": "漢文對勘：若漂流於大雨，稱其名故水漸消。彼處漸漸得停住。\nEnglish: If you are drifting in a heavy rainstorm, then by calling his name you will gradually see the water recede and will be able to stop drifting."
+    },
+    {
+      "id": "ud_trans_0011",
+      "task": "translation",
+      "score": 0.5139,
+      "pred": "漢文對勘：是中若有眾生。聞稱是善男子名者。以信心故。即得解脫。彼解脫人。是則為菩薩。能於眾生施無畏。若有稱念彼人名者。必得解脫此怨賊網。\nEnglish: Those who hear the name of this good man will be saved from the net of enemies if they do so with faith. Those who are saved in this way are those who are the bodhisattvas who bestow fearlessness to living beings. Those who call the name of this person will definitely be saved from this net of enemies."
+    },
+    {
+      "id": "ud_trans_0023",
+      "task": "translation",
+      "score": 0.2573,
+      "pred": "漢文對勘：無盡意。若有眾生。持是觀世音菩薩名者。設入大火。火不能燒。由是菩薩威神力故。如其人意。是諸人等。皆得生天。又復得阿羅漢。\nEnglish: Endless-Intent! Suppose any living being keeps the name of World-Voice-Perceiver Bodhisattva. Suppose he is thrown into a大火. The fire will not burn him. It is due to the supernatural powers of this Bodhisattva. Those who think of him in this way will all be born in heaven. They will also become arhats."
+    },
+    {
+      "id": "ud_trans_0026",
+      "task": "translation",
+      "score": 0.419,
+      "pred": "漢文對勘：無盡意。受其灌頂。便得此無量無邊福德利益。\nEnglish: Endless-Intent received the consecration and thereby acquired these immense and boundless spiritual benefits."
+    },
+    {
+      "id": "ud_parse_0001",
+      "task": "ud_parse",
+      "score": 0.15,
+      "pred": "1\t𗉘\t𗉘\tDET\t_\t_\t2\tdet\t_\tGloss=pronoun|LTranslit=tśhə¹\n2\t𘝨\t𘝨\tNOUN\t_\t_\t10\tobl\t_\tGloss=time|LTranslit=zoh²\n3\t𗉣\t𗉣\tPROPN\t_\t_\t10\tobl\t_\tGloss=meaning, idea|LTranslit=phi¹\n4\t𗅋\t𗅋\tPROPN\t_\t_\t3\tflat\t_\tGloss=no, not|LTranslit=mi¹\n5\t𗋃\t𗋃\tPROPN\t_\t_\t3\tflat\t_\tGloss=limit, end|LTranslit=si¹\n6\t𘋢\t𘋢\tNOUN\t_\t_\t10\tnsubj\t_\tGloss=Bodhisattva|LTranslit=dẓaa̱ṃ²\n7\t𗥤\t𗥤\tVERB\t_\t_\t6\tacl\t_\tGloss=realise, know|LTranslit=tse²\n8\t𗶠\t𗶠\tVERB\t_\t_\t10\tadvcl\t_\tGloss=sit|LTranslit=ndzu̱²\n9\t𘏚\t𘏚\tNOUN\t_\t_\t10\tcompound\t_\tGloss=p"
+    },
+    {
+      "id": "ud_parse_0004",
+      "task": "ud_parse",
+      "score": 0.2559,
+      "pred": "1\t𗓱\t𗓱\tADV\t_\t_\t11\tadvmod\t_\tGloss=if, perhaps|LTranslit=te¹\n2\t𗋽\t𗋽\tNOUN\t_\t_\t3\tnmod\t_\tGloss=water; river|LTranslit=rzər²\n3\t𘜶\t𘜶\tADJ\t_\t_\t4\tamod\t_\tGloss=big, great, large|LTranslit=lleh²\n4\t𘂤\t𘂤\tADP\t_\t_\t2\tcase\t_\tGloss=centre, among, middle; locative particle in (the book, the water)|LTranslit=qha̱¹\n5\t𗛧\t𗛧\tVERB\t_\t_\t6\tcompound\t_\tGloss=flow|LTranslit=lluh¹\n6\t𗋭\t𗋭\tVERB\t_\t_\t11\tadvcl\t_\tGloss=sink, perish|LTranslit=dih¹\n7\t𘅍\t𘅍\tNOUN\t_\t_\t11\tobl\t_\tGloss=time, times|LTranslit=zeh¹\n8\t𗋕\t𗋕\tDET\t_\t_\t9\td"
+    },
+    {
+      "id": "ud_parse_0011",
+      "task": "ud_parse",
+      "score": 0.1135,
+      "pred": "1\t𗳱\t𗳱\tPRON\t_\t_\t10\tnsubj\t_\tGloss=it, he (third person pronoun)|LTranslit=tha²\n2\t𘂤\t𘂤\tADP\t_\t_\t1\tcase\t_\tGloss=centre, among, middle; locative particle in (the book, the water)|LTranslit=qha̱¹\n3\t𘓐\t𘓐\tNOUN\t_\t_\t10\tobl\t_\tGloss=man|LTranslit=dzwo²\n4\t𗖌\t𗖌\tNUM\t_\t_\t3\tnummod\t_\tGloss=one; indefinite article|LTranslit=gə²\n5\t𘌽\t𘌽\tPRON\t_\t_\t10\tobl\t_\tGloss=this|LTranslit=thə²\n6\t𗍊\t𗍊\tADP\t_\t_\t5\tcase\t_\tGloss=as|LTranslit=su²\n7\t𘒣\t𘒣\tNOUN\t_\t_\t8\tnmod\t_\tGloss=speech, word|LTranslit=da̱h²\n8\t𘘥\t𘘥\tVERB\t_\t_\t10\t"
+    },
+    {
+      "id": "ud_parse_0023",
+      "task": "ud_parse",
+      "score": 0.1178,
+      "pred": "1\t𗉣\t𗉣\tPROPN\t_\t_\t11\tobl\t_\tGloss=meaning, idea|LTranslit=phi¹\n2\t𗅋\t𗅋\tPROPN\t_\t_\t1\tflat\t_\tGloss=no, not|LTranslit=mi¹\n3\t𗋃\t𗋃\tPROPN\t_\t_\t1\tflat\t_\tGloss=limit, end|LTranslit=si¹\n4\t𗓱\t𗓱\tADV\t_\t_\t11\tadvmod\t_\tGloss=if, perhaps|LTranslit=te¹\n5\t𘓐\t𘓐\tNOUN\t_\t_\t11\tobl\t_\tGloss=man|LTranslit=dzwo²\n6\t𗤁\t𗤁\tNUM\t_\t_\t7\tcompound\t_\tGloss=six|LTranslit=tśhiw¹\n7\t𗰗\t𗰗\tNUM\t_\t_\t8\tcompound\t_\tGloss=ten|LTranslit=ġha̱h²\n8\t𗍫\t𗍫\tNUM\t_\t_\t9\tcompound\t_\tGloss=two|LTranslit=nnə¹\n9\t𗦲\t𗦲\tNUM\t_\t_\t10\tnummod\t_\tGloss=a hundred m"
+    },
+    {
+      "id": "ud_parse_0026",
+      "task": "ud_parse",
+      "score": 0.1889,
+      "pred": "1\t𗉣\t𗉣\tPROPN\t_\t_\t10\tvocative\t_\tGloss=meaning, idea|LTranslit=phi¹\n2\t𗅋\t𗅋\tPROPN\t_\t_\t1\tflat\t_\tGloss=no, not|LTranslit=mi¹\n3\t𗋃\t𗋃\tPROPN\t_\t_\t1\tflat\t_\tGloss=limit, end|LTranslit=si¹\n4\t𗋕\t𗋕\tDET\t_\t_\t1\tdet\t_\tGloss=other, else, that|LTranslit=tha¹\n5\t𗯨\t𗯨\tPROPN\t_\t_\t7\tcompound\t_\tGloss=world; the capital of a country|LTranslit=rur¹\n6\t𗙏\t𗙏\tPROPN\t_\t_\t5\tflat\t_\tGloss=sound, voice|LTranslit=ġhai̱h²\n7\t𘝯\t𘝯\tPROPN\t_\t_\t10\tnmod\t_\tGloss=lookat, watch, observe|LTranslit=mbao̱¹\n8\t𘋢\t𘋢\tNOUN\t_\t_\t9\tnmod\t_\tGloss"
+    }
+  ]
+}

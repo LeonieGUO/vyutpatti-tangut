@@ -131,7 +131,7 @@ def batched_generate(
     system_prompt: str,
     max_new_tokens: int = 384,
     batch_size: int = 16,
-    max_input_len: int = 1024,
+    max_input_len: int = 2048,
 ) -> List[str]:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
