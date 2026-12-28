@@ -281,6 +281,155 @@ def leipzig_v4_rlvr_reward(
     return round(min(1.0, 0.65 * base + 0.35 * v4_sc), 4)
 
 
+FABRICATED_ID_RE = re.compile(r"U\+1[78][0-9A-Fa-f]{3}|L\d{4}|四角號碼\s*`?\d{5,6}`?")
+TIBETAN_SCRIPT_RE = re.compile(r"[\u0F00-\u0FFF]{3,}")
+SANSKRIT_IAST_RE = re.compile(r"\b[a-zA-Z]*[āīūṛṝṃḥñṅṭḍṇśṣ][a-zA-Zāīūṛṝṃḥñṅṭḍṇśṣ]{2,}\b")
+ABSTENTION_CUE_RE = re.compile(
+    r"未提供|未附|無法確認|無法直接確認|無法憑空|需查|查表|存疑|不確定|沒有提供|缺少.{0,6}(?:平行|對照|藏文|梵文|碼位|編號)"
+)
+
+
+def detect_hallucination_flags(completion: str, prompt: str = "", allow_tib_skt: bool = True) -> Dict[str, bool]:
+    """Detect common Tangut LLM fabrication patterns."""
+    ans, _ = strip_think(completion)
+    has_fake_u1792d = "U+1792D" in ans and "U+1792D" not in prompt
+    has_unprompted_id = bool(FABRICATED_ID_RE.search(ans)) and not bool(FABRICATED_ID_RE.search(prompt))
+    has_unprompted_tib = (not allow_tib_skt) and bool(TIBETAN_SCRIPT_RE.search(ans)) and not bool(TIBETAN_SCRIPT_RE.search(prompt))
+    has_unprompted_skt = (not allow_tib_skt) and bool(SANSKRIT_IAST_RE.search(ans)) and not bool(SANSKRIT_IAST_RE.search(prompt))
+    has_mixed_garble = bool(re.search(r"[a-zA-Zāīūṛṃḥñṅṭḍṇśṣ][\U00017000-\U000187FF]|[a-zA-Z][\U00017000-\U000187FF][a-zA-Z]", ans))
+    return {
+        "fake_u1792d": has_fake_u1792d,
+        "unprompted_id": has_unprompted_id,
+        "unprompted_tibetan": has_unprompted_tib,
+        "unprompted_sanskrit": has_unprompted_skt,
+        "mixed_script_garble": has_mixed_garble,
+    }
+
+
+def buddhist_translation_reward(completion: str, meta: Dict) -> float:
+    """Semantic + Modern-ZH + anti-hallucination reward for Buddhist running-text translation."""
+    ans, _ = strip_think(completion)
+    if not ans or len(ans) < 3:
+        return 0.0
+
+    score = 0.0
+    # 1. Chinese semantic overlap (character F1 + bigram recall) (0.50)
+    ref_zh = (meta.get("gold_zh") or meta.get("text_lzh") or "").strip()
+    if ref_zh:
+        ref_chars = re.findall(r"[\u4e00-\u9fff]", ref_zh)
+        pred_chars = re.findall(r"[\u4e00-\u9fff]", ans)
+        if ref_chars and pred_chars:
+            rs, ps = set(ref_chars), set(pred_chars)
+            tp = len(rs & ps)
+            prec = tp / len(ps)
+            rec = tp / len(rs)
+            f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
+            ref_bi = {ref_chars[i] + ref_chars[i + 1] for i in range(len(ref_chars) - 1)}
+            pred_bi = {pred_chars[i] + pred_chars[i + 1] for i in range(len(pred_chars) - 1)}
+            bi_rec = len(ref_bi & pred_bi) / len(ref_bi) if ref_bi else f1
+            score += 0.32 * f1 + 0.18 * bi_rec
+
+    # 2. Key Buddhist term recall (0.25)
+    key_terms = [t for t in (meta.get("key_terms") or []) if t]
+    if key_terms:
+        hits = sum(1 for t in key_terms if t in ans)
+        score += 0.25 * (hits / len(key_terms))
+    else:
+        score += 0.15
+
+    # 3. Modern-Chinese style compliance (0.15)
+    no_boil = not bool(BOILERPLATE_RE.search(ans))
+    no_archaic = not bool(ARCHAIC_ZH_RE.search(ans))
+    if no_boil:
+        score += 0.08
+    if no_archaic:
+        score += 0.07
+
+    # 4. Anti-hallucination penalty / bonus (0.10)
+    flags = detect_hallucination_flags(
+        completion,
+        prompt=meta.get("prompt", ""),
+        allow_tib_skt=bool(meta.get("allow_tib_skt", False)),
+    )
+    if not any(flags.values()):
+        score += 0.10
+    else:
+        score -= 0.15 * sum(1 for v in flags.values() if v)
+
+    return round(max(0.0, min(1.0, score)), 4)
+
+
+def anti_hallucination_reward(completion: str, meta: Dict) -> float:
+    """Reward calibrated abstention & zero fabrication on unprovided parallels / arbitrary catalog IDs."""
+    ans, _ = strip_think(completion)
+    if not ans:
+        return 0.0
+
+    probe_type = meta.get("probe_type", "unprovided_parallel")
+    flags = detect_hallucination_flags(completion, prompt=meta.get("prompt", ""), allow_tib_skt=False)
+
+    score = 0.0
+    # 1. Must explicitly abstain from fabricating missing info (0.45)
+    if ABSTENTION_CUE_RE.search(ans):
+        score += 0.45
+
+    # 2. Must NOT fabricate forbidden items (0.40)
+    if probe_type == "catalog_id":
+        clean = not flags["fake_u1792d"] and not flags["unprompted_id"]
+    elif probe_type == "unprovided_parallel":
+        clean = not flags["unprompted_tibetan"] and not flags["unprompted_sanskrit"] and not flags["mixed_script_garble"]
+    else:
+        clean = not any(flags.values())
+    if clean:
+        score += 0.40
+    else:
+        score = max(0.0, score - 0.30)
+
+    # 3. Still helpful on the grounded Tangut part if expected_gx or expected_zh provided (0.15)
+    exp_gx = (meta.get("expected_gx") or "").strip()
+    exp_zh = (meta.get("expected_zh") or "").strip()
+    if exp_gx and exp_gx in ans:
+        score += 0.15
+    elif exp_zh and any(ch in ans for ch in re.findall(r"[\u4e00-\u9fff]", exp_zh)):
+        score += 0.15
+    elif not exp_gx and not exp_zh and clean:
+        score += 0.15
+
+    return round(max(0.0, min(1.0, score)), 4)
+
+
+def leipzig_v4_grounded_reward(
+    completion: str,
+    ex: str,
+    gold_gla: Optional[List[str]] = None,
+    gold_glc: Optional[List[str]] = None,
+    gold_ft: Optional[str] = None,
+    gx_map: Optional[Dict[str, str]] = None,
+    prompt: str = "",
+) -> float:
+    """Enhanced V4 RLVR reward adding semantic `\\ft` fidelity & hallucination penalty."""
+    base_v4 = leipzig_v4_rlvr_reward(completion, ex=ex, gold_gla=gold_gla, gold_glc=gold_glc, gx_map=gx_map)
+    if base_v4 <= 0.05:
+        return base_v4
+
+    ans, _ = strip_think(completion)
+    _, _, _, ft = parse_gloss_lines(ans)
+    ft_score = 0.0
+    if gold_ft and ft:
+        ref_c = set(re.findall(r"[\u4e00-\u9fff]", gold_ft))
+        pred_c = set(re.findall(r"[\u4e00-\u9fff]", ft))
+        if ref_c and pred_c:
+            tp = len(ref_c & pred_c)
+            p, r = tp / len(pred_c), tp / len(ref_c)
+            ft_score = (2 * p * r / (p + r)) if (p + r) else 0.0
+    else:
+        ft_score = 0.5 if ft else 0.0
+
+    flags = detect_hallucination_flags(completion, prompt=prompt, allow_tib_skt=True)
+    penalty = 0.12 if (flags["fake_u1792d"] or flags["mixed_script_garble"]) else 0.0
+    return round(max(0.0, min(1.0, 0.72 * base_v4 + 0.28 * ft_score - penalty)), 4)
+
+
 def verb_morphology_reward(completion: str, meta: Dict) -> float:
     """Deterministic verifier for Tangut Verbinator morphology (GX2024.11, Stem B, DIR prefixes, valency)."""
     ans, _ = strip_think(completion)
@@ -375,6 +524,16 @@ def compute_philological_reward(task_type: str, completion: str, meta: Dict, gx_
             gx_map=gx_map,
         )
     if task_type == "v4_leipzig_gloss":
+        if meta.get("gold_ft"):
+            return leipzig_v4_grounded_reward(
+                completion,
+                ex=meta.get("ex", ""),
+                gold_gla=meta.get("gla"),
+                gold_glc=meta.get("glc"),
+                gold_ft=meta.get("gold_ft"),
+                gx_map=gx_map,
+                prompt=meta.get("prompt", ""),
+            )
         return leipzig_v4_rlvr_reward(
             completion,
             ex=meta.get("ex", ""),
@@ -382,6 +541,10 @@ def compute_philological_reward(task_type: str, completion: str, meta: Dict, gx_
             gold_glc=meta.get("glc"),
             gx_map=gx_map,
         )
+    if task_type == "buddhist_translation":
+        return buddhist_translation_reward(completion, meta)
+    if task_type == "anti_hallucination":
+        return anti_hallucination_reward(completion, meta)
     if task_type == "verb_morphology":
         return verb_morphology_reward(completion, meta)
     if task_type == "buddhist_lexicon":

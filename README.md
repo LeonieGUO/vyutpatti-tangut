@@ -84,6 +84,17 @@ The held-out benchmark file [`data/tangut_bench.jsonl`](data/tangut_bench.jsonl)
 
 ---
 
+### `Vyutpatti-Tangut-4B v3.0` Pipeline — RAG-Grounded, Anti-Hallucination & Buddhist-Enhanced Architecture
+
+To directly address parametric hallucination (such as arbitrary catalog-ID fabrication and unprompted Sanskrit/Tibetan reconstruction) and expand Buddhist running-text fidelity, the `v3.0` pipeline introduces five architectural and data-hygiene upgrades:
+1. **Deterministic Lexicon & Morphology Grounding + Post-Verification ([`src/tangut_llm/tangut_rag.py`](src/tangut_llm/tangut_rag.py), [`src/tangut_llm/infer_grounded.py`](src/tangut_llm/infer_grounded.py))**: Injects a compact `[詞典與佛學參考卡片]` from Open-Safe `Tangut-dictionary` (Buddhist Lexicon v2.3, Verbinator v3.2, `words.json`, `GX2024.11`) before generation and deterministically verifies/repairs `\glb` readings after generation.
+2. **3.35× Buddhist Running-Text CPT & 3.54× Buddhist Running-Text SFT ([`src/tangut_llm/build_v3_corpus.py`](src/tangut_llm/build_v3_corpus.py))**: Cleans all `UD_Tangut-MiCA` (*Lotus Sutra* + *Avataṃsaka Sutra*) glosses into 100% Chinese V4 Leipzig format (eliminating raw English dictionary dumps), incorporates 461 Open-Safe parallel Buddhist sūtra examples from Buddhist Lexicon v2.3 plus philological-edition *Ezang 15*, *Juyongguan*, *Huguosanbaoji*, and *Dragon King Sutra (T599)* (`49.3%` Buddhist Tangut chars in CPT; `21.6%` running Buddhist SFT; `0` benchmark leaks, `0` archaic/boilerplate/legacy-V3/fake-ID violations).
+3. **Anti-Hallucination Calibration**: Strips arbitrary Unicode/Li Fanwen/Four-Corner catalog indices from phonology SFT targets, balances minority verb classes (`vt`/`vdt`/Stem A↔B), and adds `308` calibrated abstention training examples (`163` RLVR prompts + `40` held-out adversarial probes).
+4. **7-Verifier RLVR & Stratified Benchmarks ([`src/tangut_llm/rewards.py`](src/tangut_llm/rewards.py), [`src/tangut_llm/evaluate_tangut_bench.py`](src/tangut_llm/evaluate_tangut_bench.py))**: Adds `buddhist_translation` and `anti_hallucination` verifiers, upgrades `Tangut-Bench` to stratified per-task sample logging + RAG-grounded evaluation, and adds an 80-item held-out multi-genre Buddhist running-text suite (`data/v3_0_grounded/v3_buddhist_eval.jsonl`) and 40-item hallucination probe suite (`data/v3_0_grounded/v3_hallucination_probe.jsonl`).
+5. **Resumable NVIDIA A100/H100 Pipeline ([`src/tangut_llm/run_colab_v3_grounded.py`](src/tangut_llm/run_colab_v3_grounded.py), [`notebooks/Vyutpatti_Tangut_4B_v3_0_Grounded_A100.ipynb`](notebooks/Vyutpatti_Tangut_4B_v3_0_Grounded_A100.ipynb))**: Ready for end-to-end CPT refresh → dual-mode RAG/zero-shot SFT → 7-verifier GRPO → head-to-head `v2.0` vs `v3.0` evaluation.
+
+---
+
 ### `Vyutpatti-Tangut-4B v2.0` — Unified V4 Leipzig, Verbinator, Buddhist Lexicon & 6-Verifier GRPO
 
 To eliminate mild drift accumulated across sequential `v1.1–v1.4` LoRA updates (`phonology_wenhai` `84.67% → 72.00%`) and unify our late-2026 linguistic advances in one clean checkpoint, **`v2.0`** retrains cleanly from pre-drift `vyutpatti-tangut-4b-sft` via **Stage 1 Unified Multi-Task SFT** (`19,356` strictly Open-Safe examples across 12 tasks; `sft_train_loss = 0.3066`, `sft_eval_loss = 0.3076`, zero leakage against all 675 `Tangut-Bench` items, `0%` boilerplate, `0%` archaic prose, `0%` legacy V3 tags) followed by **Stage 2 6-Verifier V4 GRPO/RLVR** (`240` balanced prompts × 4 rollouts across `v4_leipzig_gloss`, `phonology_wenhai`, `ud_parse`, `cloze_restore`, `verb_morphology`, and `buddhist_lexicon`; `grpo_loss = -0.008`):
@@ -287,6 +298,17 @@ python3 -m mlx_lm convert \
 - **相較未經訓練的原版模型有顯著提升**：原版 `Qwen/Qwen3-4B` 在音韻、萊比錫標註與 UD 句法三項任務上得分均為 `0.00%`；經四階段流程訓練後，SFT 模型五項任務宏平均達 `43.90%`，且因西夏字改為單一 Token 編碼，評測總耗時減少近一半。
 - **SFT 與 RLVR 的差異**：`vyutpatti-tangut-4b-sft` 在宏平均（`43.90%`）與音韻任務（`84.67%`）上表現最佳；加入 GRPO 後，翻譯（`+0.30`）與 UD 句法（`+0.34`）略有提升，但音韻準確率略降（`-2.34`）。
 - **現有瓶頸**：殘卷缺字 `□` 補全得分仍僅 `12.33%`，反映在缺乏外部異文參照的情況下，僅依賴局部上下文推測缺字仍有較高難度。
+
+---
+
+### `Vyutpatti-Tangut-4B v3.0` 管線：檢索增強（RAG）、反幻覺校準與佛典連貫語料強化
+
+針對小參數模型純靠參數硬記詞典所致的幻覺（如編碼塌縮、杜撰未提供的藏梵平行文）與佛典連貫句不足問題，`v3.0` 管線完成五項架構與語料升級：
+1. **確定性詞典／佛學檢索增強與後校核（[`src/tangut_llm/tangut_rag.py`](src/tangut_llm/tangut_rag.py)、[`src/tangut_llm/infer_grounded.py`](src/tangut_llm/infer_grounded.py)）**：推理前基於開源 `Tangut-dictionary`（佛學詞庫 v2.3、動詞詞典 v3.2、複詞表與 `GX2024.11`）自動注入 `[詞典與佛學參考卡片]`，輸出後確定性校核修復 `\glb` 擬音。
+2. **佛典連貫語料大幅擴充（[`src/tangut_llm/build_v3_corpus.py`](src/tangut_llm/build_v3_corpus.py)）**：將 `UD_Tangut-MiCA`（《妙法蓮華經》《華嚴經》）全面清洗為純淨中文 V4 萊比錫標註，納入佛學詞庫 v2.3 跨 15+ 佛典 461 句平行實例、語文學本《俄藏15·大般若》《居庸關》《護國三寶偈》《海龍王經》；CPT 佛典連貫字數提升 **3.35×**（佔比 `49.3%`），SFT 佛典連貫佔比提升 **3.54×**（`21.6%`），零洩漏、零文言腔、零舊版 V3 標籤。
+3. **反幻覺校準與誠實拒答**：從音韻訓練目標中剝離無語義規律的 Unicode／李範文號／四角號碼默寫雜訊，平衡動詞少數類（`vt`/`vdt`/A-B 詞幹交替），新增 `308` 筆反幻覺拒答訓練樣本、`163` 筆 RLVR 提示與 `40` 題對抗式幻覺探針。
+4. **七驗證器 RLVR 與分層評測（[`src/tangut_llm/rewards.py`](src/tangut_llm/rewards.py)、[`src/tangut_llm/evaluate_tangut_bench.py`](src/tangut_llm/evaluate_tangut_bench.py)）**：新增 `buddhist_translation` 與 `anti_hallucination` 獎勵函數，升級 `Tangut-Bench` 為全任務分層抽樣日誌與 RAG 模式評測，並新增 80 句跨文體佛典評測集（`v3_buddhist_eval.jsonl`）與 40 題幻覺探針集（`v3_hallucination_probe.jsonl`）。
+5. **可斷點續訓之 NVIDIA A100/H100 管線（[`src/tangut_llm/run_colab_v3_grounded.py`](src/tangut_llm/run_colab_v3_grounded.py)、[`notebooks/Vyutpatti_Tangut_4B_v3_0_Grounded_A100.ipynb`](notebooks/Vyutpatti_Tangut_4B_v3_0_Grounded_A100.ipynb)）**：完整銜接 CPT Refresh → 雙模式 RAG/零樣本 SFT → 七驗證器 GRPO → `v2.0` vs `v3.0` 對照評測。
 
 ---
 
