@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 .venv*/
 checkpoints/
+checkpoints_mlx/
 exports/
 *.safetensors
 *.bin
@@ -17,6 +18,10 @@ data/v3_0_grounded/v3_cpt.jsonl
 data/v3_0_grounded/v3_sft_train.jsonl
 data/v3_0_grounded/v3_sft_valid.jsonl
 data/v3_0_grounded/v3_rlvr_prompts.jsonl
+data/v3_1_upgraded/v3_1_cpt.jsonl
+data/v3_1_upgraded/v3_1_sft_train.jsonl
+data/v3_1_upgraded/v3_1_sft_valid.jsonl
+data/v3_1_upgraded/v3_1_rlvr_prompts.jsonl
 
 # Secrets & credentials (NEVER COMMIT)
 .env

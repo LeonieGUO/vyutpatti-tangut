@@ -58,6 +58,7 @@ class TangutLexiconGrounder:
         words_map: Dict[str, Dict],
         buddhist_map: Dict[str, Dict],
         verbs_by_stem: Dict[str, Dict],
+        fewshot_bank: Optional[List[Dict]] = None,
     ) -> None:
         self.gx_lookup = gx_lookup
         self.chars_map = chars_map
@@ -66,6 +67,51 @@ class TangutLexiconGrounder:
         self.verbs_by_stem = verbs_by_stem
         self.max_buddhist_len = max((len(k) for k in buddhist_map), default=0)
         self.max_word_len = max((len(k) for k in words_map), default=0)
+        self.fewshot_bank: List[Dict] = []
+        if fewshot_bank:
+            self.load_fewshot_bank(fewshot_bank)
+
+    def load_fewshot_bank(self, rows: List[Dict]) -> None:
+        """Index verified Buddhist parallel sentences for fast character+bigram Few-Shot retrieval."""
+        indexed = []
+        for r in rows:
+            seq = only_tangut(r.get("ex") or r.get("tangut") or "")
+            zh = (r.get("zh") or r.get("ft") or "").strip()
+            if len(seq) < 5 or not zh:
+                continue
+            unigrams = set(seq)
+            bigrams = {seq[i : i + 2] for i in range(len(seq) - 1)}
+            indexed.append({
+                "ex": seq,
+                "zh": zh,
+                "genre": (r.get("genre") or "").strip(),
+                "unigrams": unigrams,
+                "bigrams": bigrams,
+            })
+        self.fewshot_bank = indexed
+
+    def retrieve_similar_examples(self, tangut_seq: str, top_k: int = 2, min_score: float = 0.14) -> List[Dict]:
+        """Return top-k nearest verified Buddhist parallel examples, strictly excluding exact/substring matches."""
+        if not self.fewshot_bank or len(tangut_seq) < 4:
+            return []
+        q_uni = set(tangut_seq)
+        q_bi = {tangut_seq[i : i + 2] for i in range(len(tangut_seq) - 1)}
+        scored = []
+        for item in self.fewshot_bank:
+            ex = item["ex"]
+            if ex == tangut_seq or ex in tangut_seq or tangut_seq in ex:
+                continue
+            uni_inter = len(q_uni & item["unigrams"])
+            if uni_inter < 2:
+                continue
+            uni_jacc = uni_inter / max(1, len(q_uni | item["unigrams"]))
+            bi_inter = len(q_bi & item["bigrams"])
+            bi_jacc = bi_inter / max(1, len(q_bi | item["bigrams"])) if q_bi and item["bigrams"] else 0.0
+            sc = 0.45 * uni_jacc + 0.55 * bi_jacc
+            if sc >= min_score:
+                scored.append((sc, item))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        return [it for _, it in scored[:top_k]]
 
     @classmethod
     def from_dirs(
@@ -73,6 +119,7 @@ class TangutLexiconGrounder:
         dict_root: Optional[Path] = None,
         gx_lookup_path: Optional[Path] = None,
         webdata_root: Optional[Path] = None,
+        fewshot_bank_path: Optional[Path] = None,
     ) -> "TangutLexiconGrounder":
         """Load from either `Tangut-dictionary` repo or `philologia-reader/docs/webdata`."""
         gx_lookup: Dict[str, str] = {}
@@ -178,12 +225,15 @@ class TangutLexiconGrounder:
             for e in entries:
                 a = only_tangut(e.get("a") or "")
                 b = only_tangut(e.get("b") or "")
+                zh_clean = e.get("zh") or ""
+                if a == "𗸅" and "景春" in zh_clean:
+                    zh_clean = "重複；重複地"
                 info = {
                     "a": a,
                     "b": b,
                     "gxA": e.get("gxA") or "",
                     "gxB": e.get("gxB") or "",
-                    "zh": e.get("zh") or "",
+                    "zh": zh_clean,
                     "tr": e.get("tr") or "",
                     "vol": e.get("vol") or "",
                     "frame": e.get("frame") or "",
@@ -194,12 +244,17 @@ class TangutLexiconGrounder:
                 if b and b not in verbs_by_stem:
                     verbs_by_stem[b] = {**info, "matched_stem": "B"}
 
+        fewshot_bank = None
+        if fewshot_bank_path and fewshot_bank_path.exists():
+            fewshot_bank = json.loads(fewshot_bank_path.read_text(encoding="utf-8"))
+
         return cls(
             gx_lookup=gx_lookup,
             chars_map=chars_map,
             words_map=words_map,
             buddhist_map=buddhist_map,
             verbs_by_stem=verbs_by_stem,
+            fewshot_bank=fewshot_bank,
         )
 
     def gx_for_token(self, token: str) -> str:
@@ -272,6 +327,8 @@ class TangutLexiconGrounder:
         max_verbs: int = 6,
         max_chars: int = 44,
         exclude_exact_term: Optional[str] = None,
+        include_fewshot: int = 0,
+        max_card_chars: int = 1400,
     ) -> str:
         """Build a compact deterministic reference card for grounding the LLM."""
         seq = only_tangut(tangut_text)
@@ -302,14 +359,21 @@ class TangutLexiconGrounder:
         if bud_items:
             lines.append("• 佛學專名：" + "｜".join(bud_items))
 
-        # 2. Matched general compounds
+        # 2. Few-shot nearest verified Buddhist parallel examples (high priority, never dropped!)
+        if include_fewshot > 0 and self.fewshot_bank:
+            sims = self.retrieve_similar_examples(seq, top_k=include_fewshot)
+            if sims:
+                fs_parts = [f"「{s['ex'][:34]}」→「{s['zh'][:46]}」" for s in sims]
+                lines.append("• 相似佛典例句：" + "｜".join(fs_parts))
+
+        # 3. Matched general compounds
         seen_w = set()
         word_items = []
         for _, _, term, info in word_hits:
             if term == exclude_exact_term or term in seen_w or term in seen_b:
                 continue
             seen_w.add(term)
-            zh = _compact_gloss(info.get("zh", ""), 20)
+            zh = _compact_gloss(info.get("zh", ""), 18)
             if zh:
                 word_items.append(f"{term}={zh}")
             if len(word_items) >= max_words:
@@ -317,7 +381,7 @@ class TangutLexiconGrounder:
         if word_items:
             lines.append("• 複詞對照：" + "｜".join(word_items))
 
-        # 3. Matched verbs (prioritize Stem A/B alternating or transitive/valency-rich verbs)
+        # 4. Matched verbs (prioritize Stem A/B alternating or transitive/valency-rich verbs)
         seen_v = set()
         verb_items = []
         for ch in seq:
@@ -335,34 +399,37 @@ class TangutLexiconGrounder:
                 meta_bits.append(v["vol"])
             if v.get("frame"):
                 meta_bits.append(v["frame"])
-            zh = _compact_gloss(v.get("zh", ""), 14)
+            zh = _compact_gloss(v.get("zh", ""), 12)
             verb_items.append(f"{ch}({zh}; {','.join(meta_bits)})")
             if len(verb_items) >= max_verbs:
                 break
         if verb_items:
             lines.append("• 動詞語法：" + "｜".join(verb_items))
 
-        # 4. Per-character GX2024.11 & concise gloss table
+        # 5. Per-character GX2024.11 & concise gloss table (gracefully budgeted to fit cleanly)
+        used_len = sum(len(l) + 1 for l in lines)
+        budget = max(120, max_card_chars - used_len)
         seen_c = set()
         char_items = []
+        cur_c_len = len("• 單字擬音：")
         for ch in seq:
             if ch == REPEAT_MARK or ch in seen_c:
                 continue
             seen_c.add(ch)
             gx = self.gx_lookup.get(ch, "?")
             cinfo = self.chars_map.get(ch, {})
-            czh = _compact_gloss(cinfo.get("zh", ""), 12)
-            char_items.append(f"{ch}:{gx}({czh})" if czh else f"{ch}:{gx}")
+            czh = _compact_gloss(cinfo.get("zh", ""), 10)
+            item = f"{ch}:{gx}({czh})" if czh else f"{ch}:{gx}"
+            if cur_c_len + len(item) + 1 > budget and len(char_items) >= 4:
+                break
+            char_items.append(item)
+            cur_c_len += len(item) + 1
             if len(char_items) >= max_chars:
                 break
         if char_items:
             lines.append("• 單字擬音：" + " ".join(char_items))
 
-        # Keep card compact so long passages never trigger prompt truncation before [/詞典與佛學參考卡片]
-        body = "\n".join(lines)
-        if len(body) > 950:
-            body = body[:950].rsplit(" ", 1)[0]
-        return body + "\n[/詞典與佛學參考卡片]"
+        return "\n".join(lines) + "\n[/詞典與佛學參考卡片]"
 
     def repair_glb_line(self, gla_tokens: List[str], glb_tokens: List[str]) -> Tuple[List[str], int]:
         """Deterministically repair `\\glb` readings from GX2024.11 while preserving V4 boundaries (`-`, `=`, `~`, `.`)."""
