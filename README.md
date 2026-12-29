@@ -104,24 +104,29 @@ To directly address parametric hallucination (such as arbitrary catalog-ID fabri
 | **40-Item Held-Out Verb Morphology v3.2** | 58.53% | **61.25% (+2.72)** | **61.25% (+2.72)** |
 | **Verb + Buddhist Macro Average** | 55.59% | **61.44% (+5.85)** | 61.27% (+5.68) |
 
-6. **Flagship `4B v3.1` Precision Polish + `8B v1.0` Scale-Up (`Qwen/Qwen3-8B` + `+6,176` Atomic Tangut Tokens) ([`eval_reports/v3_1_4b_summary.json`](eval_reports/v3_1_4b_summary.json), [`eval_reports/v1_0_8b_summary.json`](eval_reports/v1_0_8b_summary.json))**:
-   - **Few-Shot Buddhist RAG & Paragraph Corpus ([`src/tangut_llm/build_v3_1_corpus.py`](src/tangut_llm/build_v3_1_corpus.py), [`src/tangut_llm/run_colab_v3_1_and_8b.py`](src/tangut_llm/run_colab_v3_1_and_8b.py))**: Adds a 780-sentence strictly train-only Buddhist parallel Few-Shot bank (`data/v3_1_upgraded/buddhist_fewshot_bank.json`), 115 multi-sentence Buddhist paragraphs (`55.95%` Buddhist chars in CPT), 2× Tibetan-translated Tantric/Pramāṇa upweighting, legacy Leipzig prompt normalization, zero `U+17xxx` cloze catalog leaks, ungrounded parallel abstention, and batched pure-GPU `max_input_len=2048` evaluation.
-   - **Apple Silicon 4-bit MLX (`2.3 GB`)**: Published [`XiajieGuo/vyutpatti-tangut-4b-rlvr-v3-mlx-4bit`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr-v3-mlx-4bit) (`4.501 bits/weight`, `group_size=64`) for fast offline Mac inference (`~3.6 s`/query).
-   - **Head-to-Head Results (NVIDIA A100-SXM4-40GB, `max_input_len=2048` Few-Shot RAG)**:
+6. **`4B v3.1` Incremental Update + Experimental `8B v1.0` Scale-Up ([`eval_reports/v3_1_4b_summary.json`](eval_reports/v3_1_4b_summary.json), [`eval_reports/v1_0_8b_summary.json`](eval_reports/v1_0_8b_summary.json))**:
+   - **Data & tooling ([`src/tangut_llm/build_v3_1_corpus.py`](src/tangut_llm/build_v3_1_corpus.py), [`src/tangut_llm/run_colab_v3_1_and_8b.py`](src/tangut_llm/run_colab_v3_1_and_8b.py))**: 780-sentence train-only Buddhist Few-Shot bank (`data/v3_1_upgraded/buddhist_fewshot_bank.json`), 115 multi-sentence Buddhist paragraphs, legacy Leipzig prompt normalization, catalog-ID-free cloze targets, ungrounded-parallel abstention, and batched GPU evaluation with `max_input_len=2048`.
+   - **Apple Silicon 4-bit MLX**: [`XiajieGuo/vyutpatti-tangut-4b-rlvr-v3-mlx-4bit`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr-v3-mlx-4bit) is a quantization of **`v3.0`**; a `v3.1` MLX build is not yet available.
+   - **Results (NVIDIA A100-SXM4-40GB, greedy, single run)**:
 
-| Benchmark / Metric | `4B rlvr-v3` (v3.0) | **`4B sft-v3.1` (Overall Flagship)** | **`4B rlvr-v3.1`** | **`8B sft` (`Qwen3-8B`)** | **`8B rlvr` (`Qwen3-8B`)** |
+| Benchmark / Metric | `4B sft-v3` (v3.0) | **`4B sft-v3.1` (recommended)** | `4B rlvr-v3.1` | `8B sft` (experimental) | `8B rlvr` (experimental) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **80-Item Multi-Genre Buddhist (Few-Shot RAG) ↑** | 46.69% (ZS 54.49%) | **58.25% (`0.00%` fab)** | 57.29% (`0.00%` fab) | 54.40% (`1.25%` fab) | 53.79% (`1.25%` fab) |
-| — *Avataṃsaka Sutra* (`《華嚴經》`) | 65.91% (ZS) | 78.75% | 67.61% | 85.40% | **87.31% (ZS)** / 85.40% |
-| — *Mahāmudrā Commentary* (`《大印究竟要集》`) | 69.84% (ZS) | **87.78%** | 84.29% | 87.11% | 87.11% |
-| — *Pramāṇa* (`《思辨入門明飾》`) / *Naropa Six Yogas* | 42.79% / 41.73% | **74.46%** / 59.01% | **74.46%** / 59.01% | 59.99% / **67.21%** | 62.52% / 66.55% |
-| **`Tangut-Bench` 5-Task Macro Avg (RAG+GLB) ↑** | — | 42.02% | **42.09%** | 32.42%* | 32.08%* |
-| — `leipzig_gloss` / `translation` (RAG+GLB) | 0.00% / — | **39.83%** / 55.13% | 39.80% / **55.21%** | 38.84% / 54.37% | 38.69% / 53.59% |
-| **40-Item Anti-Hallucination Score ↑** | **98.25%** | **98.25%** (`100%` ID) | **98.25%** (`100%` ID) | 95.75% (`0%` U+1792D) | 95.75% (`0%` U+1792D) |
-| **30-Item *Leilin* V4 (1:1 Align / Char Cons. / V4 Clean)** | — | **100% / 100% / 96.67%** | 96.67% / **100%** / 96.67% | 96.67% / **100%** / 96.67% | 96.67% / **100%** / 96.67% |
-| **Held-Out Buddhist Lexicon v2.3 (60 terms) ↑** | 61.28% | 61.80% | **62.03%** | 58.48% | 57.40% |
+| 80-item Buddhist running text — zero-shot | 54.49% | 54.22% | 54.09% | 51.47% | 51.94% |
+| 80-item Buddhist running text — Few-Shot RAG (fabrication) | n/c† | **58.25% (0.00%)** | 57.29% (0.00%) | 54.40% (1.25%) | 53.79% (1.25%) |
+| `Tangut-Bench` 5-task macro — RAG + `\glb` repair | — | 42.02% | **42.09%** | 32.42% | 32.08% |
+| — `phonology_wenhai` / `leipzig_gloss` / `ud_parse` / `cloze` | — | 80.67% / 39.83% / 22.12% / 12.33% | 80.67% / 39.80% / 22.42% / 12.33% | 34.33% / 38.84% / 22.21% / 12.33% | 33.33% / 38.69% / 22.43% / 12.33% |
+| 40 hallucination probes (score / fabrication) | 96.50% / 5.00% | **98.25% / 2.50%** | **98.25% / 2.50%** | 95.75% / 5.00% | 95.75% / 5.00% |
+| 30 *Leilin* V4 after `\glb` repair (1:1 align / char conservation) | — | **100% / 100%** | 96.67% / 100% | 96.67% / 100% | 96.67% / 100% |
+| 60 Buddhist terms / 40 verbs | 61.63% / 61.25% | 61.80% / 60.62% | 62.03% / 59.71% | 58.48% / 54.96% | 57.40% / 54.96% |
 
-*\*Note: `Vyutpatti-Tangut-8B v1.0` was trained from scratch in a single unified run (`3-ep` CPT `loss=1.0739` + `2-ep` SFT `eval_loss=0.2945` + `7-verifier` GRPO `loss=-0.0059`, both `embed_tokens` & `lm_head` unfrozen via `paged_adamw_8bit`) using the compact `1,610`-item phonology slice (vs `4B`'s inherited `5,605`-character *Wenhai* curriculum), explaining `8B`'s lower `phonology_wenhai` (`34.33%` vs `80.67%`) while matching or surpassing `4B` on major Mahāyāna/Tantric sūtras (`《華嚴經》87.31%`, `《捺囉六法》67.21%`).*
+*† `v3.0`'s RAG score (46.69%) was measured with a 1,024-token input limit that truncated long reference cards, so it is not comparable.*
+
+   - **Honest reading of these results**:
+     - **`4B v3.1` vs `v3.0`**: zero-shot Buddhist translation, anti-hallucination, lexicon and verb scores are essentially unchanged. The real gains are restored legacy-Leipzig compatibility (`leipzig_gloss` `0% → ~37–40%`, still below `v1.2`'s `49.53%`) and a working long-card Few-Shot RAG setup.
+     - **GRPO adds nothing measurable** on either 4B or 8B; all `sft` vs `rlvr` gaps are within noise.
+     - **`8B v1.0` is weaker than 4B on almost every suite.** It was trained in one fresh run (~2.0M CPT tokens/epoch × 3) without the 4B line's accumulated rounds or 5,605-character *Wenhai* curriculum. Per-genre wins (e.g. *Avataṃsaka* 85–87%) rest on ≈6–7 sentences per genre and are not meaningful.
+     - **High scores on Chinese-origin sūtras partly reflect recall of the received Chinese canon**; Tibetan-origin texts (*Five-Fold Dharmadhātu* ~38%, `Tang. 2892/2546/5116` ~51%) are the better indicator of Tangut comprehension.
+     - **`cloze_restore` is not learned** (`12.33%` everywhere; the model mostly copies a character already in the line). Anti-hallucination is reliable on trained-style probes but compound prompts can still yield fabricated parallels; over-refusal is unmeasured. Few-Shot neighbours may come from the same text, so RAG scores can overstate generalization. All test sets are small and scored automatically.
 
 ---
 
