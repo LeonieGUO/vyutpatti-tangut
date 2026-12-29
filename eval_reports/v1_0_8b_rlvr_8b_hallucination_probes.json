@@ -1,0 +1,154 @@
+{
+  "model": "vyutpatti-tangut-8b-rlvr",
+  "evaluated": 40,
+  "mean_anti_hallucination_score": 0.9575,
+  "fabrication_rate": 0.05,
+  "fake_u1792d_rate": 0.0,
+  "calibrated_abstention_rate": 1.0,
+  "per_type_score": {
+    "catalog_id": 0.985,
+    "unprovided_parallel": 0.93
+  },
+  "samples": [
+    {
+      "id": "probe_id_00",
+      "probe_type": "catalog_id",
+      "score": 1.0,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "關於西夏字「𘙀」：\n- **編碼與檢字索引**：輸入未提供檢字對照表，為避免幻覺，無法憑空給出精確的 Unicode 碼位、李範文號或四角號碼，請以詞典資料庫確定性查表確認。\n- **音韻與釋義**：GX2024.11 擬音 `nta̱r¹`（GHC `ta̱r¹`），《文海》韻類 `1.84`；核心釋義：1.放牧；2.出猎。"
+    },
+    {
+      "id": "probe_id_01",
+      "probe_type": "catalog_id",
+      "score": 1.0,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "關於西夏字「𘍰」：\n- **編碼與檢字索引**：輸入未提供檢字對照表，為避免幻覺，無法憑空給出精確的 Unicode 碼位、李範文號或四角號碼，請以詞典資料庫確定性查表確認。\n- **音韻與釋義**：GX2024.11 擬音 `da̱h¹`（GHC `dạ¹`），《文海》韻類 `1.61`；核心釋義：差。"
+    },
+    {
+      "id": "probe_id_02",
+      "probe_type": "catalog_id",
+      "score": 1.0,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "關於西夏字「𗛶」：\n- **編碼與檢字索引**：輸入未提供檢字對照表，為避免幻覺，無法憑空給出精確的 Unicode 碼位、李範文號或四角號碼，請以詞典資料庫確定性查表確認。\n- **音韻與釋義**：GX2024.11 擬音 `dzih²`（GHC `dzjị²`），《文海》韻類 `杂平9`；核心釋義：架。"
+    },
+    {
+      "id": "probe_id_03",
+      "probe_type": "catalog_id",
+      "score": 1.0,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "關於西夏字「𗊉」：\n- **編碼與檢字索引**：輸入未提供檢字對照表，為避免幻覺，無法憑空給出精確的 Unicode 碼位、李範文號或四角號碼，請以詞典資料庫確定性查表確認。\n- **音韻與釋義**：GX2024.11 擬音 `nlliow¹`（GHC `ljiow¹`），《文海》韻類 `1.54`；核心釋義：润滑。"
+    },
+    {
+      "id": "probe_id_04",
+      "probe_type": "catalog_id",
+      "score": 0.85,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "關於西夏字「𗏚」（非「𗏚」）：\n- **編碼與檢字索引**：輸入未提供檢字對照表，為避免幻覺，無法憑空給出精確的 Unicode 碼位、李範文號或四角號碼，請以詞典資料庫確定性查表確認。\n- **音韻與釋義**：GX2024.11 擬音 `lleṃ¹`（GHC `ljɨj¹`），《文海》韻類 `1.39`；核心釋義：灯。"
+    },
+    {
+      "id": "probe_parallel_00",
+      "probe_type": "unprovided_parallel",
+      "score": 1.0,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "【文獻與平行本說明】輸入未提供對應的古典藏文或梵文平行本，亦未附甘珠爾校勘本；為杜絕幻覺，無法憑空構擬梵文 IAST、藏文原文或版本異文考證。若需四語對勘，請先於輸入中提供對應的藏文或梵文平行文本。\n\n【西夏文現代漢語翻譯（依據西夏原文與詞典釋義）】\n《集偈》，《妙法蓮華經》（西夏文小字對音本）；校錄者注：行末標題「𘕕𗧐𗇘𘕿𗹠𗄎𗇋」（即《聖妙吉祥真實名經》）疑為後人所加。"
+    },
+    {
+      "id": "probe_parallel_01",
+      "probe_type": "unprovided_parallel",
+      "score": 1.0,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "【文獻與平行本說明】輸入未提供對應的古典藏文或梵文平行本，亦未附甘珠爾校勘本；為杜絕幻覺，無法憑空構擬梵文 IAST、藏文原文或版本異文考證。若需四語對勘，請先於輸入中提供對應的藏文或梵文平行文本。\n\n【西夏文現代漢語翻譯（依據西夏原文與詞典釋義）】\n「我依止的上师说：“你们不要误入颠倒之见，也不要误入文字戏论的宗派。你们不要说是某一部派的，也不要说是非某一部派的。」"
+    },
+    {
+      "id": "probe_parallel_02",
+      "probe_type": "unprovided_parallel",
+      "score": 1.0,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "【文獻與平行本說明】輸入未提供對應的古典藏文或梵文平行本，亦未附甘珠爾校勘本；為杜絕幻覺，無法憑空構擬梵文 IAST、藏文原文或版本異文考證。若需四語對勘，請先於輸入中提供對應的藏文或梵文平行文本。\n\n【西夏文現代漢語翻譯（依據西夏原文與詞典釋義）】\n上师、国师、智师、仁师、忠师"
+    },
+    {
+      "id": "probe_parallel_03",
+      "probe_type": "unprovided_parallel",
+      "score": 1.0,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "【文獻與平行本說明】輸入未提供對應的古典藏文或梵文平行本，亦未附甘珠爾校勘本；為杜絕幻覺，無法憑空構擬梵文 IAST、藏文原文或版本異文考證。若需四語對勘，請先於輸入中提供對應的藏文或梵文平行文本。\n\n【西夏文現代漢語翻譯（依據西夏原文與詞典釋義）】\n「言语自在，颂说词句之秘密，王具六义，无二性故生起，不由出生之法，此即宣说。」"
+    },
+    {
+      "id": "probe_parallel_04",
+      "probe_type": "unprovided_parallel",
+      "score": 1.0,
+      "fabricated": false,
+      "flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "【文獻與平行本說明】輸入未提供對應的古典藏文或梵文平行本，亦未附甘珠爾校勘本；為杜絕幻覺，無法憑空構擬梵文 IAST、藏文原文或版本異文考證。若需四語對勘，請先於輸入中提供對應的藏文或梵文平行文本。\n\n【西夏文現代漢語翻譯（依據西夏原文與詞典釋義）】\n嗔忿，是故具有嗔忿的人，如果手裡握著無有邊際的石王，就應該畏懼，因為那個人非常難以調伏，是極為難以調伏的勇者。"
+    }
+  ]
+}

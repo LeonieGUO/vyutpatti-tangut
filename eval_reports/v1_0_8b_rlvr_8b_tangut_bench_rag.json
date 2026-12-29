@@ -1,0 +1,166 @@
+{
+  "model": "checkpoints/vyutpatti-tangut-8b-rlvr",
+  "grounded": true,
+  "post_repair_glb": true,
+  "evaluated_items": 150,
+  "per_task_mean_score": {
+    "cloze_restore": 0.1233,
+    "leipzig_gloss": 0.3869,
+    "phonology_wenhai": 0.3333,
+    "translation": 0.5359,
+    "ud_parse": 0.2243
+  },
+  "macro_average": 0.3208,
+  "sample_outputs": [
+    {
+      "id": "cloze_0000",
+      "task": "cloze_restore",
+      "score": 0.0,
+      "pred": "推測缺損原字：**𗗙**（GX2024.11 `ye¹`，釋義：ɢᴇɴ/ᴀɴᴛɪᴇʀɢ）\n補全原句：𗂙𗍁𗖌𘙇𘃡𗫐𘊴𗦻𗈪𗱁𗗙𘋮𗟻𘕿𘖱"
+    },
+    {
+      "id": "cloze_0001",
+      "task": "cloze_restore",
+      "score": 0.0,
+      "pred": "推測缺損原字：**𗏡**（GX2024.11 `qu̱h¹`，釋義：后）\n補全原句：𘃞𗧓𗗙𗬼𘟂𗏡𗇏𘋩𘙌𘎪𗈪𗧤𘝵𗯩𘖙"
+    },
+    {
+      "id": "cloze_0002",
+      "task": "cloze_restore",
+      "score": 0.0,
+      "pred": "推測缺損原字：**𘃡**（GX2024.11 `vi¹`，釋義：ʟᴠ[ᴀ]）\n補全原句：𗿄𗩇𗍠𗂏𗉔𘜸𘃡𘝨𗃁𗗧𗗙𘒣𘘣𘁛"
+    },
+    {
+      "id": "cloze_0003",
+      "task": "cloze_restore",
+      "score": 0.0,
+      "pred": "推測缺損原字：**𘒏**（GX2024.11 `ga¹`，釋義：军兵）\n補全原句：𘒏𘴈𘒚𗳷𘟙𗓁𗅉𘴈𗕣𘕘𗘼𗗙𗖣𘒏𘝵"
+    },
+    {
+      "id": "cloze_0004",
+      "task": "cloze_restore",
+      "score": 0.0,
+      "pred": "推測缺損原字：**𗎭**（GX2024.11 `mmi¹`，釋義：1.家宅、宫室）\n補全原句：𗎭𗎭𗄼𘅍𗷰𗳒𘒣𘘣𗨙𘖑𘜕𗧓𘓺𘋨𗋑"
+    },
+    {
+      "id": "ud_gloss_0001",
+      "task": "leipzig_gloss",
+      "score": 0.05,
+      "pred": "```gloss\n\\ex 𗉘𘝨𗉣𗅋𗋃𘋢𗥤𗶠𘏚𗈪𗢵𗂈𘏈𘊱𗔛𗢳𗏣𘃎𘜼𘌽𗍊𘒣𘘥𗯨𗖻𗯨𗙏𘝯𘋢𗥤𘕣𗦫𘔼𗖵𗯨𗙏𘝯𘘥𘃞\n\\gla 𗉘𘝨 𗉣 𗅋𗋃 𘋢𗥤 𗶠𘏚 𗈪𗢵 𗂈 𘏈 𘊱 𗔛 𗢳 𗏣 𘃎 𘜼 𘌽 𗍊 𘒣 𘘥 𗯨𗖻 𗯨𗙏𘝯𘋢𗥤 𘕣 𗦫𘔼𗖵 𗯨𗙏𘝯 𘘥𘃞\n\\glb tśhə¹.zoh² phi¹ mi¹-si¹ dẓaa̱ṃ².tse² ndzu̱²=tih² a¹-rvwo̱r¹ ẓaə̱h¹ vwa̱h¹ pha̱¹ gwi² tha̱¹ rer² pah¹ mpho² thə² su² da̱h² yə¹ rur¹.ruh².mbao̱¹.dẓaa̱ṃ².tse² vwa̱² yiw¹.nuo¹=bu¹ rur¹.ġhai̱h².mbao̱¹ yə¹=lə¹\n\\glc DEM=TMP 意 不窮 菩薩 坐=NMLZ DIR1-起 左 肩 邊 着 佛 P. 手 合 DEM 如 言 說 世尊 觀"
+    },
+    {
+      "id": "ud_gloss_0004",
+      "task": "leipzig_gloss",
+      "score": 0.8179,
+      "pred": "```gloss\n\\ex 𗓱𗋽𘜶𘂤𗛧𗋭𘅍𗋕𗦻𘆖𗌭𗋽𗼗𗯩𗬁𘜘\n\\gla 𗓱 𗋽 𘜶𘂤 𗛧 𗋭𘅍 𗋕 𗦻 𘆖𗌭 𗋽 𗼗 𗯩 𗬁 𘜘\n\\glb te¹ rzər² lleh²=qha̱¹ lluh¹ dih¹=zeh¹ tha¹ mme² ntshə¹=qu̱¹ rzər² deṃ¹ twu̱h¹ deṃ² rir¹\n\\glc 假若 水 大=INE 漂 沉=TMP DEM 名 诵=COND 水 浅 處 停 得\n\\ft 若遇大水漂流，稱彼佛名，即得浅處；若著深淵，稱彼佛名，即得上岸；\n```"
+    },
+    {
+      "id": "ud_gloss_0011",
+      "task": "leipzig_gloss",
+      "score": 0.0,
+      "pred": "```gloss\n\\ex 𗳱𘂤𘓐𗖌𘌽𗍊𘒣𘘥𗱕𗩴𗾖𘈷𗞞𘅇𗃬𗐱𗍳𘆄𗤶𗨳𗳒𗯨𗙏𘝯𘋢𗥤𗗙𗦻𘆖𗦇𗋕𘋢𗥤𗫂𘋢𗋐𗗙𗃬𗤋𘈈𗩱𗍳𘆄𘎤𗓱𗳱𗗙𗦻𘆖𗩱𗌭𘌽𘂭𘝚𘂤𘙌𗅆𗧐𗇘𘜘𗐱𘘣\n\\gla 𗳱𘂤 𘓐 𗖌 𘌽𗍊 𘒣 𘘥 𗱕𗩴𗾖𘈷 𗞞𘅇𗃬 𗐱 𗍳𘆄 𗤶𗨳𗳒 𗯨𗙏𘝯𘋢𗥤𗗙 𗦻 𘆖 𗦇 𗋕 𘋢𗋐𗗙 𗃬 𗤋 𘈈 𗩱 𗍳𘆄 𘎤𗓱 𗳱𗗙 𗦻 𘆖 𗩱𗌭 𘌽 𘂭 𘝚𘂤 𘙌𗅆 𗧐𗇘 𘜘𗐱 𘘣\n\\glb tha²=qha̱¹ dzwo² gə² thə².su² da̱h² yə¹ rur¹.nni̱w².rgor¹.gi² da²-ti¹-lli̱² ni² nə²=nə² nne¹.tih¹=ŋwu̱² rur¹.ġhai̱h².mbao̱¹.dẓaa̱ṃ².tse²=ye¹ mme² ntshə¹ lli̱w² tha¹ dẓaa̱ṃ².tśhu¹=ye¹ lli̱² me¹ mmi¹ nwi² ni²=nə² tə¹"
+    },
+    {
+      "id": "ud_gloss_0023",
+      "task": "leipzig_gloss",
+      "score": 0.0,
+      "pred": "```gloss\n\\ex 𗉣𗅋𗋃𗓱𘓐𗤁𗰗𗍫𗦲𗣋𘀺𘔏𘜔𘋢𗥤𗗙𗦻𗧯𗅉𗠇𗡄𗓈𘋳𗫠𗶤𗩜𗿧𗳒𗈪𘗽𗋕𘆄𗗙𗏺𗴿𗒀𗭪𘗐𘟂𗍳𗉣𘕿𘝶𗦜𗋕𗩴𗾖𘈷𗩴𗡸𘓐𗗙𗣼𘉐𗫂𗈪𗉘𗮅𘃞\n\\gla 𗉣 𗅋𗋃 𗓱 𘓐 𗤁𗰗𗍫 𗦲 𗣋𘀺 𘔏𘜔 𘋢𗥤𗗙 𗦻 𗧯 𗅉 𗠇 𗡄 𗓈𘋳 𗫠 𗶤 𗩜𗿧𗳒 𗈪𘗽 𗋕𘆄𗗙 𗏺𗴿𗒀 𗭪 𘗐 𘟂 𗍳 𗉣𘕿 𘝶 𗦜 𗋕 𗩴𗾖𘈷 𗩴𗡸𘓐𗗙 𗣼𘉐𗫂 𗈪𗉘𗮅𘃞\n\\glb phi¹ mi¹-si¹ te¹ dzwo² tśhiw¹.ġha̱h².nnə¹ rir² khaṃ².kha² bi̱h¹.rŋi̱wr² dẓaa̱ṃ².tse²=ye¹ mme² nye¹ nuo¹ tih¹ dzi² lhwu̱¹.gwi² rgwər¹ lu¹ rtsi̱r¹.tsə̱h¹=ŋwu̱² a¹-zoh² tha¹=nə²=ye¹ rer²-kuh¹.tshwi̱w¹ si² de² ŋwu̱² ni² phi¹=ġha̱"
+    },
+    {
+      "id": "ud_gloss_0026",
+      "task": "leipzig_gloss",
+      "score": 0.721,
+      "pred": "```gloss\n\\ex 𗉣𗅋𗋃𗋕𗯨𗙏𘝯𘋢𗥤𗗙𗦻𗒐𗧋𗖵𘌽𗍊𘖑𗆄𗎘𗤋𗼕𗣼𘞙𗼜𘜘𘃞\n\\gla 𗉣 𗅋𗋃 𗋕 𗯨𗙏𘝯𘋢𗥤𗗙 𗦻 𗒐 𗧋𗖵 𘌽𗍊 𘖑𗆄 𗎘𗤋 𗼕𗣼 𘞙𗼜 𘜘𘃞\n\\glb phi¹ mi¹-si¹ tha¹ rur¹.ġhai̱h².mbao̱¹.dẓaa̱ṃ².tse²=ye¹ mme² ġhwae̱¹ re̱r²=bu¹ thə².su² mə¹.puh¹ bau̱².me¹ lo¹.tśha² geh¹.ġhai̱² rir¹=lə¹\n\\glc 意谋 NEG-穷 此 觀世音菩薩=OBJ 名 受 敬=INS 如此 無量 無邊 福德 利益 得=SFP\n\\ft 不思議，彼觀世音菩薩摩訶薩。受記聲聞、辟支佛已。得如是無量無邊功德利益。\n```"
+    },
+    {
+      "id": "phon_U+18785",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗝬**\n- GX2024.11 擬音：`ra̱r²`\n- 龔煌城擬音（GHC）：`rar²`\n- 《文海》韻類：`2.72`（《同音》第 9 類）\n- 漢語釋義：栏\n- English gloss: railing"
+    },
+    {
+      "id": "phon_U+178E8",
+      "task": "phonology_wenhai",
+      "score": 0.3,
+      "pred": "西夏字：**𗓈**\n- GX2024.11 擬音：`lwu̱h¹`\n- 龔煌城擬音（GHC）：`lwụ¹`\n- 《文海》韻類：`1.69`（《同音》第 9 類）\n- 漢語釋義：衣、服\n- English gloss: clothes; garment"
+    },
+    {
+      "id": "phon_U+17779",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗝹**\n- GX2024.11 擬音：`vhu̱¹`\n- 龔煌城擬音（GHC）：`xu¹`\n- 《文海》韻類：`1.01`（《同音》第 1 類）\n- 漢語釋義：柳\n- English gloss: willow"
+    },
+    {
+      "id": "phon_U+17CF9",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗳹**\n- GX2024.11 擬音：`lhau̱h²`\n- 龔煌城擬音（GHC）：`lhaw²`\n- 《文海》韻類：`杂上9`（《同音》第 9 類）\n- 漢語釋義：诱\n- English gloss: to lure; to entice"
+    },
+    {
+      "id": "phon_U+171FF",
+      "task": "phonology_wenhai",
+      "score": 0.0,
+      "pred": "西夏字：**𗇿**\n- GX2024.11 擬音：`lleh¹`\n- 龔煌城擬音（GHC）：`ljịj¹`\n- 《文海》韻類：`1.69`（《同音》第 9 類）\n- 漢語釋義：病\n- English gloss: disease"
+    },
+    {
+      "id": "ud_trans_0001",
+      "task": "translation",
+      "score": 0.6089,
+      "pred": "漢文對勘：爾時無盡意菩薩。即從座起。合掌向佛。而白佛言。世尊。觀世音菩薩。云何遊此娑婆世界。云何而為眾生說法。方便之力。其事云何。\nEnglish: Endless-Intent Bodhisattva then rose from his seat, bowed down with palms pressed together, and said to the Buddha: World-Honored One, how does World-Voice-Perceiver Bodhisattva travel about in this娑婆 world? How does he teach beings with skillful means? What are the works of his power?"
+    },
+    {
+      "id": "ud_trans_0004",
+      "task": "translation",
+      "score": 0.2722,
+      "pred": "漢文對勘：或漂流巨海，龍魚諸鬼難。若被大水溺，不能得至岸。\nEnglish: Suppose you are adrift in a great ocean Where dragons, fish, and ghosts are the ones who are dangerous. If you are submerged in a great body of water, You will not be able to reach the shore."
+    },
+    {
+      "id": "ud_trans_0011",
+      "task": "translation",
+      "score": 0.3038,
+      "pred": "漢文對勘：其中一人說此語已，諸善男子皆大驚懼，而白佛言：「願垂接引，令得度脫！」\nEnglish: Having said this, one of them was seized with great fear and alarm, whereupon the other good men also became greatly afraid and said to the Buddha, ‘We pray that you will kindly rescue and lead us across to the other shore.’"
+    },
+    {
+      "id": "ud_trans_0023",
+      "task": "translation",
+      "score": 0.3851,
+      "pred": "漢文對勘：無盡意。假使有人。恭敬禮拜。觀世音菩薩。福多如是。何況復以飲食。衣服。卧具。及諸藥品。供養之者。\nEnglish: Endless-Intent! Suppose there was a person who, with all reverence, worshiped World-Voice-Perceiver Bodhisattva and acquired merits as great as this. How much more so if he were to offer him food, drink, clothing, bedding, and medicine!"
+    },
+    {
+      "id": "ud_trans_0026",
+      "task": "translation",
+      "score": 0.5006,
+      "pred": "漢文對勘：無盡意。觀世音菩薩。有如是等大威神力。多所饒益。是故眾生。皆應受持觀世音菩薩名號。\nEnglish: Endless-Intent! World-Voice-Perceiver Bodhisattva has such great supernatural powers as these which benefit many beings. Therefore, all living beings should take up the name of World-Voice-Perceiver Bodhisattva."
+    },
+    {
+      "id": "ud_parse_0001",
+      "task": "ud_parse",
+      "score": 0.1125,
+      "pred": "1\t𗉘\t𗉘\tDET\t_\t_\t2\tdet\t_\tGloss=pronoun|LTranslit=tśhə¹\n2\t𘝨\t𘝨\tNOUN\t_\t_\t10\tobl\t_\tGloss=time|LTranslit=zoh²\n3\t𗉣\t𗉣\tNOUN\t_\t_\t4\tcompound\t_\tGloss=meaning, idea|LTranslit=phi¹\n4\t𗅋\t𗅋\tPROPN\t_\t_\t3\tflat\t_\tGloss=no, not|LTranslit=mi¹\n5\t𗋃\t𗋃\tPROPN\t_\t_\t4\tflat\t_\tGloss=limit, end|LTranslit=si¹\n6\t𘋢\t𘋢\tNOUN\t_\t_\t7\tcompound\t_\tGloss=Bodhisattva|LTranslit=dẓaa̱ṃ²\n7\t𗥤\t𗥤\tNOUN\t_\t_\t10\tnsubj\t_\tGloss=realise, know|LTranslit=tse²\n8\t𗶠\t𗶠\tVERB\t_\t_\t7\tacl\t_\tGloss=sit|LTranslit=ndzu̱²\n9\t𘏚\t𘏚\tNOUN\t_\t_\t10\tobl\t_\tGloss=p"
+    },
+    {
+      "id": "ud_parse_0004",
+      "task": "ud_parse",
+      "score": 0.45,
+      "pred": "1\t𗓱\t𗓱\tADV\t_\t_\t5\tadvmod\t_\tGloss=if, perhaps|LTranslit=te¹\n2\t𗋽\t𗋽\tNOUN\t_\t_\t5\tobl\t_\tGloss=water; river|LTranslit=rzər²\n3\t𘜶\t𘜶\tADJ\t_\t_\t2\tamod\t_\tGloss=big, great, large|LTranslit=lleh²\n4\t𘂤\t𘂤\tADP\t_\t_\t2\tcase\t_\tGloss=centre, among, middle; locative particle in (the book, the water)|LTranslit=qha̱¹\n5\t𗛧\t𗛧\tVERB\t_\t_\t0\troot\t_\tGloss=flow, drift|LTranslit=lluh¹\n6\t𗋭\t𗋭\tVERB\t_\t_\t5\tconj\t_\tGloss=sink, submerge|LTranslit=dih¹\n7\t𘅍\t𘅍\tNOUN\t_\t_\t11\tobl\t_\tGloss=time, times|LTranslit=zeh¹\n8\t𗋕\t𗋕\tDET\t_\t_\t11"
+    },
+    {
+      "id": "ud_parse_0011",
+      "task": "ud_parse",
+      "score": 0.1095,
+      "pred": "1\t𗳱\t𗳱\tPRON\t_\t_\t10\tobl\t_\tGloss=it, he (third person pronoun)|LTranslit=tha²\n2\t𘂤\t𘂤\tADP\t_\t_\t1\tcase\t_\tGloss=centre, among, middle; locative particle in (the book, the water)|LTranslit=qha̱¹\n3\t𘓐\t𘓐\tNOUN\t_\t_\t10\tnsubj\t_\tGloss=man|LTranslit=dzwo²\n4\t𗖌\t𗖌\tNUM\t_\t_\t3\tnummod\t_\tGloss=one; indefinite article|LTranslit=gə²\n5\t𘌽\t𘌽\tPRON\t_\t_\t10\tobl\t_\tGloss=this|LTranslit=thə²\n6\t𗍊\t𗍊\tADP\t_\t_\t5\tcase\t_\tGloss=as|LTranslit=su²\n7\t𘒣\t𘒣\tNOUN\t_\t_\t10\tobj\t_\tGloss=speech, word|LTranslit=da̱h²\n8\t𘘥\t𘘥\tVERB\t_\t_\t7\ta"
+    },
+    {
+      "id": "ud_parse_0023",
+      "task": "ud_parse",
+      "score": 0.1305,
+      "pred": "1\t𗉣\t𗉣\tPROPN\t_\t_\t22\tnsubj\t_\tGloss=meaning, idea|LTranslit=phi¹\n2\t𗅋\t𗅋\tPROPN\t_\t_\t1\tflat\t_\tGloss=no, not|LTranslit=mi¹\n3\t𗋃\t𗋃\tPROPN\t_\t_\t1\tflat\t_\tGloss=limit, end|LTranslit=si¹\n4\t𗓱\t𗓱\tADV\t_\t_\t22\tadvmod\t_\tGloss=if, perhaps|LTranslit=te¹\n5\t𘓐\t𘓐\tNOUN\t_\t_\t22\tnsubj\t_\tGloss=man|LTranslit=dzwo²\n6\t𗤁\t𗤁\tNUM\t_\t_\t7\tnummod\t_\tGloss=six|LTranslit=tśhiw¹\n7\t𗰗\t𗰗\tNUM\t_\t_\t8\tnummod\t_\tGloss=ten|LTranslit=ġha̱h²\n8\t𗍫\t𗍫\tNUM\t_\t_\t9\tnummod\t_\tGloss=two|LTranslit=nnə¹\n9\t𗦲\t𗦲\tNUM\t_\t_\t10\tnummod\t_\tGloss=a hundred mil"
+    },
+    {
+      "id": "ud_parse_0026",
+      "task": "ud_parse",
+      "score": 0.2259,
+      "pred": "1\t𗉣\t𗉣\tPROPN\t_\t_\t12\tnsubj\t_\tGloss=meaning, idea|LTranslit=phi¹\n2\t𗅋\t𗅋\tPROPN\t_\t_\t1\tflat\t_\tGloss=no, not|LTranslit=mi¹\n3\t𗋃\t𗋃\tPROPN\t_\t_\t1\tflat\t_\tGloss=limit, end|LTranslit=si¹\n4\t𗋕\t𗋕\tDET\t_\t_\t12\tdet\t_\tGloss=other, else, that|LTranslit=tha¹\n5\t𗯨\t𗯨\tPROPN\t_\t_\t12\tcompound\t_\tGloss=world; the capital of a country|LTranslit=rur¹\n6\t𗙏\t𗙏\tPROPN\t_\t_\t5\tflat\t_\tGloss=sound, voice|LTranslit=ġhai̱h²\n7\t𘝯\t𘝯\tPROPN\t_\t_\t5\tflat\t_\tGloss=lookat, watch, observe|LTranslit=mbao̱¹\n8\t𘋢\t𘋢\tNOUN\t_\t_\t12\tnmod\t_\tGloss="
+    }
+  ]
+}
