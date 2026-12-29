@@ -42,7 +42,10 @@ def run_eval(
     system_prompt: str = SYSTEM_PROMPT,
     grounder=None,
     post_repair_glb: bool = False,
+    batch_size: int = 12,
+    max_input_len: int = 2048,
 ) -> Dict:
+    import gc
     import inspect
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -57,20 +60,26 @@ def run_eval(
     eval_items = [it for task_list in by_task.values() for it in task_list]
 
     tok = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    tok.padding_side = "left"
     dt = torch.bfloat16 if torch.cuda.is_available() else torch.float32
     sig = inspect.signature(AutoModelForCausalLM.from_pretrained)
-    mkw = {"device_map": "auto", "trust_remote_code": True}
+    mkw = {"device_map": {"": 0} if torch.cuda.is_available() else "auto", "trust_remote_code": True}
     if "dtype" in sig.parameters:
         mkw["dtype"] = dt
     else:
         mkw["torch_dtype"] = dt
+    if "attn_implementation" in sig.parameters:
+        mkw["attn_implementation"] = "sdpa"
     model = AutoModelForCausalLM.from_pretrained(model_path, **mkw)
     model.eval()
 
     scores_by_task: Dict[str, List[float]] = defaultdict(list)
     samples_by_task: Dict[str, List[Dict]] = defaultdict(list)
 
-    for idx, it in enumerate(eval_items, start=1):
+    formatted_prompts: List[str] = []
+    for it in eval_items:
         user_prompt = it["prompt"]
         if grounder is not None and it["task"] in ("leipzig_gloss", "translation", "ud_parse"):
             fs_k = 2 if it["task"] == "translation" else 0
@@ -87,27 +96,47 @@ def run_eval(
             )
         except TypeError:
             prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-        inputs = tok(prompt, return_tensors="pt").to(model.device)
+        formatted_prompts.append(prompt)
+
+    bs = max(1, int(batch_size))
+    for start in range(0, len(eval_items), bs):
+        chunk_items = eval_items[start : start + bs]
+        chunk_prompts = formatted_prompts[start : start + bs]
+        inputs = tok(
+            chunk_prompts,
+            return_tensors="pt",
+            padding=True,
+            truncation=True,
+            max_length=max_input_len,
+        ).to(model.device)
+        in_len = inputs["input_ids"].shape[1]
         with torch.no_grad():
             gen = model.generate(
                 **inputs,
                 max_new_tokens=max_new_tokens,
                 do_sample=False,
-                pad_token_id=tok.eos_token_id,
+                pad_token_id=tok.pad_token_id,
             )
-        comp = tok.decode(gen[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True)
-        if post_repair_glb and grounder is not None and it["task"] == "leipzig_gloss":
-            ex = it.get("verifier_meta", {}).get("ex", "")
-            comp = grounder.verify_and_repair_gloss(comp, ex)["text"]
-        if it["task"] == "translation":
-            sc = evaluate_translation(comp, it["verifier_meta"])
-        else:
-            sc = compute_philological_reward(it["task"], comp, it["verifier_meta"], gx_map=gx_map)
-        scores_by_task[it["task"]].append(sc)
-        if len(samples_by_task[it["task"]]) < 5:
-            samples_by_task[it["task"]].append({"id": it["id"], "task": it["task"], "score": sc, "pred": comp[:480]})
-        if idx % 25 == 0 or idx == len(eval_items):
-            print(f"  Evaluated {idx}/{len(eval_items)}", flush=True)
+        for row_ids, it in zip(gen, chunk_items):
+            comp = tok.decode(row_ids[in_len:], skip_special_tokens=True)
+            if post_repair_glb and grounder is not None and it["task"] == "leipzig_gloss":
+                ex = it.get("verifier_meta", {}).get("ex", "")
+                comp = grounder.verify_and_repair_gloss(comp, ex)["text"]
+            if it["task"] == "translation":
+                sc = evaluate_translation(comp, it["verifier_meta"])
+            else:
+                sc = compute_philological_reward(it["task"], comp, it["verifier_meta"], gx_map=gx_map)
+            scores_by_task[it["task"]].append(sc)
+            if len(samples_by_task[it["task"]]) < 5:
+                samples_by_task[it["task"]].append({"id": it["id"], "task": it["task"], "score": sc, "pred": comp[:480]})
+        done_n = min(len(eval_items), start + bs)
+        if done_n % 24 < bs or done_n == len(eval_items):
+            print(f"  Evaluated {done_n}/{len(eval_items)}", flush=True)
+
+    del model
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     samples_out = [s for t in sorted(samples_by_task) for s in samples_by_task[t]]
     summary = {

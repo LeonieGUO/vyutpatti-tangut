@@ -1,0 +1,163 @@
+{
+  "model": "vyutpatti-tangut-4b-rlvr-v3.1",
+  "grounded": false,
+  "evaluated": 80,
+  "mean_score": 0.5409,
+  "fabrication_rate": 0.0,
+  "per_genre_mean": {
+    "《五部法界之都序下卷》": 0.3642,
+    "《俄藏黑水城文獻》第15冊《大般若波羅蜜多經》": 0.3817,
+    "《八千頌般若經》§37": 0.6705,
+    "《八千頌般若經》§97": 0.3764,
+    "《大印究竟要集》註釋": 0.6984,
+    "《妙法蓮華經》西夏譯本": 0.5282,
+    "《思辨入門明飾》西夏譯本卷一": 0.4583,
+    "《捺囉六法・六法自體要門》": 0.425,
+    "《文殊真實名經》": 0.4719,
+    "《聖勝慧到彼岸功德寶集偈》": 0.4695,
+    "《華嚴經》西夏譯本": 0.6055,
+    "俄藏 Tang. 2892 / 2546 / 5116《令照體性》": 0.3258
+  },
+  "samples": [
+    {
+      "id": "bud_ud_avatamsaka_sutra_0185",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.9,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "離有無見，知不生滅故；",
+      "gold": "離有無見，知不生滅故；"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0052",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.8576,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "應知無量煩惱病，應集無量妙法藥。應治無量眾生疾，應成無量霔甘露，應遍無量佛剎詣，應供無量諸如來。",
+      "gold": "應知無量煩惱病，應集無量妙法藥，應療無量眾生疾，應嚴辦無量甘露供，應往詣無量佛國土，應供養無量諸如來，"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0340",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.7095,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "欲生一切德，欲问一切法。欲断一切疑，勤求善知识。",
+      "gold": "欲生一切德，欲問一切法。欲斷一切疑，專求善知識。"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0306",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.7352,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "善來真佛子，十方悉往詣。增長諸功德，身心無懈倦。",
+      "gold": "善來真佛子，普詣於十方。增長諸功德，調柔無懈倦。"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0020",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.7103,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "善男子！變化自性不可說故。",
+      "gold": "善男子！幻境自性不可思議。"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0099",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.4377,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "應發如使之心，諸所施為皆不疲厭。",
+      "gold": "應發如僮僕心，不厭一切諸作務故;"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0385",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.443,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "非法器故，雖與佛子住，亦不測其劫數。",
+      "gold": "非是法器人，與佛子同住。設經無量劫，莫知其境界。"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0087",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.4921,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "如導師，能示菩提道故；",
+      "gold": "如善導，能示波羅蜜道故；"
+    },
+    {
+      "id": "bud_ud_avatamsaka_sutra_0111",
+      "genre": "大方廣佛華嚴經",
+      "score": 0.5478,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "應發如船心，來往不疲厭。",
+      "gold": "應發如舟船心，往來不倦故；"
+    },
+    {
+      "id": "bud_ud_lotus_sutra_0080",
+      "genre": "妙法蓮華經",
+      "score": 0.5063,
+      "hallucination_flags": {
+        "fake_u1792d": false,
+        "unprompted_id": false,
+        "unprompted_tibetan": false,
+        "unprompted_sanskrit": false,
+        "mixed_script_garble": false
+      },
+      "pred": "觀世音，普門海。世界音中一一觀，常念彼聲思慕想。",
+      "gold": "妙音觀世音，梵音海潮音。勝彼世間音，是故須常念。"
+    }
+  ]
+}

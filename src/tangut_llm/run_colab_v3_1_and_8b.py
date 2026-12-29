@@ -104,10 +104,11 @@ def filter_kwargs(cls, kwargs: dict) -> dict:
 
 
 def make_model_kwargs(dtype, use_sdpa: bool = True):
+    import torch
     from transformers import AutoModelForCausalLM
 
     sig = inspect.signature(AutoModelForCausalLM.from_pretrained)
-    kw = {"device_map": "auto", "trust_remote_code": True}
+    kw = {"device_map": {"": 0} if torch.cuda.is_available() else "auto", "trust_remote_code": True}
     if "dtype" in sig.parameters:
         kw["dtype"] = dtype
     else:
@@ -449,6 +450,7 @@ def run_full_eval_suite(
             max_new_tokens=320,
             enable_thinking=False,
             system_prompt=system_prompt,
+            batch_size=eval_bs,
         )
         summary["tangut_bench_zeroshot"][label] = {
             "macro_average": tb_zs["macro_average"],
@@ -468,6 +470,7 @@ def run_full_eval_suite(
             system_prompt=system_prompt,
             grounder=grounder,
             post_repair_glb=True,
+            batch_size=eval_bs,
         )
         summary["tangut_bench_grounded"][label] = {
             "macro_average": tb_rag["macro_average"],
@@ -522,6 +525,7 @@ def run_sft_stage(
     gpu_name: str,
     vram_gb: float,
     on_log_cb,
+    optim_name: str = "adamw_torch_fused",
 ) -> None:
     import torch
     from datasets import Dataset
@@ -608,7 +612,7 @@ def run_sft_stage(
                 "eval_strategy": "epoch",
                 "save_strategy": "no",
                 "report_to": "none",
-                "optim": "adamw_torch_fused",
+                "optim": optim_name,
                 "dataloader_num_workers": 2,
             },
         )
@@ -798,8 +802,18 @@ def main() -> None:
     sys.stdout = tee
     sys.stderr = tee
 
-    import peft
+    import subprocess
     import torch
+
+    # Ensure bitsandbytes is installed BEFORE importing transformers so transformers caches availability=True
+    if torch.cuda.is_available() and (torch.cuda.get_device_properties(0).total_memory / 1e9) < 70.0:
+        try:
+            import bitsandbytes  # noqa: F401
+        except Exception:
+            print("Installing bitsandbytes before importing transformers for 40GB A100 8-bit AdamW...")
+            subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "-U", "bitsandbytes"])
+
+    import peft
     import transformers
     from datasets import load_dataset
     from peft import LoraConfig, get_peft_model
@@ -822,10 +836,15 @@ def main() -> None:
     vram_gb = torch.cuda.get_device_properties(0).total_memory / 1e9
     bf16_ok = torch.cuda.is_bf16_supported()
     print(f"NVIDIA GPU: {gpu_name} ({vram_gb:.1f} GB VRAM), BF16={bf16_ok}")
-    if vram_gb < 35.0 or not bf16_ok:
+    eval_only = all(
+        (p / "config.json").exists()
+        for p in (SFT_V31_DIR, RLVR_V31_DIR, BASE_8B_DIR, SFT_8B_DIR, RLVR_8B_DIR)
+    )
+    min_vram = 20.0 if eval_only else 35.0
+    if vram_gb < min_vram or not bf16_ok:
         raise RuntimeError(
-            f"Colab allocated {gpu_name} ({vram_gb:.1f} GB, BF16={bf16_ok}), which is insufficient for 4B v3.1 + 8B v1.0! "
-            "Please select H100 (80 GB) or A100 (40/80 GB) in Runtime -> Change runtime type."
+            f"Colab allocated {gpu_name} ({vram_gb:.1f} GB, BF16={bf16_ok}), below required {min_vram:.0f} GB! "
+            "Please select L4 (eval-only) or A100/H100 in Runtime -> Change runtime type."
         )
     assert (SFT_V3_DIR / "config.json").exists(), f"Missing 4B sft-v3 checkpoint at {SFT_V3_DIR}"
     assert (V31_DATA / "v3_1_sft_train.jsonl").exists(), f"Missing v3.1 dataset at {V31_DATA}"
@@ -974,9 +993,18 @@ def main() -> None:
 
         # Stage II-2: Full Buddhist+Paragraph CPT -> `vyutpatti-tangut-8b-base`
         t0 = time.time()
-        unfreeze_8b_cpt = is_80gb  # On 80GB H100 unfreeze both embed_tokens & lm_head; on 40GB unfreeze embed_tokens only to stay under 39GB
-        print(f"\n==> [part2_8b_stage2_cpt] Full CPT for `Vyutpatti-Tangut-8B` (3 epochs, is_80gb={is_80gb})...")
-        write_status("part2_8b_stage2_cpt", {"gpu": gpu_name, "vram_gb": round(vram_gb, 1), "model": "vyutpatti-tangut-8b-base"})
+        optim_8b = "adamw_torch_fused"
+        if not is_80gb:
+            try:
+                import bitsandbytes  # noqa: F401
+                optim_8b = "paged_adamw_8bit"
+            except Exception:
+                import subprocess
+                print("    Installing bitsandbytes for 40GB A100 8-bit AdamW (so both embed_tokens & lm_head unfreeze cleanly)...")
+                subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "bitsandbytes"])
+                optim_8b = "paged_adamw_8bit"
+        print(f"\n==> [part2_8b_stage2_cpt] Full CPT for `Vyutpatti-Tangut-8B` (3 epochs, is_80gb={is_80gb}, optim={optim_8b})...")
+        write_status("part2_8b_stage2_cpt", {"gpu": gpu_name, "vram_gb": round(vram_gb, 1), "model": "vyutpatti-tangut-8b-base", "optim": optim_8b})
 
         tok = AutoTokenizer.from_pretrained(str(LOCAL_STAGE1_8B_DIR), trust_remote_code=True)
         if tok.pad_token is None:
@@ -988,10 +1016,7 @@ def main() -> None:
         model.enable_input_require_grads()
 
         tied = bool(getattr(model.config, "tie_word_embeddings", False))
-        if tied:
-            save_mods = ["embed_tokens"]
-        else:
-            save_mods = ["embed_tokens", "lm_head"] if unfreeze_8b_cpt else ["embed_tokens"]
+        save_mods = ["embed_tokens"] if tied else ["embed_tokens", "lm_head"]
         lora_cfg = LoraConfig(
             r=64,
             lora_alpha=128,
@@ -1040,7 +1065,7 @@ def main() -> None:
                     "logging_steps": 15,
                     "save_strategy": "no",
                     "report_to": "none",
-                    "optim": "adamw_torch_fused",
+                    "optim": optim_8b,
                     "dataloader_num_workers": 2,
                 },
             )
@@ -1083,6 +1108,14 @@ def main() -> None:
 
     # Stage II-3: Unified v3.1 SFT -> `vyutpatti-tangut-8b-sft`
     if not (SFT_8B_DIR / "config.json").exists():
+        optim_8b_sft = "adamw_torch_fused"
+        if not is_80gb:
+            try:
+                import bitsandbytes  # noqa: F401
+            except Exception:
+                import subprocess
+                subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "bitsandbytes"])
+            optim_8b_sft = "paged_adamw_8bit"
         run_sft_stage(
             stage_name="part2_8b_stage3_sft",
             model_name="vyutpatti-tangut-8b-sft",
@@ -1097,10 +1130,11 @@ def main() -> None:
             lr=5.0e-5,
             bs=4 if is_80gb else 2,
             ga=8 if is_80gb else 16,
-            unfreeze_embed=is_80gb,
+            unfreeze_embed=True,
             gpu_name=gpu_name,
             vram_gb=vram_gb,
             on_log_cb=on_log_cb,
+            optim_name=optim_8b_sft,
         )
     else:
         print(f"==> [part2_8b_stage3_sft] Already complete at {SFT_8B_DIR}")
@@ -1152,7 +1186,7 @@ def main() -> None:
             leilin_heldout=leilin_heldout,
             vb_eval=vb_eval,
             gpu_name=gpu_name,
-            eval_bs=16 if is_80gb else 10,
+            eval_bs=16 if is_80gb else (10 if vram_gb >= 35.0 else 6),
         )
         print("\n=== PART II (`Vyutpatti-Tangut-8B v1.0`) EVAL SUMMARY ===")
         print(json.dumps(s8b, ensure_ascii=False, indent=2))

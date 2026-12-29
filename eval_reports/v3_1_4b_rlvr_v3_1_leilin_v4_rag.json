@@ -1,0 +1,58 @@
+{
+  "model": "vyutpatti-tangut-4b-rlvr-v3.1",
+  "grounded": true,
+  "evaluated": 30,
+  "boilerplate_rate": 0.0,
+  "archaic_style_rate": 0.0,
+  "legacy_v3_tag_rate": 0.0,
+  "valid_gloss_rate": 1.0,
+  "exact_1to1_alignment_rate": 0.9667,
+  "exact_char_conservation_rate": 1.0,
+  "strict_v4_clean_rate": 0.9667,
+  "mean_v4_compliance": 0.975,
+  "mean_v4_grounded_score": 0.8097,
+  "samples": [
+    {
+      "id": "leilin_v4_heldout_0000",
+      "v4_compliance": 0.9,
+      "rlvr_score": 0.9561,
+      "pred": "```gloss\n\\ex 𗴮𘊳𗍫𗡪𗱋\n\\gla 𗴮 𘊳 𗍫 𗡪 𗱋\n\\glb deh¹ bo̱¹ nnə¹ tsi̱w² thəh²\n\\glc 類 林 二 ORD 卷\n\\ft 《類林》第二卷。\n```",
+      "gold": "```gloss\n\\ex 𗴮𘊳𗍫𗡪𗱋\n\\gla 𗴮 𘊳 𗍫 𗡪 𗱋\n\\glb deh¹ bo̱¹ nnə¹ tsi̱w² thəh²\n\\glc 類 林 二 第 卷\n\\ft 《類林》第二卷。\n```"
+    },
+    {
+      "id": "leilin_v4_heldout_0086",
+      "v4_compliance": 0.9,
+      "rlvr_score": 0.923,
+      "pred": "```gloss\n\\ex 𗌃𗘬𗅉𗦻𗔗𗦮𘘣𘔜𘛫𗼻𘍞𘓐𘟂𗁀𘈫\n\\gla 𗌃 𗘬 𗅉 𗦻 𗔗 𗦮 𘘣 𘔜 𘛫 𗼻 𘍞 𘓐 𘟂 𗁀 𘈫\n\\glb tu̱ṃh¹ swa¹ nuo¹ mme² śaw² phe¹ yə² tśhiṃ¹ liw¹ lləh² wo̱h¹ dzwo² ŋwu̱² qo̱¹ wu̱²\n\\glc 董 宣 後 名 少 平 謂 陳 留 地 方 人 COP 光 武\n\\ft 董宣，字叫少平，是陳留地方的人。光武\n```",
+      "gold": "```gloss\n\\ex 𗌃𗘬𗅉𗦻𗔗𗦮𘘣𘔜𘛫𗼻𘍞𘓐𘟂𗁀𘈫\n\\gla 𗌃 𗘬 𗅉 𗦻 𗔗 𗦮 𘘣 𘔜 𘛫 𗼻 𘍞 𘓐 𘟂 𗁀 𘈫\n\\glb tu̱ṃh¹ swa¹ nuo¹ mme² śaw² phe¹ yə² tśhiṃ¹ liw¹ lləh² wo̱h¹ dzwo² ŋwu̱² qo̱¹ wu̱²\n\\glc 董 宣 後 名 少 平 謂 陳 留 地 方 人 COP 光 武\n\\ft 董宣，後來名叫少平，是陳留地方的人。在光武\n```"
+    },
+    {
+      "id": "leilin_v4_heldout_0172",
+      "v4_compliance": 1.0,
+      "rlvr_score": 0.8042,
+      "pred": "```gloss\n\\ex 𗣫𗫂𘝵𗹐𗁮𗋚𗡅𘖑𗉘𘑬𘂤𗅉𗋕𗗙𗼃\n\\gla 𗣫𗫂 𘝵 𗹐 𗁮 𗋚𗡅 𘖑𗉘 𘑬𘂤 𗅉 𗋕𗗙 𗼃\n\\glb tse̱ṃ¹=ta¹ ye¹ twu̱h¹ tśhi¹ və²-dzi¹ mə¹-tśhə¹ rdwi̱wr²=qha̱¹ nuo¹ tha¹=ye¹ śeṃ²\n\\glc 小=TOP 自 直 肉 DIR1-食 NEG-此 感=INE 後 此=GEN 聖\n\\ft 小的時候，自己吃肉，卻不覺察到，後來才明白，這件事的聖\n```",
+      "gold": "```gloss\n\\ex 𗣫𗫂𘝵𗹐𗁮𗋚𗡅𘖑𗉘𘑬𘂤𗅉𗋕𗗙𗼃\n\\gla 𗣫𗫂 𘝵 𗹐 𗁮 𗋚𗡅 𘖑𗉘𘑬𘂤 𗅉 𗋕𗗙 𗼃\n\\glb tse̱ṃ¹=ta¹ ye¹ twu̱h¹ tśhi¹ və²-dzi¹ mə¹.tśhə¹-rdwi̱wr²=qha̱¹ nuo¹ tha¹=ye¹ śeṃ²\n\\glc 小=TOP 自 直 肉 DIR1-食 NEG:DIR/DIR-覺=INE 後 此=GEN 聖\n\\ft 王不過是自己只吃直肉、不懂享樂而已！」後來對他的聖德\n```"
+    },
+    {
+      "id": "leilin_v4_heldout_0258",
+      "v4_compliance": 1.0,
+      "rlvr_score": 0.8662,
+      "pred": "```gloss\n\\ex 𘃡𗣛𗥣𘚥𘞽𘓺𘜹𘓁𘈷𘜶𗸱𘃡𗟻𗧠𗉔\n\\gla 𘃡 𗣛𗥣 𘚥𘞽 𘓺𘜹 𘓁 𘈷 𘜶 𗸱 𘃡𗟻 𗧠 𗉔\n\\glb vi¹ qi̱w¹.tsu̱² lu².zəh¹ rŋwə̱r¹.dzo̱ṃ¹ lləh¹ gi² lleh² no̱² vi¹-phi¹ qae̱h² tśiw¹\n\\glc 为 高祖 吕氏 皇后 及 子 大 子 為-CAUS 欲 周\n\\ft 了，高祖和吕氏皇后想要生個兒子，周\n```",
+      "gold": "```gloss\n\\ex 𘃡𗣛𗥣𘚥𘞽𘓺𘜹𘓁𘈷𘜶𗸱𘃡𗟻𗧠𗉔\n\\gla 𘃡 𗣛𗥣 𘚥𘞽 𘓺𘜹 𘓁 𘈷 𘜶 𗸱 𘃡𗟻 𗧠 𗉔\n\\glb vi¹ qi̱w¹.tsu̱² lu².zəh¹ rŋwə̱r¹.dzo̱ṃ¹ lləh¹ gi² lleh² no̱² vi¹-phi¹ qae̱h² tśiw¹\n\\glc 为₁ 高祖 吕氏 皇后 及 子 大 子 為-CAUS 欲 周\n\\ft 漢高祖想要廢掉呂皇后和她的兒子（太子），另立別的兒子為太子，周\n```"
+    },
+    {
+      "id": "leilin_v4_heldout_0344",
+      "v4_compliance": 1.0,
+      "rlvr_score": 0.8473,
+      "pred": "```gloss\n\\ex 𗴢𗧘𗣕𘃞𗍱𗍫𗞞𘐉𘙇𗆐𘒂𗜰𘆄𗏡𘟑\n\\gla 𗴢 𗧘 𗣕𘃞 𗍱𗍫 𗞞𘐉 𘙇𗆐 𘒂𗜰𘆄 𗏡 𘟑\n\\glb mbu¹ vwo̱² vih¹=lə¹ zəh².nnə¹ da²-vah² rər²-lleh² haa̱¹.tsu̱ṃ¹=nə² qu̱h¹ ha̱ṃ²\n\\glc 敬 義 人=SFP 二二 DIR1-放 DIR1-來 夏宗=PL 後 漢\n\\ft 尊重，二人放了，後來到來的夏宗等人是後漢\n```",
+      "gold": "```gloss\n\\ex 𗴢𗧘𗣕𘃞𗍱𗍫𗞞𘐉𘙇𗆐𘒂𗜰𘆄𗏡𘟑\n\\gla 𗴢 𗧘 𗣕𘃞 𗍱𗍫 𗞞𘐉 𘙇𗆐 𘒂𗜰𘆄 𗏡 𘟑\n\\glb mbu¹ vwo̱² vih¹=lə¹ zəh².nnə¹ da²-vah² rər²-lleh² haa̱¹.tsu̱ṃ¹=nə² qu̱h¹ ha̱ṃ²\n\\glc 敬 義 人=SFP 二二 DIR-放 DIR1-來 夏宗=PL 後 漢\n\\ft 真是個重情義的人啊！」於是把他們兩人都放回來了。趙瑀宗後來在漢\n```"
+    },
+    {
+      "id": "leilin_v4_heldout_0430",
+      "v4_compliance": 0.9,
+      "rlvr_score": 0.9334,
+      "pred": "```gloss\n\\ex 𘀗𘑨𘏡𗵊𗰗𗍫𗤒𗤁𗼑𗍫𗰗𗾞\n\\gla 𘀗𘑨 𘏡𗵊 𗰗𗍫 𗤒 𗤁 𗼑 𗍫𗰗 𗾞\n\\glb tshwu¹.ġhwu̱h² ŋqhae̱¹.mmu² ġha̱h².nnə¹ kiw¹ tśhiw¹ lhih² nnə¹.ġha̱h² nnə²\n\\glc 天祐 辛丑 十二 年 六 月 二十一 日\n\\ft 天祐辛丑年六月二十一日\n```",
+      "gold": "```gloss\n\\ex 𘀗𘑨𘏡𗵊𗰗𗍫𗤒𗤁𗼑𗍫𗰗𗾞\n\\gla 𘀗𘑨 𘏡𗵊 𗰗𗍫 𗤒 𗤁𗼑 𗍫𗰗 𗾞\n\\glb tshwu¹.ġhwu̱h² ŋqhae̱¹.mmu² ġha̱h².nnə¹ kiw¹ tśhiw¹.lhih² nnə¹.ġha̱h² nnə²\n\\glc 天祐 辛丑 二年 月 六 二 十\n\\ft 天祐辛丑十二年六月二十日。\n```"
+    }
+  ]
+}

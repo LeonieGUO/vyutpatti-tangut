@@ -1,0 +1,82 @@
+{
+  "model": "vyutpatti-tangut-4b-sft-v3.1",
+  "grounded": true,
+  "evaluated": 100,
+  "per_task_mean_score": {
+    "buddhist_lexicon": 0.618,
+    "verb_morphology": 0.6062
+  },
+  "macro_average": 0.6121,
+  "samples": [
+    {
+      "id": "eval_bud_000",
+      "task": "buddhist_lexicon",
+      "score": 1.0,
+      "pred": "西夏佛學詞條：𗦻𘒣\nGX2024.11 擬音：mme² da̱h²（GHC：mji̱j² dạ²）\n漢語佛學對應：名言\n藏文對應：nam mkha'\n梵文對應：nāma\n詞彙屬性：分類=common；譯法=general",
+      "gold": "西夏佛學詞條：𗦻𘒣\nGX2024.11 擬音：mme² da̱h²（GHC：mji̱j² dạ²）\n漢語佛學對應：名言（tha-snyad）\n詞彙屬性：分類=common；譯法=general"
+    },
+    {
+      "id": "eval_bud_001",
+      "task": "buddhist_lexicon",
+      "score": 0.625,
+      "pred": "西夏佛學詞條：𗗥𗸮\nGX2024.11 擬音：źi² vwə̱¹（GHC：źji² wə¹）\n漢語佛學對應：商主\n藏文對應：'gyur ba\n詞彙屬性：分類=common；譯法=tibetan-calque",
+      "gold": "西夏佛學詞條：𗗥𗸮\nGX2024.11 擬音：źi² vwə̱¹（GHC：źjị² wə¹）\n漢語佛學對應：商主、船主\n藏文對應：ded dpon\n詞彙屬性：分類=common；譯法=tibetan-calque"
+    },
+    {
+      "id": "eval_bud_002",
+      "task": "buddhist_lexicon",
+      "score": 0.6667,
+      "pred": "西夏佛學詞條：𘄎𗑗𗖍𘒣\nGX2024.11 擬音：gi¹ se̱¹ nlla¹ da̱h²（GHC：gji¹ sej¹ lja̱¹ dạ²）\n漢語佛學對應：清淨頌詞\n藏文對應：'jog pa'i man ngag\n詞彙屬性：分類=common；譯法=tibetan-calque",
+      "gold": "西夏佛學詞條：𘄎𗑗𗖍𘒣\nGX2024.11 擬音：gi¹ se̱¹ nlla¹ da̱h²（GHC：gji¹ sej¹ lja̱¹ dạ²）\n漢語佛學對應：清淨偈\n藏文對應：dang ba'i tshigs su bcad pa\n詞彙屬性：分類=common；譯法=tibetan-calque"
+    },
+    {
+      "id": "eval_bud_003",
+      "task": "buddhist_lexicon",
+      "score": 0.6429,
+      "pred": "西夏佛學詞條：𘀄𗥔𘕂𗵫𘇂𗹰𗥔\nGX2024.11 擬音：ŋgu² nlhi̱w² dźe¹ geh¹ ġu̱² tṣaə̱h¹ nlhi̱w²（GHC：gju̱² lhe̱w² dźjij¹ gjịj¹ gu² tśjɨ̣¹ lhew²）\n漢語佛學對應：吉祥行星\n藏文對應：'jog pa'i bde ba\n詞彙屬性：分類=common；譯法=tibetan-calque",
+      "gold": "西夏佛學詞條：𘀄𗥔𘕂𗵫𘇂𗹰𗥔\nGX2024.11 擬音：ŋgu² nlhi̱w² dźe¹ geh¹ ġu̱² tṣaə̱h¹ nlhi̱w²（GHC：gju̱² lhe̱w² dźjij¹ gjịj¹ gu² tśjɨ̣¹ lhe̱w²）\n漢語佛學對應：吉祥游宿具中围\n詞彙屬性：分類=common；譯法=general"
+    },
+    {
+      "id": "eval_bud_004",
+      "task": "buddhist_lexicon",
+      "score": 0.5,
+      "pred": "西夏佛學詞條：𘘚𘙎\nGX2024.11 擬音：ndze² lhi²（GHC：dzji̱j² lhji²）\n漢語佛學對應：生師\n藏文對應：'jog pa\n詞彙屬性：分類=common；譯法=tibetan-calque",
+      "gold": "西夏佛學詞條：𘘚𘙎\nGX2024.11 擬音：ndze² lhi²（GHC：dzji̱j² lhji²）\n漢語佛學對應：世间善知导师\n詞彙屬性：分類=common；譯法=general"
+    },
+    {
+      "id": "eval_verb_000",
+      "task": "verb_morphology",
+      "score": 0.8235,
+      "pred": "西夏動詞（A 幹）：𗏴（GX2024.11: dźu¹；GHC: dźju¹；韻部: 杂平7）\n詞幹交替：無（單詞幹動詞）\n釋義：显；明；显人；显贵 / show, manifest\n及物性與自主性：tr=vi，volitionality=both，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)",
+      "gold": "西夏動詞（A 幹）：𗏴（GX2024.11: dźu¹；GHC: dźju¹；韻部: 杂平7）\n詞幹交替：無（單詞幹動詞）\n釋義：闡明、顯明、明晰（𗏴𗭪 = 能明／明釋；𗏴𘎪 = 顯說） / clarify, illuminate, make clear\n及物性與自主性：tr=vdt，volitionality=both，配價框架=ERG/ABS-DAT-ABS\n句法論元結構：A(論師／論典) + P(詞義／實相) + 𗏴(𗭪/𘃨)。\n趨向前綴配對：𗈪 UP(DIR1)\n藏文對應：gsal bar byed pa（自主「使顯明、闡明」）"
+    },
+    {
+      "id": "eval_verb_001",
+      "task": "verb_morphology",
+      "score": 0.5882,
+      "pred": "西夏動詞（A 幹）：𗖸（GX2024.11: ŋŋwu̱¹；GHC: ŋwu̱¹；韻部: 1.05）\n詞幹交替：無（單詞幹動詞）\n釋義：说；言；颂；说颂 / say, state, praise\n及物性與自主性：tr=vt，volitionality=autonomous，配價框架=ERG-ABS/AntiERG\n句法論元結構：分離作格及物格框：A(ABS 或 ERG 𘝦𘃡) + P(ABS 或有生/定指 AntiERG 𗗙)\n趨向前綴配對：𗞞 TOW(DIR1)",
+      "gold": "西夏動詞（A 幹）：𗖸（GX2024.11: ŋŋwu̱¹；GHC: ŋwu̱¹；韻部: 1.05）\n詞幹交替：無（單詞幹動詞）\n釋義：曰；言；颂；云 / say, praise\n及物性與自主性：tr=vt，volitionality=autonomous，配價框架=ERG-ABS/AntiERG\n句法論元結構：分離作格及物格框：A(ABS 或 ERG 𘝦𘃡) + P(ABS 或有生/定指 AntiERG 𗗙)\n趨向前綴配對：𘊐 IN(DIR2/OPT)\n藏文對應：sngags"
+    },
+    {
+      "id": "eval_verb_002",
+      "task": "verb_morphology",
+      "score": 0.5882,
+      "pred": "西夏動詞（A 幹）：𘕖（GX2024.11: veh²；GHC: wjịj²；韻部: 2.54）\n詞幹交替：無（單詞幹動詞）\n釋義：遣；放；放牧；放生 / send, dispatch\n及物性與自主性：tr=vi，volitionality=autonomous，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗋚 OUT(DIR1)",
+      "gold": "西夏動詞（A 幹）：𘕖（GX2024.11: veh²；GHC: wjịj²；韻部: 2.54）\n詞幹交替：無（單詞幹動詞）\n釋義：遣；放；出；发 / send, dispatch\n及物性與自主性：tr=vdt，volitionality=autonomous，配價框架=ERG/ABS-DAT-ABS\n句法論元結構：三價次位格（Secondative）：A(ERG 𘝦𘃡 / ABS) + 接受者/受話者(DAT 𗗙) + 客體(ABS)\n趨向前綴配對：𗞞 TOW(DIR1)、𘙇 AWAY(DIR1)"
+    },
+    {
+      "id": "eval_verb_003",
+      "task": "verb_morphology",
+      "score": 0.8333,
+      "pred": "西夏動詞（A 幹）：𗅏（GX2024.11: llah²；GHC: ljạ²；韻部: 2.57）\n詞幹交替：無（單詞幹動詞）\n釋義：穿；穿過；貫通 / pierce through, penetrate\n及物性與自主性：tr=vi，volitionality=autonomous，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)",
+      "gold": "西夏動詞（A 幹）：𗅏（GX2024.11: llah²；GHC: ljạ²；韻部: 2.57）\n詞幹交替：無（單詞幹動詞）\n釋義：穿；刺 / drag, pierce\n及物性與自主性：tr=vi，volitionality=autonomous，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)"
+    },
+    {
+      "id": "eval_verb_004",
+      "task": "verb_morphology",
+      "score": 1.0,
+      "pred": "西夏動詞（A 幹）：𗸅（GX2024.11: tśhwiṃ¹；GHC: tśhjwĩ¹；韻部: 1.16）\n詞幹交替：無（單詞幹動詞）\n釋義：重复；重复、重复地 / repeat, duplicate\n及物性與自主性：tr=vi，volitionality=autonomous，配價框架=ABS\n句法論元結構：一價不及物通格：ABS(主語)\n趨向前綴配對：𗈪 UP(DIR1)",
+      "gold": "西夏動詞（A 幹）：𗸅（GX2024.11: tśhwiṃ¹；GHC: tśhjwi¹；韻部: 1.16）\n詞幹交替：無（單詞幹動詞）\n釋義：重复；重复地 / repeat, duplicate\n及物性與自主性：tr=vt，volitionality=autonomous，配價框架=ERG-ABS/AntiERG\n句法論元結構：分離作格及物格框：A(ABS 或 ERG 𘝦𘃡) + P(ABS 或有生/定指 AntiERG 𗗙)\n藏文對應：bkur ba"
+    }
+  ]
+}

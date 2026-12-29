@@ -1,0 +1,14 @@
+{
+  "model": "vyutpatti-tangut-8b-base",
+  "base_model": "Qwen/Qwen3-8B",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "modules_to_save": [
+    "embed_tokens",
+    "lm_head"
+  ],
+  "epochs": 3,
+  "cpt_blocks": 1959,
+  "cpt_tokens_per_epoch": 2006016,
+  "cpt_train_loss": 1.0739,
+  "cpt_seconds": 2330.9
+}

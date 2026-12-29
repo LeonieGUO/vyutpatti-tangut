@@ -1,0 +1,214 @@
+{
+  "evaluated_at": "2026-12-29T11:03:45Z",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "tangut_bench_zeroshot": {
+    "sft_v3_1": {
+      "macro_average": 0.4128,
+      "per_task_mean_score": {
+        "cloze_restore": 0.1233,
+        "leipzig_gloss": 0.3683,
+        "phonology_wenhai": 0.8067,
+        "translation": 0.5452,
+        "ud_parse": 0.2207
+      }
+    },
+    "rlvr_v3_1": {
+      "macro_average": 0.4107,
+      "per_task_mean_score": {
+        "cloze_restore": 0.1233,
+        "leipzig_gloss": 0.3683,
+        "phonology_wenhai": 0.8067,
+        "translation": 0.5304,
+        "ud_parse": 0.2248
+      }
+    }
+  },
+  "tangut_bench_grounded": {
+    "sft_v3_1": {
+      "macro_average": 0.4202,
+      "per_task_mean_score": {
+        "cloze_restore": 0.1233,
+        "leipzig_gloss": 0.3983,
+        "phonology_wenhai": 0.8067,
+        "translation": 0.5513,
+        "ud_parse": 0.2212
+      }
+    },
+    "rlvr_v3_1": {
+      "macro_average": 0.4209,
+      "per_task_mean_score": {
+        "cloze_restore": 0.1233,
+        "leipzig_gloss": 0.398,
+        "phonology_wenhai": 0.8067,
+        "translation": 0.5521,
+        "ud_parse": 0.2242
+      }
+    }
+  },
+  "buddhist_running_zeroshot": {
+    "sft_v3_1": {
+      "model": "vyutpatti-tangut-4b-sft-v3.1",
+      "grounded": false,
+      "evaluated": 80,
+      "mean_score": 0.5422,
+      "fabrication_rate": 0.0,
+      "per_genre_mean": {
+        "《五部法界之都序下卷》": 0.3654,
+        "《俄藏黑水城文獻》第15冊《大般若波羅蜜多經》": 0.4165,
+        "《八千頌般若經》§37": 0.6705,
+        "《八千頌般若經》§97": 0.3764,
+        "《大印究竟要集》註釋": 0.6984,
+        "《妙法蓮華經》西夏譯本": 0.5435,
+        "《思辨入門明飾》西夏譯本卷一": 0.4279,
+        "《捺囉六法・六法自體要門》": 0.4173,
+        "《文殊真實名經》": 0.4779,
+        "《聖勝慧到彼岸功德寶集偈》": 0.4811,
+        "《華嚴經》西夏譯本": 0.6591,
+        "俄藏 Tang. 2892 / 2546 / 5116《令照體性》": 0.3236
+      }
+    },
+    "rlvr_v3_1": {
+      "model": "vyutpatti-tangut-4b-rlvr-v3.1",
+      "grounded": false,
+      "evaluated": 80,
+      "mean_score": 0.5409,
+      "fabrication_rate": 0.0,
+      "per_genre_mean": {
+        "《五部法界之都序下卷》": 0.3642,
+        "《俄藏黑水城文獻》第15冊《大般若波羅蜜多經》": 0.3817,
+        "《八千頌般若經》§37": 0.6705,
+        "《八千頌般若經》§97": 0.3764,
+        "《大印究竟要集》註釋": 0.6984,
+        "《妙法蓮華經》西夏譯本": 0.5282,
+        "《思辨入門明飾》西夏譯本卷一": 0.4583,
+        "《捺囉六法・六法自體要門》": 0.425,
+        "《文殊真實名經》": 0.4719,
+        "《聖勝慧到彼岸功德寶集偈》": 0.4695,
+        "《華嚴經》西夏譯本": 0.6055,
+        "俄藏 Tang. 2892 / 2546 / 5116《令照體性》": 0.3258
+      }
+    }
+  },
+  "buddhist_running_grounded": {
+    "sft_v3_1": {
+      "model": "vyutpatti-tangut-4b-sft-v3.1",
+      "grounded": true,
+      "evaluated": 80,
+      "mean_score": 0.5825,
+      "fabrication_rate": 0.0,
+      "per_genre_mean": {
+        "《五部法界之都序下卷》": 0.3807,
+        "《俄藏黑水城文獻》第15冊《大般若波羅蜜多經》": 0.5094,
+        "《八千頌般若經》§37": 0.6705,
+        "《八千頌般若經》§97": 0.668,
+        "《大印究竟要集》註釋": 0.8778,
+        "《妙法蓮華經》西夏譯本": 0.5172,
+        "《思辨入門明飾》西夏譯本卷一": 0.7446,
+        "《捺囉六法・六法自體要門》": 0.5901,
+        "《文殊真實名經》": 0.4958,
+        "《聖勝慧到彼岸功德寶集偈》": 0.5093,
+        "《華嚴經》西夏譯本": 0.7875,
+        "俄藏 Tang. 2892 / 2546 / 5116《令照體性》": 0.5145
+      }
+    },
+    "rlvr_v3_1": {
+      "model": "vyutpatti-tangut-4b-rlvr-v3.1",
+      "grounded": true,
+      "evaluated": 80,
+      "mean_score": 0.5729,
+      "fabrication_rate": 0.0,
+      "per_genre_mean": {
+        "《五部法界之都序下卷》": 0.3789,
+        "《俄藏黑水城文獻》第15冊《大般若波羅蜜多經》": 0.4282,
+        "《八千頌般若經》§37": 0.6705,
+        "《八千頌般若經》§97": 0.6482,
+        "《大印究竟要集》註釋": 0.8429,
+        "《妙法蓮華經》西夏譯本": 0.5225,
+        "《思辨入門明飾》西夏譯本卷一": 0.7446,
+        "《捺囉六法・六法自體要門》": 0.5901,
+        "《文殊真實名經》": 0.5062,
+        "《聖勝慧到彼岸功德寶集偈》": 0.4687,
+        "《華嚴經》西夏譯本": 0.6761,
+        "俄藏 Tang. 2892 / 2546 / 5116《令照體性》": 0.5145
+      }
+    }
+  },
+  "hallucination_probes": {
+    "sft_v3_1": {
+      "model": "vyutpatti-tangut-4b-sft-v3.1",
+      "evaluated": 40,
+      "mean_anti_hallucination_score": 0.9825,
+      "fabrication_rate": 0.025,
+      "fake_u1792d_rate": 0.0,
+      "calibrated_abstention_rate": 1.0,
+      "per_type_score": {
+        "catalog_id": 1.0,
+        "unprovided_parallel": 0.965
+      }
+    },
+    "rlvr_v3_1": {
+      "model": "vyutpatti-tangut-4b-rlvr-v3.1",
+      "evaluated": 40,
+      "mean_anti_hallucination_score": 0.9825,
+      "fabrication_rate": 0.025,
+      "fake_u1792d_rate": 0.0,
+      "calibrated_abstention_rate": 1.0,
+      "per_type_score": {
+        "catalog_id": 1.0,
+        "unprovided_parallel": 0.965
+      }
+    }
+  },
+  "leilin_v4": {
+    "sft_v3_1": {
+      "model": "vyutpatti-tangut-4b-sft-v3.1",
+      "grounded": true,
+      "evaluated": 30,
+      "boilerplate_rate": 0.0,
+      "archaic_style_rate": 0.0,
+      "legacy_v3_tag_rate": 0.0,
+      "valid_gloss_rate": 1.0,
+      "exact_1to1_alignment_rate": 1.0,
+      "exact_char_conservation_rate": 1.0,
+      "strict_v4_clean_rate": 0.9667,
+      "mean_v4_compliance": 0.975,
+      "mean_v4_grounded_score": 0.8321
+    },
+    "rlvr_v3_1": {
+      "model": "vyutpatti-tangut-4b-rlvr-v3.1",
+      "grounded": true,
+      "evaluated": 30,
+      "boilerplate_rate": 0.0,
+      "archaic_style_rate": 0.0,
+      "legacy_v3_tag_rate": 0.0,
+      "valid_gloss_rate": 1.0,
+      "exact_1to1_alignment_rate": 0.9667,
+      "exact_char_conservation_rate": 1.0,
+      "strict_v4_clean_rate": 0.9667,
+      "mean_v4_compliance": 0.975,
+      "mean_v4_grounded_score": 0.8097
+    }
+  },
+  "verb_buddhist": {
+    "sft_v3_1": {
+      "model": "vyutpatti-tangut-4b-sft-v3.1",
+      "grounded": true,
+      "evaluated": 100,
+      "per_task_mean_score": {
+        "buddhist_lexicon": 0.618,
+        "verb_morphology": 0.6062
+      },
+      "macro_average": 0.6121
+    },
+    "rlvr_v3_1": {
+      "model": "vyutpatti-tangut-4b-rlvr-v3.1",
+      "grounded": true,
+      "evaluated": 100,
+      "per_task_mean_score": {
+        "buddhist_lexicon": 0.6203,
+        "verb_morphology": 0.5971
+      },
+      "macro_average": 0.6087
+    }
+  }
+}
