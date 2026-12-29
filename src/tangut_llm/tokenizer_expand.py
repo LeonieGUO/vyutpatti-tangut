@@ -101,15 +101,19 @@ def expand_tokenizer_and_model(
         )
         return report
 
+    import inspect
     import torch
     from transformers import AutoModelForCausalLM
 
     dtype_map = {"bfloat16": torch.bfloat16, "float16": torch.float16, "float32": torch.float32}
-    model = AutoModelForCausalLM.from_pretrained(
-        base_model_id,
-        torch_dtype=dtype_map.get(torch_dtype, torch.bfloat16),
-        trust_remote_code=True,
-    )
+    sig = inspect.signature(AutoModelForCausalLM.from_pretrained)
+    mkw = {"trust_remote_code": True}
+    dt = dtype_map.get(torch_dtype, torch.bfloat16)
+    if "dtype" in sig.parameters:
+        mkw["dtype"] = dt
+    else:
+        mkw["torch_dtype"] = dt
+    model = AutoModelForCausalLM.from_pretrained(base_model_id, **mkw)
 
     old_in_emb = model.get_input_embeddings().weight.detach().float().clone()
     tied = bool(getattr(model.config, "tie_word_embeddings", False))

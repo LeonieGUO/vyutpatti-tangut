@@ -73,7 +73,8 @@ def run_eval(
     for idx, it in enumerate(eval_items, start=1):
         user_prompt = it["prompt"]
         if grounder is not None and it["task"] in ("leipzig_gloss", "translation", "ud_parse"):
-            card = grounder.build_reference_card(user_prompt)
+            fs_k = 2 if it["task"] == "translation" else 0
+            card = grounder.build_reference_card(user_prompt, include_fewshot=fs_k)
             if card:
                 user_prompt = f"{card}\n\n{user_prompt}"
         msgs = [

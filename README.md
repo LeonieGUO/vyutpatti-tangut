@@ -104,6 +104,10 @@ To directly address parametric hallucination (such as arbitrary catalog-ID fabri
 | **40-Item Held-Out Verb Morphology v3.2** | 58.53% | **61.25% (+2.72)** | **61.25% (+2.72)** |
 | **Verb + Buddhist Macro Average** | 55.59% | **61.44% (+5.85)** | 61.27% (+5.68) |
 
+6. **Apple Silicon 4-bit MLX Release & Next-Gen `v3.1 / 8B v1.0` Few-Shot RAG Pipeline**:
+   - **4-bit Apple Silicon MLX (`2.3 GB`)**: Published [`XiajieGuo/vyutpatti-tangut-4b-rlvr-v3-mlx-4bit`](https://huggingface.co/XiajieGuo/vyutpatti-tangut-4b-rlvr-v3-mlx-4bit) (`4.501 bits/weight`, `group_size=64`) for fast offline Mac inference (`~3.6 s` per Buddhist sentence with Few-Shot RAG).
+   - **Few-Shot Buddhist RAG & Paragraph Corpus ([`src/tangut_llm/build_v3_1_corpus.py`](src/tangut_llm/build_v3_1_corpus.py), [`src/tangut_llm/run_colab_v3_1_and_8b.py`](src/tangut_llm/run_colab_v3_1_and_8b.py), [`notebooks/Vyutpatti_Tangut_v3_1_4B_and_8B_H100.ipynb`](notebooks/Vyutpatti_Tangut_v3_1_4B_and_8B_H100.ipynb))**: Adds a 780-sentence strictly train-only Buddhist parallel Few-Shot bank (`data/v3_1_upgraded/buddhist_fewshot_bank.json`), 115 multi-sentence Buddhist paragraphs (`55.95%` Buddhist chars in CPT), legacy Leipzig prompt normalization, zero `U+17xxx` cloze catalog leaks, ungrounded parallel abstention, `max_input_len=2048` evaluation, and a unified resumable H100 pipeline for `Vyutpatti-Tangut-4B v3.1` + `Vyutpatti-Tangut-8B v1.0` (`Qwen/Qwen3-8B` + `+6,176` Tangut tokens).
+
 ---
 
 ### `Vyutpatti-Tangut-4B v2.0` — Unified V4 Leipzig, Verbinator, Buddhist Lexicon & 6-Verifier GRPO
